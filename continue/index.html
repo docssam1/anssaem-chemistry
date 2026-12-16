@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>휴대폰에서 제작 이어가기 · 안쌤의 화학대회 교실</title>
+<style>
+@font-face{font-family:Pre;src:url(../assets/fonts/pretendard-var.woff2);font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}body{font-family:Pre,system-ui,sans-serif;background:linear-gradient(164deg,#ffeaf1 0,#fffaf7 29rem,#eaf7ff);color:#29233b;line-height:1.55;margin:0;min-height:100vh;word-break:keep-all}
+main{width:min(660px,92%);margin:auto;padding:24px 0 36px}
+header{display:flex;gap:12px;justify-content:space-between;align-items:center;color:#9c2355;font-weight:780}header img{width:min(44vw,200px)}
+h1{font-size:clamp(26px,6vw,35px);letter-spacing:-.04em;margin:.95em 0 .35em}p{margin:4px 0 16px;color:#4e485c}a{color:#93264e;text-decoration:none}a:hover{text-decoration:underline}
+section{background:white;padding:clamp(16px,4vw,25px);border:1px solid #f1dfe4;border-radius:20px;margin:14px 0}
+h2{margin:0 0 12px;font-size:19px}textarea{width:100%;font:inherit;border:1px solid #dfd8df;border-radius:10px;background:#fffbf4;color:#383045;padding:12px;resize:vertical;min-height:150px;overflow-wrap:anywhere}
+button,.go{padding:13px 15px;border:0;border-radius:12px;font:inherit;font-weight:730;background:#ad2157;color:white;display:block;width:100%;text-align:center;cursor:pointer;margin-top:8px}
+#status{color:#245c53;font-size:14px;display:block;line-height:1.45;margin-top:4px}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:8px}nav a{padding:10px;color:#4c4155;background:white;border:1px solid #eadfe4;border-radius:12px;font-size:15px;font-weight:710;text-align:center}
+ol{padding-left:24px;margin:0}li{margin:9px 0}code{overflow-wrap:anywhere;font-size:.93em}summary{cursor:pointer;font-weight:730}details{margin:18px 0}details p{margin-top:12px}small{color:#655c71}a:focus-visible,button:focus-visible{outline:3px solid #2651c9;outline-offset:3px}
+</style></head>
+<body><main><header><img src="../assets/info_logo.png" alt="안쌤 영재교육연구소"><a href="../">교실 열기 ↗</a></header>
+<h1>휴대폰에서 제작 이어가기</h1>
+<p>화학대회 교실의 최신 코드와 개념 자료는 GitHub의 <code>docssam1/anssaem-chemistry</code>에 있습니다.</p>
+<section><h2>ChatGPT 앱에서 작업 열기</h2><ol>
+<li>휴대폰에서 <strong>Codex</strong> 또는 <strong>리모트</strong>를 열고 연결된 컴퓨터를 선택합니다.</li>
+<li>기존 대화를 열거나, 대화가 보이지 않으면 해당 컴퓨터에서 새 작업을 엽니다.</li>
+<li>아래 내용을 붙여 넣고 원하는 변경 사항을 덧붙입니다.</li>
+</ol>
+<details><summary>컴퓨터가 보이지 않는다면</summary><p>컴퓨터의 데스크톱 앱에서 <strong>설정 → 연결 → 이 Mac 또는 PC 제어</strong>를 열고 설정 또는 추가를 누릅니다. 휴대폰으로 QR 코드를 스캔한 다음 같은 계정과 워크스페이스에서 연결을 마칩니다. 컴퓨터마다 따로 연결합니다. 작업 중에는 컴퓨터를 켜 두고 앱과 인터넷 연결을 유지합니다.</p><a href="https://developers.openai.com/codex/remote-connections" rel="noopener">OpenAI 원격 작업 안내 ↗</a></details>
+</section>
+<section><h2>새 작업에 붙여 넣을 내용</h2>
+<textarea aria-label="작업 시작 문구" id="start" readonly>안쌤의 친절한 화학대회 교실 제작을 이어가자. 저장소는 https://github.com/docssam1/anssaem-chemistry 이고 기본 브랜치는 main이야. 기존 작업 폴더가 있으면 그곳의 변경 사항과 최신 main부터 대조하고, 없으면 저장소를 새 폴더에 복제해 줘. README.md, src/template.html과 data/에 있는 개념·기출·유사문제 자료를 확인해 줘. 내가 지정한 부분을 수정하고 빌드 후 PC와 모바일에서 검증해 줘.</textarea>
+<button id="copy">작업 문구 복사</button><span id="status" role="status"></span></section>
+<nav><a href="https://github.com/docssam1/anssaem-chemistry">학습 사이트 코드</a><a href="https://github.com/docssam1/anssaem-chemistry/tree/main/data">개념 · 문제 데이터</a><a href="../#practice-2024-1-H">2024년 1차 연습</a><a href="../#practice-2024-2-H">2024년 2차 연습</a><a href="../#molecule">분자 모양 수업</a><a href="https://docssam1.github.io/anssaem-chemistry-film/?v=2">광고 영상</a></nav>
+<p><small>복사 문구에는 대화 기록과 학생의 답안이 들어 있지 않습니다. 새 작업에서는 기존 대화나 내 컴퓨터의 파일이 자동으로 열리지 않습니다.</small></p></main>
+<script>
+const field=document.getElementById('start'),tip=document.getElementById('status');
+document.getElementById('copy').onclick=async()=>{try{await navigator.clipboard.writeText(field.value);tip.textContent='복사했습니다. ChatGPT 앱에서 원하는 변경 사항과 함께 붙여 넣으세요.'}catch{field.focus();field.select();field.setSelectionRange(0,field.value.length);tip.textContent='선택한 문구를 길게 눌러 복사하세요.'}};
+</script></body></html>
