@@ -349,7 +349,7 @@ function switchSubject(c,unit=0){
  if(unit)$('chapterstart').scrollIntoView({block:'start'})
 }
 function studio(){
- const lab=JSON.parse(JSON.stringify(D.labs[subject])),j=D.samples[subject];if(subject==='BO'&&D.voices['BO-3']){lab.steps.forEach((s,i)=>{const row=D.voices['BO-'+(i+1)];s[3]=row[1];s[4]=localVoice+'BO-'+(i+1)+'.wav'})}
+ const lab=JSON.parse(JSON.stringify(D.labs[subject])),j=D.samples[subject];lab.steps.forEach((s,i)=>{const dub=anssaemTrack(subject+'-'+(i+1));if(dub){s[3]=dub.ms/1000;s[4]=anssaemFile(dub)}});if(subject==='BO'&&D.voices['BO-3']){lab.steps.forEach((s,i)=>{const row=D.voices['BO-'+(i+1)];s[3]=row[1];s[4]=localVoice+'BO-'+(i+1)+'.wav'})}
  $('app').innerHTML='<div class="studio">'+
  '<div class="coursehead"><div><div class="chaptermark">안쌤의 개념 수업 &nbsp; · &nbsp; '+C[subject]+'</div><h1>'+lab.title+'</h1></div>'+domainselect(subject,'subject')+'</div>'+
  '<section id="player" class="labdeck"><div class="demobox"><div class="scenehead"><span>'+ico('cube')+' 3D 실험실</span><button id="labrestart" title="첫 장면에서 다시 재생">'+ico('refresh')+' 처음부터</button></div><div class="model"><canvas id="crystal" aria-label="'+lab.title+' 입체 모형. 누르면 일시 정지하고 끌면 회전해요."></canvas><div id="fallback3" hidden></div></div><div class="modelhelp">끌어서 돌려 보기 &nbsp; · &nbsp; 크기와 시간은 설명을 위해 단순화했어요</div></div>'+
@@ -507,7 +507,7 @@ window.bindSpeech=function(audio,root,idFn){
  }
  function tick(){
   if(audio.paused||audio.ended||document.hidden||!el.isConnected){stop();return}
-  const id=idFn();if(id!==activeId){activeId=id;seq=D.motion[id]}
+  const id=idFn();if(id!==activeId){activeId=id;seq=anssaemTrack(id)?.lips||D.motion[id]}
   const t=audio.currentTime;
   if(t<prevTime||t-prevTime>=.038){
    draw(Number(seq?.[Math.floor(t*25)]||0));prevTime=t
@@ -599,22 +599,26 @@ function attachGoal(k,rows,miss,right){
  target.oninput=gaps.oninput=prize.onchange=render;render()
 }
 function prepareDemo(){
- if(subject!=='BO'||!D.voices['BO-3']){$('notice').textContent='한국어 합성 해설 · Microsoft Heami';return}
+ if(!anssaemTrack(subject+'-1')&&(subject!=='BO'||!D.voices['BO-3'])){$('narrate').title=$('notice').textContent='한국어 합성 해설 · Microsoft Heami';return}
  const panel=$('narrate');panel.title='안쌤 AI 음성 해설';$('notice').textContent='안쌤 AI 음성 해설';
 }
 
 
 let penSpeed=1;
+function anssaemTrack(id){return D.teacherVoice?.[id]}
+function anssaemFile(row){return 'assets/anssaem/'+row.hash.slice(0,24)+'.mp3'}
 function penPage(){
  let k=penId.slice(0,-3),n=Number(penId.slice(-2)),r=R[k][n-1],example=penId===exampleId,q=example?D.workedExample:D.boards[D.boardIds[penId]],withVoice=!!(q.time||q.audio?.length);
  const papers=keys.filter(p=>R[p].some((x,i)=>hasPen(p,i+1))),nums=R[k].flatMap((x,i)=>hasPen(k,i+1)?[i+1]:[]);
  let i=-1,run=false,timer=0,stamp=0,resumeMs=0,finished=false,stale=false,talk=false,full=false;
+ const narrated=q.audio?.map(t=>anssaemTrack('pen-'+t));
+ const teacherAudio=!!q.time||!!narrated?.every(Boolean);
  const track=new Audio();track.preload='auto';
  const titleLine='<div class="penhead"><div><div class="over">안쌤의 기출 판서 &nbsp; · &nbsp; '+C[r[0]]+'</div><h1>'+(example?'개념 예제 · 원자 수의 비':n+'번 &nbsp;'+htmlEscape(r[1]))+'</h1></div><div class="pickpen"><select id="examselect" aria-label="풀이 회차">'+papers.map(p=>opt(p,paperTitle(p),k)).join('')+'</select><select id="qselect" aria-label="풀이 번호">'+nums.map(j=>'<option value="'+j+'" '+(n===j?'selected':'')+'>'+j+'번'+(qkey(k,j)===exampleId?' · 예제':'')+'</option>').join('')+'</select></div></div>';
  const table=q.table?'<table class="rate">'+q.table.map((row,j)=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table><div class="selections">'+q.choices.map((s,j)=>'<div>'+['①','②','③','④'][j]+' '+math(s)+'</div>').join('')+'</div>':'';
  const review=['2025-1-G-31','2025-1-G-38','2025-1-A-40','2025-2-G-08','2025-2-G-37','2025-2-A-04','2025-2-A-42','2026-1-G-44','2024-1-H-28','2021-H-02','2021-H-36','2021-H-48','2017-H-15','2016-H-12','2016-H-48','2011-H-41','2011-H-44','2018-H-27'].includes(D.boardIds[penId]);
  const warn=/가정|공식.*(?:차이|어렵|다르)|판단.*(?:없|어렵)|엄밀|모호|확정할 수 없|단정할 수 없/.test(q.steps.flat().join(''));
- $('app').innerHTML=titleLine+'<div class="penlayout"><div class="given"><div class="booktag">'+(example?'새로 만든 개념 예제':'문제의 핵심')+'</div><h2>'+prose(q.prompt)+'</h2>'+table+'<div class="pickpen">'+reviewLinks(k,n)+ext(pdf(k,n),'원문과 보기 ↗','btn')+'<button onclick="openFromItem(\''+k+'\','+n+')">관련 개념</button></div><div class="pennote">'+(r[4]?(k.endsWith('G')?'심화':'일반')+' '+r[4]+'번과 공통 · ':'')+(example?'이 예제는 원자 수의 비를 익히는 별도 연습 문제야.':'공식 답안과 대조한 풀이')+(review?'<br><b>조건 해석에 주의 · 풀이에서 가정을 확인하자.</b>':warn?'<br>풀이에 사용한 가정도 함께 확인하자.':'')+'</div></div><section class="lecture"><div class="penbar"><button id="playpen">자동 판서 ▶</button>'+(withVoice?'<button id="voicepen">해설 듣기</button>':'')+'<button id="allpen">전체 풀이</button><button id="againpen">처음</button></div><div class="voicebar"><button type="button" id="repeatline" disabled>이 줄 다시 듣기</button><progress aria-label="현재 줄 해설 재생" id="lineprogress" value="0" max="1"></progress><select id="penspeed" aria-label="해설 속도">'+[0.8,1,1.2,1.5].map(x=>'<option value="'+x+'" '+(x===penSpeed?'selected':'')+'>'+x+'배속</option>').join('')+'</select></div><div id="penbox"></div><div class="penstory"><div class="bust">'+teacher()+'</div><div class="explainline" aria-live="polite" id="pensay"></div></div><div id="penerror" role="alert"></div><div class="penbar bottom"><button id="backpen">← 이전 줄</button><span id="countpen"></span><button id="nextpen">한 줄 보기 →</button></div></section></div><div class="pennav"><button id="preq">← 앞 문제</button><button id="samegrade">채점으로</button><button id="nextq">다음 문제 →</button></div><details class="numberset"><summary>이 회차의 판서 '+nums.length+'문항 펼치기</summary><div>'+nums.map(j=>'<button '+(j===n?'aria-current="true"':'')+' onclick="openPen(\''+k+'\','+j+')">'+j+'</button>').join('')+'</div></details>'+(withVoice?'<div class="pennote">'+(q.audio?'한국어 음성 해설 · Microsoft Heami':'안쌤 AI 음성 해설')+'</div>':'');
+ $('app').innerHTML=titleLine+'<div class="penlayout"><div class="given"><div class="booktag">'+(example?'새로 만든 개념 예제':'문제의 핵심')+'</div><h2>'+prose(q.prompt)+'</h2>'+table+'<div class="pickpen">'+reviewLinks(k,n)+ext(pdf(k,n),'원문과 보기 ↗','btn')+'<button onclick="openFromItem(\''+k+'\','+n+')">관련 개념</button></div><div class="pennote">'+(r[4]?(k.endsWith('G')?'심화':'일반')+' '+r[4]+'번과 공통 · ':'')+(example?'이 예제는 원자 수의 비를 익히는 별도 연습 문제야.':'공식 답안과 대조한 풀이')+(review?'<br><b>조건 해석에 주의 · 풀이에서 가정을 확인하자.</b>':warn?'<br>풀이에 사용한 가정도 함께 확인하자.':'')+'</div></div><section class="lecture"><div class="penbar"><button id="playpen">자동 판서 ▶</button>'+(withVoice?'<button id="voicepen">해설 듣기</button>':'')+'<button id="allpen">전체 풀이</button><button id="againpen">처음</button></div><div class="voicebar"><button type="button" id="repeatline" disabled>이 줄 다시 듣기</button><progress aria-label="현재 줄 해설 재생" id="lineprogress" value="0" max="1"></progress><select id="penspeed" aria-label="해설 속도">'+[0.8,1,1.2,1.5].map(x=>'<option value="'+x+'" '+(x===penSpeed?'selected':'')+'>'+x+'배속</option>').join('')+'</select></div><div id="penbox"></div><div class="penstory"><div class="bust">'+teacher()+'</div><div class="explainline" aria-live="polite" id="pensay"></div></div><div id="penerror" role="alert"></div><div class="penbar bottom"><button id="backpen">← 이전 줄</button><span id="countpen"></span><button id="nextpen">한 줄 보기 →</button></div></section></div><div class="pennav"><button id="preq">← 앞 문제</button><button id="samegrade">채점으로</button><button id="nextq">다음 문제 →</button></div><details class="numberset"><summary>이 회차의 판서 '+nums.length+'문항 펼치기</summary><div>'+nums.map(j=>'<button '+(j===n?'aria-current="true"':'')+' onclick="openPen(\''+k+'\','+j+')">'+j+'</button>').join('')+'</div></details>'+(withVoice?'<div class="pennote">'+(teacherAudio?'안쌤 AI 음성 해설':'한국어 음성 해설 · Microsoft Heami')+'</div>':'');
  $('examselect').onchange=e=>{const v=e.target.value;openPen(v,R[v].findIndex((x,j)=>hasPen(v,j+1))+1)};
  $('qselect').onchange=e=>openPen(k,+e.target.value);
  const total=q.steps.length,last=total-1,pi=nums.indexOf(n);
@@ -658,7 +662,7 @@ function penPage(){
   if(talk){
    if(fresh||!track.hasAttribute('src')){
     $('lineprogress').value=0;
-    track.src=q.audio?'assets/pen/'+q.audio[i]+'.mp3':localVoice+'G01-'+(i+1)+'.wav'
+    track.src=narrated?.[i]?anssaemFile(narrated[i]):q.audio?'assets/pen/'+q.audio[i]+'.mp3':localVoice+'G01-'+(i+1)+'.wav'
    }
    track.defaultPlaybackRate=penSpeed;track.playbackRate=penSpeed;
    track.play().catch(err=>{if(!stale&&run&&talk&&err.name!=='AbortError'){pause();talk=false;$('penerror').textContent='음성 파일을 열지 못했어. 자동 판서로 이어갈 수 있어.';labels()}});

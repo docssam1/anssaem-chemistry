@@ -35,3 +35,4 @@ CREATE TABLE concept_example(id TEXT PRIMARY KEY,lesson_json TEXT NOT NULL);
 CREATE TABLE board_link(item_id TEXT PRIMARY KEY REFERENCES item(id), board_id TEXT NOT NULL REFERENCES board(id));
 CREATE TABLE lesson_link(item_id TEXT PRIMARY KEY REFERENCES item(id), domain TEXT NOT NULL,
  unit_id INTEGER NOT NULL, bridge TEXT NOT NULL, FOREIGN KEY(domain,unit_id) REFERENCES lesson(domain,unit_id));
+CREATE TABLE teacher_audio(clip_id TEXT PRIMARY KEY, audio_path TEXT NOT NULL, duration_ms INTEGER NOT NULL CHECK(duration_ms>0), sha256 TEXT NOT NULL);

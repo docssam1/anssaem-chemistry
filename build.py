@@ -10,7 +10,7 @@ import tempfile
 
 BASE = Path(__file__).resolve().parent
 WEB = ("labs lessons words samples papers items domains terms motion awards boards "
-       "boardIds voices focus drills pairs lessonLinks workedExample").split()
+       "boardIds voices focus drills pairs lessonLinks workedExample teacherVoice").split()
 
 
 def require(ok, message):
@@ -42,7 +42,7 @@ def generate(db, data, answers):
         placeholders = ','.join('?' for _ in values)
         db.execute('INSERT INTO ' + table + ' VALUES (' + placeholders + ')', values)
 
-    add('metadata', 'schema_version', '3')
+    add('metadata', 'schema_version', '4')
     add('metadata', 'content_status', '학습 자료 초안')
     for code, name in data['domains'].items():
         add('domain', code, name)
@@ -77,6 +77,23 @@ def generate(db, data, answers):
         direct = key == uid or data['boardIds'].get(key) == uid
         add('drill_link', key, uid, 'direct' if direct else 'concept-skill')
     tokens = set()
+    dubbing = data['teacherVoice']
+    used = set()
+    def teacher_clip(key):
+        record = dubbing.get(key)
+        if record is None:
+            return
+        require(set(record) == {'hash', 'ms', 'lips'}, 'Unexpected media fields: '+key)
+        duration, digest, lips = record['ms'], record['hash'], record['lips']
+        require(re.fullmatch('[0-9a-f]{64}', digest) and 1000 < duration < 45000, 'Invalid dub: '+key)
+        require(set(lips) <= set('0123456') and '6' in lips and '0' in lips and
+                abs(len(lips)*40-duration) < 80, 'Invalid mouth animation: '+key)
+        path = 'assets/anssaem/'+digest[:24]+'.mp3'
+        require(hashlib.sha256((BASE/path).read_bytes()).hexdigest() == digest, 'Incorrect voice: '+key)
+        used.add(key)
+        add('teacher_audio', key, path, duration, digest)
+        return path, 'anssaem-ai', duration, digest
+
     def clips(uid, board):
         if board.get('time'):
             require(uid == '2026-2-G-01' and len(board['time']) == len(board['steps']) == 4, 'Demo: '+uid)
@@ -89,6 +106,8 @@ def generate(db, data, answers):
             return
         require(len(board['steps']) == len(board['audio']) == len(board['ms'])
                 and board['speaker'] == 'heami', 'Narration: '+uid)
+        flags = ['pen-'+t in dubbing for t in board['audio']]
+        require(all(flags) or not any(flags), 'Incomplete teacher narration: '+uid)
         for i, (token, duration) in enumerate(zip(board['audio'], board['ms']), 1):
             require(re.fullmatch('[0-9a-f]{24}', token) and 1000 < duration < 45000, 'Clip: '+uid)
             path = 'assets/pen/'+token+'.mp3'
@@ -97,7 +116,8 @@ def generate(db, data, answers):
             require(set(lips) <= set('0123456') and abs(len(lips)*40-duration) < 80, 'Mouth: '+uid)
             require(data['audioChecks'][token] == [duration, digest], 'Audio content: '+uid)
             tokens.add(token)
-            yield i, path, board['speaker'], duration, digest
+            selected = teacher_clip('pen-'+token)
+            yield (i, *selected) if selected else (i, path, board['speaker'], duration, digest)
 
     for uid, board in data['boards'].items():
         require(board['mark'] == answers[uid][0] and len(board['steps']) >= 3, 'Board: '+uid)
@@ -138,8 +158,14 @@ def generate(db, data, answers):
         add('practice', 'LAB-'+code, code, ref, item['title'], item['idea'], item['question'],
             encode(item['steps']), item['answer'])
     for code, lab in data['labs'].items():
+        present = [code+'-'+str(i) in dubbing for i in range(1, len(lab['steps'])+1)]
+        require(not any(present) or (all(present) and code != 'BO'), 'Incomplete lab: '+code)
         for i, step in enumerate(lab['steps'], 1):
+            teacher_clip(code+'-'+str(i))
             add('scene', code, i, lab['title'], *step[:3])
+    require(used == set(dubbing), 'Unknown voice key')
+    require({x.stem for x in (BASE/'assets/anssaem').glob('*.mp3')} ==
+            {v['hash'][:24] for v in dubbing.values()}, 'Unused or missing teacher audio')
     db.commit()
     integrity(db)
 
