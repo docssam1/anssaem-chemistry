@@ -212,6 +212,17 @@ header nav{gap:clamp(10px,1.5vw,24px)}.retrieval,.mydiary .diaryintro,.emptylog{
 @media print{.seriesPicker{display:none!important}.seriesOrigin{color:#222;font-size:10pt}}
 @media screen and (max-width:620px){.sheet-tools{display:grid;grid-template-columns:1fr 1fr;gap:5px}.sheet-tools .sheet-tool-spacer{display:none}.sheet-root .sheet-tools button{padding:7px 5px;min-width:0;font-size:14px}}
 
+#lessonBridge{display:flex;align-items:center;justify-content:space-between;gap:18px;scroll-margin-top:12px;margin:18px 0;padding:20px 24px;border:1px solid #f5d994;border-radius:20px;background:linear-gradient(112deg,#fff9dc 0%,#fff9f2 85%);color:#342840}
+.bridgeInfo{min-width:0;overflow-wrap:anywhere}
+.bridgeInfo>span{color:#994117;font-size:14px;font-weight:820}
+#lessonBridge h2{font-size:clamp(19px,2vw,23px);line-height:1.42;margin:5px 0}
+#lessonBridge p{max-width:48em;margin:4px 0;line-height:1.7;font-size:16px}
+.bridgeTools{flex:none;display:grid;gap:8px}
+#lessonBridge button{padding:11px 15px;font-size:15px;line-height:1.4;color:#8b304f;background:white;border:1px solid #e6bccb;border-radius:12px;font-weight:780;cursor:pointer}
+#lessonBridge .bridgePrimary{background:#a82254;color:white;border-color:#a82254}
+#lessonBridge button:focus-visible{outline:3px solid #326ed9;outline-offset:2px}
+@media(max-width:730px){#lessonBridge{padding:17px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}.bridgeTools{grid-template-columns:1fr 1fr}#lessonBridge button{padding:10px 5px;font-size:14px;word-break:keep-all}}
+
 .filmGo{color:#a42454;font-weight:740;text-decoration:none;padding:9px}</style></head>
 <body><header><div class="wrap"><button class="labbrand" onclick="go(6)" aria-label="안쌤 화학대회 교실 홈"><img src="assets/info_logo.png" alt="안쌤 영재교육연구소"></button><nav id="nav" aria-label="주 메뉴"></nav></div></header>
 <main class="wrap" id="app"></main>
@@ -393,7 +404,7 @@ function lexicon(){
  $('dictarea').onchange=e=>{dictArea=e.target.value;show()};$('resetwords').onclick=()=>{dictArea='';termText='';lexicon()};$('returnclass').onclick=()=>go(3);show()
 }
 function launch(){
- const h=location.hash.slice(1); if(h.startsWith('practice-')&&keys.includes(h.slice(9))){load();if(!startSheet(idsOf(h.slice(9))))go(8);return}if(h.startsWith('score-')&&keys.includes(h.slice(6))){current=h.slice(6);load();go(0);return}if(h.startsWith('pen-')&&D.boardIds[h.slice(4)]){load();penId=h.slice(4);go(5);return}if(h==='mek'||h==='molecule'){load();switchSubject(h==='mek'?'KI':'BO',h==='mek'?2:0);return}
+ const h=location.hash.slice(1); if(h.startsWith('learn-')&&Object.hasOwn(D.lessonLinks,h.slice(6))){load();const id=h.slice(6);openFromItem(paperOf(id),noOf(id),true);return}if(h.startsWith('practice-')&&keys.includes(h.slice(9))){load();if(!startSheet(idsOf(h.slice(9))))go(8);return}if(h.startsWith('score-')&&keys.includes(h.slice(6))){current=h.slice(6);load();go(0);return}if(h.startsWith('pen-')&&D.boardIds[h.slice(4)]){load();penId=h.slice(4);go(5);return}if(h==='mek'||h==='molecule'){load();switchSubject(h==='mek'?'KI':'BO',h==='mek'?2:0);return}
  if(h==='lab'||h==='crystal')subject='PH';if(h==='gas')subject='GA';
  load();go(({trend:1,find:2,study:3,lab:3,crystal:3,gas:3,words:4,score:0,notes:7,practice:8})[h]??6)
 }
@@ -436,7 +447,35 @@ function bestUnit(c,query){
  const match=keys.map(b=>{let u=D.lessons[c][b];return [b,score(clear(u.title))*6+score(clear([u.ask,...u.explain,u.example].join(' ')))]}).sort((a,b)=>b[1]-a[1])[0];
  return match[1]>=7?+match[0]:0
 }
-function openFromItem(k,n){const r=R[k][n-1];switchSubject(r[0],bestUnit(r[0],r[1]))}
+function openFromItem(k,n,fromLink=false){
+ const id=qkey(k,n),r=R[k][n-1],target=D.lessonLinks[id];
+ if(!target){switchSubject(r[0],bestUnit(r[0],r[1]));return}
+ const [code,unit,hint]=target,from=fromLink?null:view;
+ const sheetIndex=from===8?sheetState?.ids?.indexOf(id):-1;
+ switchSubject(code,unit);
+ const bridge=document.createElement('section');
+ bridge.id='lessonBridge';bridge.dataset.item=id;
+ bridge.setAttribute('aria-label','기출에서 개념으로');
+ bridge.innerHTML='<div class="bridgeInfo"><span>'+htmlEscape(paperTitle(k))+' · '+n+'번</span><h2>'+htmlEscape(r[1])+'</h2><p>'+prose(hint)+'</p></div>'+
+ '<div class="bridgeTools"><button class="bridgePrimary" type="button" id="bridgeTry">유사문제 풀기</button><button type="button" id="bridgeBack">'+
+ (from===8?'시험지로 돌아가기':from===7?'오답 노트로':from===0?'채점 결과로':from===2?'문항 찾기로':'기출 채점 열기')+'</button></div>';
+ $('chapterstart').before(bridge);
+ $('bridgeTry').onclick=()=>startSheet([id]);
+ $('bridgeBack').onclick=()=>{
+  if(from===8&&sheetIndex>=0){go(8);$('sheet-q'+sheetIndex)?.scrollIntoView({block:'start'});return}
+  if(from===7){go(7);document.querySelector('.diaryEntry[data-id="'+id+'"]')?.scrollIntoView({block:'start'});return}
+  if(from===2){go(2);return}
+  current=k;load();go(0);
+  if(from===0)$('report')?.scrollIntoView({block:'start'})
+ };
+ fitFormula(bridge);bridge.scrollIntoView({block:'start'});
+ try{history.replaceState(history.state,'',location.href.split('#')[0]+'#learn-'+id)}catch{}
+}
+function clearLessonBridge(){
+ $('lessonBridge')?.remove();
+ if(location.hash.startsWith('#learn-'))try{history.replaceState(history.state,'',location.href.split('#')[0])}catch{}
+}
+
 
 const poseAlt={hello:'반갑게 인사하는 안쌤',teach:'검지를 들고 설명하는 안쌤',experiment:'실험 기구를 든 안쌤',think:'생각에 잠긴 안쌤',good:'엄지손가락을 세워 칭찬하는 안쌤'};
 function teacher(pose='teach'){
@@ -617,6 +656,7 @@ function penPage(){
 }
 
 function showUnit(n,scroll){
+ if(scroll)clearLessonBridge();
  currentUnit=n;
  const u=D.lessons[subject][n],ord=lessonOrder[subject],pos=ord.indexOf(''+n),id=subject+n,[question,l,r,eq1,eq2,a,b]=D.focus[id],mek=id==='KI2';
  document.querySelectorAll('[data-unit]').forEach(el=>el.setAttribute('aria-pressed',+el.dataset.unit===n));
@@ -952,6 +992,7 @@ function storedPaperOK(s){
 
 
 function syncPracticeRoute(i){
+ clearLessonBridge();
  // Consume a link to a new paper once. Refresh must restore a saved retry, result or note.
  const previous=location.hash, next=i===8?'#practice':i===7?'#notes':'';
  if(!next&&previous!=='#practice'&&previous!=='#notes')return;

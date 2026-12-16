@@ -1,11 +1,157 @@
-from pathlib import Path
+"""Rebuild the site and student database from this checkout only (Python 3.9+)."""
+import argparse
 import json
-base=Path(__file__).resolve().parent
-data={key:json.loads((base/'data'/(key+'.json')).read_text(encoding='utf8')) for key in ['labs', 'lessons', 'words', 'samples', 'papers', 'items', 'domains', 'terms', 'motion', 'awards', 'boards', 'boardIds', 'voices', 'focus', 'drills', 'pairs']}
-assert set(data['pairs'].values())<=data['drills'].keys()
-assert set(data['boardIds'].values())<=data['boards'].keys()
-assert all(len(q[1])==4 and 0<=q[2]<4 and len(q[3])==3 for q in data['drills'].values())
-template=(base/'src/template.html').read_text(encoding='utf8')
-assert template.count('__DATA__')==1
-payload=json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
-(base/'index.html').write_text(template.replace('__DATA__',payload),encoding='utf8')
+import os
+from pathlib import Path
+import sqlite3
+import tempfile
+
+BASE = Path(__file__).resolve().parent
+WEB = ("labs lessons words samples papers items domains terms motion awards boards "
+       "boardIds voices focus drills pairs lessonLinks").split()
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def encode(x):
+    return json.dumps(x, ensure_ascii=False, separators=(',', ':'), allow_nan=False)
+
+
+def unique(pairs):
+    result = {}
+    for key, value in pairs:
+        require(key not in result, 'Duplicate JSON key: ' + key)
+        result[key] = value
+    return result
+
+
+def load(key):
+    return json.loads((BASE/'data'/(key+'.json')).read_text(encoding='utf-8-sig'),
+                      object_pairs_hook=unique)
+
+
+def generate(db, data, answers):
+    db.executescript((BASE/'src/schema.sql').read_text(encoding='utf8'))
+
+    def add(table, *values):
+        placeholders = ','.join('?' for _ in values)
+        db.execute('INSERT INTO ' + table + ' VALUES (' + placeholders + ')', values)
+
+    add('metadata', 'schema_version', '2')
+    add('metadata', 'content_status', '학습 자료 초안')
+    for code, name in data['domains'].items():
+        add('domain', code, name)
+    require(data['papers'].keys() == data['items'].keys(), 'Missing paper')
+    all_ids, eligible = set(), set()
+    for key, paper in data['papers'].items():
+        items = data['items'][key]
+        require(int(paper['n']) == len(items), 'Paper length: '+key)
+        for field in ('Q', 'K'):
+            require(paper[field].startswith('https://olympiad.kchem.org/file/'), 'Official URL: '+key)
+        add('paper', key, paper['year'], paper['level'], len(items),
+            paper['Q'], paper['K'], paper['kp'])
+        for number, row in enumerate(items, 1):
+            domain, concept, skill, page, other, count = row[:6]
+            uid = f'{key}-{number:02}'
+            all_ids.add(uid)
+            add('item', uid, key, number, page, domain, concept, skill, other)
+            printed, accepted = answers[uid]
+            require(len(accepted) == count and set(accepted) <= set('1234')
+                    and count == len(set(accepted)) and count <= 2, 'Answer: '+uid)
+            add('answer', uid, printed, accepted, ('삭제', '단일', '복수')[count])
+            if count:
+                eligible.add(uid)
+    require(all_ids == answers.keys(), 'Unexpected answer key')
+    require(eligible == data['pairs'].keys(), 'Incorrect drill coverage')
+    for uid, (question, options, answer, steps) in data['drills'].items():
+        require(type(answer) is int and 0 <= answer < 4 and len(options) == len(set(options)) == 4
+                and len(steps) == 3 and all(isinstance(s, str) and s.strip()
+                for s in [question, *options, *steps]), 'Drill: '+uid)
+        add('custom_drill', uid, question, encode(options), answer, encode(steps))
+    for key, uid in data['pairs'].items():
+        direct = key == uid or data['boardIds'].get(key) == uid
+        add('drill_link', key, uid, 'direct' if direct else 'concept-skill')
+    for uid, board in data['boards'].items():
+        require(board['mark'] == answers[uid][0] and len(board['steps']) >= 3, 'Board: '+uid)
+        add('board', uid, encode(board))
+    for uid, source in data['boardIds'].items():
+        require(uid in eligible and answers[uid][1] == answers[source][1], 'Board answer: '+uid)
+        add('board_link', uid, source)
+    for code, lessons in data['lessons'].items():
+        for unit, u in lessons.items():
+            require(code == u['domain'] and unit == str(u['book']), 'Lesson: '+code+unit)
+            add('lesson', code, unit, u['title'], u['ask'], '\n'.join(u['explain']),
+                u['example'], '\n'.join(u['steps']), u['trap'], u['quiz'], u['answer'])
+            add('key_formula', code, unit, u['formula'], u['formulaNote'])
+            options = u['options']
+            require(len(options) == 3 and sum(o[2] for o in options) == 1, 'Quiz: '+code+unit)
+            for pos, (choice, feedback, correct) in enumerate(options, 1):
+                add('quiz_choice', code, unit, pos, choice, feedback, int(correct))
+            require(len(data['focus'][code+unit]) == 7, 'Concept: '+code+unit)
+            add('concept_demo', code+unit, encode(data['focus'][code+unit]))
+    for uid, (code, unit, bridge) in data['lessonLinks'].items():
+        require(uid in eligible and type(unit) is int and bridge.strip(), 'Lesson link: '+uid)
+        add('lesson_link', uid, code, unit, bridge)
+    for uid in eligible:
+        if uid.startswith('2024-'):
+            require(uid == data['pairs'][uid] and uid in data['lessonLinks'], 'Missing link: '+uid)
+    for i, w in enumerate(data['words']):
+        add('glossary', i, w['word'], w['domain'], w['meaning'], w['example'])
+    for code, item in data['samples'].items():
+        ref = f"{item['paper']}-{int(item['no']):02}"
+        add('practice', 'LAB-'+code, code, ref, item['title'], item['idea'], item['question'],
+            encode(item['steps']), item['answer'])
+    for code, lab in data['labs'].items():
+        for i, step in enumerate(lab['steps'], 1):
+            add('scene', code, i, lab['title'], *step[:3])
+    db.commit()
+    integrity(db)
+
+
+def integrity(db):
+    require(db.execute('PRAGMA integrity_check').fetchall() == [('ok',)], 'Database integrity')
+    require(not db.execute('PRAGMA foreign_key_check').fetchall(), 'Invalid link')
+
+
+def content(db):
+    # Compare values, not SQLite page allocation or library version.
+    tables = [t for t, in db.execute("SELECT name FROM sqlite_master WHERE type='table'")]
+    return {t: set(db.execute('SELECT * FROM "'+t.replace('"', '""')+'"')) for t in tables}
+
+
+def build(check=False):
+    data = {key: load(key) for key in WEB}
+    template = (BASE/'src/template.html').read_text(encoding='utf8')
+    require(template.count('__DATA__') == 1, 'Expected one template placeholder')
+    html = template.replace('__DATA__', encode(data).replace('</', '<\\/')).encode('utf8')
+    page, database = BASE/'index.html', BASE/'classroom.sqlite3'
+    with tempfile.TemporaryDirectory(dir=BASE) as folder:
+        temp = Path(folder)
+        db = sqlite3.connect(temp/'new.sqlite3')
+        try:
+            generate(db, data, load('answers'))
+            if check:
+                require(page.read_bytes() == html, 'Outdated index.html')
+                current = sqlite3.connect(database.as_uri()+'?mode=ro', uri=True)
+                try:
+                    integrity(current)
+                    require(content(current) == content(db), 'Outdated classroom.sqlite3')
+                finally:
+                    current.close()
+        finally:
+            db.close()
+        if not check:
+            (temp/'new.html').write_bytes(html)
+            os.replace(temp/'new.sqlite3', database)
+            os.replace(temp/'new.html', page)
+    print('Verified' if check else 'Built', len(data['papers']), 'papers,',
+          len(data['drills']), 'drills,', len(data['lessonLinks']), 'lesson links')
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--check', action='store_true', help='Verify generated files without updating them')
+    build(parser.parse_args().check)

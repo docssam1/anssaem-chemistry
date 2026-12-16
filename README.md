@@ -23,6 +23,14 @@
 
 공개 화면과 동작은 `src/template.html`, 내용은 `data/*.json`에 있습니다. 개념은 `lessons.json`, `focus.json`, `labs.json`, `samples.json`을 함께 확인합니다. `boards.json`은 판서, `drills.json`은 연습문제이며 번호별 연결은 `boardIds.json`, `pairs.json`에 있습니다.
 
-Python 3에서 `python build.py`를 실행하고 `index.html`을 확인합니다. GitHub Pages는 main 브랜치의 루트를 게시합니다. `classroom.sqlite3`는 학생용 필드로 다시 구성한 별도 배포 시점 자료입니다. 웹 페이지는 JSON으로 빌드되며 SQLite 파일은 이 명령으로 갱신되지 않습니다.
+2024년 1·2차 120문항의 연결 수업은 `data/lessonLinks.json`에 있습니다. 각 번호에 영역, 차시, 해당 문제에 개념을 적용할 때의 단서를 적습니다. 수업 목록의 표시 순서 대신 `lessons.json`에 있는 차시 번호를 사용합니다. [2024년 2차 50번에서 반응 메커니즘으로](https://docssam1.github.io/anssaem-chemistry/#learn-2024-2-H-50)
+
+### 휴대폰이나 다른 컴퓨터에서 수정하기
+
+1. [제작 이어가기](https://docssam1.github.io/anssaem-chemistry/continue/)에서 문구를 복사해 휴대폰의 Codex 또는 리모트에서 연결된 컴퓨터의 작업에 붙여 넣습니다. 해당 컴퓨터에 기존 작업이 있는지 확인합니다.
+2. Python 3.9 이상으로 저장소에서 `python build.py`를 실행합니다. macOS에서는 `python3 build.py`를 실행합니다. 공개 JSON을 기준으로 화면과 SQLite를 함께 만듭니다. 정답 원자료는 기존 공개 DB에서 추출한 `data/answers.json`입니다.
+3. `python build.py --check`로 화면과 DB의 최신 여부를 검사하고 브라우저에서 수정한 문항을 확인합니다. `index.html`, `classroom.sqlite3`와 변경한 원본 파일을 함께 반영합니다. GitHub Pages는 main 브랜치의 루트를 게시합니다.
+
+SQLite v2에는 `lesson_link`, `board`, `board_link`가 추가됐습니다. 수식 본문의 § 사이에는 KaTeX 식이 들어갑니다. 개인 풀이 기록과 비공개 교재는 빌드에 쓰이지 않습니다.
 
 글꼴과 KaTeX, Three.js 이용 조건은 assets의 각 라이선스 파일에 있습니다. 시험 자료는 해당 게시처에서 제공하며 자체 제작 해설과 진단은 연습용입니다.

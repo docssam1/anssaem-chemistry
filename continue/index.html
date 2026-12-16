@@ -27,9 +27,9 @@ ol{padding-left:24px;margin:0}li{margin:9px 0}code{overflow-wrap:anywhere;font-s
 <details><summary>컴퓨터가 보이지 않는다면</summary><p>컴퓨터의 데스크톱 앱에서 <strong>설정 → 연결 → 이 Mac 또는 PC 제어</strong>를 열고 설정 또는 추가를 누릅니다. 휴대폰으로 QR 코드를 스캔한 다음 같은 계정과 워크스페이스에서 연결을 마칩니다. 컴퓨터마다 따로 연결합니다. 작업 중에는 컴퓨터를 켜 두고 앱과 인터넷 연결을 유지합니다.</p><a href="https://developers.openai.com/codex/remote-connections" rel="noopener">OpenAI 원격 작업 안내 ↗</a></details>
 </section>
 <section><h2>새 작업에 붙여 넣을 내용</h2>
-<textarea aria-label="작업 시작 문구" id="start" readonly>안쌤의 친절한 화학대회 교실 제작을 이어가자. 저장소는 https://github.com/docssam1/anssaem-chemistry 이고 기본 브랜치는 main이야. 기존 작업 폴더가 있으면 그곳의 변경 사항과 최신 main부터 대조하고, 없으면 저장소를 새 폴더에 복제해 줘. README.md, src/template.html과 data/에 있는 개념·기출·유사문제 자료를 확인해 줘. 내가 지정한 부분을 수정하고 빌드 후 PC와 모바일에서 검증해 줘.</textarea>
+<textarea aria-label="작업 시작 문구" id="start" readonly>안쌤의 친절한 화학대회 교실 제작을 이어가자. 저장소는 https://github.com/docssam1/anssaem-chemistry 이고 기본 브랜치는 main이야. 기존 작업 폴더가 있으면 그곳의 변경 사항과 최신 main부터 대조하고, 없으면 저장소를 새 폴더에 복제해 줘. README.md, src/template.html과 data/에 있는 개념·기출·유사문제 자료를 확인해 줘. 요청한 부분을 수정한 뒤 Python 3로 build.py와 build.py --check를 실행해 화면과 DB를 함께 갱신하고 PC와 모바일 화면에서 확인해 줘.</textarea>
 <button id="copy">작업 문구 복사</button><span id="status" role="status"></span></section>
-<nav><a href="https://github.com/docssam1/anssaem-chemistry">학습 사이트 코드</a><a href="https://github.com/docssam1/anssaem-chemistry/tree/main/data">개념 · 문제 데이터</a><a href="../#practice-2024-1-H">2024년 1차 연습</a><a href="../#practice-2024-2-H">2024년 2차 연습</a><a href="../#molecule">분자 모양 수업</a><a href="https://docssam1.github.io/anssaem-chemistry-film/?v=2">광고 영상</a></nav>
+<nav><a href="https://github.com/docssam1/anssaem-chemistry">학습 사이트 코드</a><a href="https://github.com/docssam1/anssaem-chemistry/tree/main/data">개념 · 문제 데이터</a><a href="../#practice-2024-1-H">2024년 1차 연습</a><a href="../#practice-2024-2-H">2024년 2차 연습</a><a href="../#learn-2024-1-H-53">반도체와 전자 배치</a><a href="../#learn-2024-2-H-50">반응 메커니즘</a><a href="../#molecule">분자 모양 수업</a><a href="https://docssam1.github.io/anssaem-chemistry-film/?v=2">광고 영상</a></nav>
 <p><small>복사 문구에는 대화 기록과 학생의 답안이 들어 있지 않습니다. 새 작업에서는 기존 대화나 내 컴퓨터의 파일이 자동으로 열리지 않습니다.</small></p></main>
 <script>
 const field=document.getElementById('start'),tip=document.getElementById('status');
