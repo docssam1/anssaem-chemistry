@@ -193,7 +193,7 @@ header nav{gap:clamp(10px,1.5vw,24px)}.retrieval,.mydiary .diaryintro,.emptylog{
  .sheet-print-solution p{font-size:10.5pt;margin:3pt 0}
 }
 @media print{.sheet-root .sheet-clear{display:none!important}}
-.filmGo{color:#a42454;font-weight:740;text-decoration:none;padding:9px}</style></head>
+.filmGo{color:#a42454;font-weight:740;text-decoration:none;padding:9px}@media screen and (max-width:620px){body>header .wrap nav#nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 3px;align-items:stretch;width:100%;padding:0 0 5px;overflow:visible}body>header nav#nav button{min-height:37px;justify-content:center;font-size:clamp(12px,3.35vw,14px);padding:2px;border:0;border-radius:10px}body>header nav#nav button.active{background:#fff0f5;color:#ac235a}body>header nav#nav button.active:after{display:none}}</style></head>
 <body><header><div class="wrap"><button class="labbrand" onclick="go(6)" aria-label="안쌤 화학대회 교실 홈"><img src="assets/info_logo.png" alt="안쌤 영재교육연구소"></button><nav id="nav" aria-label="주 메뉴"></nav></div></header>
 <main class="wrap" id="app"></main>
 
