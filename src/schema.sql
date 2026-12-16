@@ -30,6 +30,8 @@ CREATE TABLE concept_demo(id TEXT PRIMARY KEY, demo_json TEXT NOT NULL);
 CREATE TABLE scene(domain TEXT REFERENCES domain(code), position INTEGER, question TEXT,
  title TEXT, explanation TEXT, formula_tex TEXT, PRIMARY KEY(domain,position));
 CREATE TABLE board(id TEXT PRIMARY KEY REFERENCES item(id), lesson_json TEXT NOT NULL);
+CREATE TABLE board_audio(board_id TEXT NOT NULL REFERENCES board(id),step_index INTEGER NOT NULL CHECK(step_index>=1),audio_path TEXT NOT NULL,speaker TEXT NOT NULL,duration_ms INTEGER NOT NULL CHECK(duration_ms>0),sha256 TEXT NOT NULL,PRIMARY KEY(board_id,step_index));
+CREATE TABLE concept_example(id TEXT PRIMARY KEY,lesson_json TEXT NOT NULL);
 CREATE TABLE board_link(item_id TEXT PRIMARY KEY REFERENCES item(id), board_id TEXT NOT NULL REFERENCES board(id));
 CREATE TABLE lesson_link(item_id TEXT PRIMARY KEY REFERENCES item(id), domain TEXT NOT NULL,
  unit_id INTEGER NOT NULL, bridge TEXT NOT NULL, FOREIGN KEY(domain,unit_id) REFERENCES lesson(domain,unit_id));

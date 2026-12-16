@@ -1,5 +1,7 @@
 """Rebuild the site and student database from this checkout only (Python 3.9+)."""
 import argparse
+import hashlib
+import re
 import json
 import os
 from pathlib import Path
@@ -8,7 +10,7 @@ import tempfile
 
 BASE = Path(__file__).resolve().parent
 WEB = ("labs lessons words samples papers items domains terms motion awards boards "
-       "boardIds voices focus drills pairs lessonLinks").split()
+       "boardIds voices focus drills pairs lessonLinks workedExample").split()
 
 
 def require(ok, message):
@@ -40,7 +42,7 @@ def generate(db, data, answers):
         placeholders = ','.join('?' for _ in values)
         db.execute('INSERT INTO ' + table + ' VALUES (' + placeholders + ')', values)
 
-    add('metadata', 'schema_version', '2')
+    add('metadata', 'schema_version', '3')
     add('metadata', 'content_status', '학습 자료 초안')
     for code, name in data['domains'].items():
         add('domain', code, name)
@@ -74,9 +76,40 @@ def generate(db, data, answers):
     for key, uid in data['pairs'].items():
         direct = key == uid or data['boardIds'].get(key) == uid
         add('drill_link', key, uid, 'direct' if direct else 'concept-skill')
+    tokens = set()
+    def clips(uid, board):
+        if board.get('time'):
+            require(uid == '2026-2-G-01' and len(board['time']) == len(board['steps']) == 4, 'Demo: '+uid)
+            for i, duration in enumerate(board['time'], 1):
+                vid = 'G01-'+str(i)
+                path = 'assets/demo/'+vid+'.wav'
+                digest = hashlib.sha256((BASE/path).read_bytes()).hexdigest()
+                require(digest == data['voices'][vid][2] and data['motion'][vid], 'Demo audio: '+vid)
+                yield i, path, 'anssaem-ai', round(duration*1000), digest
+            return
+        require(len(board['steps']) == len(board['audio']) == len(board['ms'])
+                and board['speaker'] == 'heami', 'Narration: '+uid)
+        for i, (token, duration) in enumerate(zip(board['audio'], board['ms']), 1):
+            require(re.fullmatch('[0-9a-f]{24}', token) and 1000 < duration < 45000, 'Clip: '+uid)
+            path = 'assets/pen/'+token+'.mp3'
+            digest = hashlib.sha256((BASE/path).read_bytes()).hexdigest()
+            lips = data['motion']['pen-'+token]
+            require(set(lips) <= set('0123456') and abs(len(lips)*40-duration) < 80, 'Mouth: '+uid)
+            require(data['audioChecks'][token] == [duration, digest], 'Audio content: '+uid)
+            tokens.add(token)
+            yield i, path, board['speaker'], duration, digest
+
     for uid, board in data['boards'].items():
         require(board['mark'] == answers[uid][0] and len(board['steps']) >= 3, 'Board: '+uid)
         add('board', uid, encode(board))
+        for clip in clips(uid, board):
+            add('board_audio', uid, *clip)
+    example = data['workedExample']
+    list(clips('ratio-practice', example))
+    add('concept_example', 'ratio-practice', encode(example))
+    require(tokens == set(data['audioChecks']), 'Audio index mismatch')
+    require({p.stem for p in (BASE/'assets/pen').glob('*.mp3')} == tokens, 'Unreferenced audio')
+    require(set(data['boardIds']) == eligible - {'2024-1-H-04'}, 'Incomplete board links')
     for uid, source in data['boardIds'].items():
         require(uid in eligible and answers[uid][1] == answers[source][1], 'Board answer: '+uid)
         add('board_link', uid, source)
@@ -132,6 +165,7 @@ def build(check=False):
         temp = Path(folder)
         db = sqlite3.connect(temp/'new.sqlite3')
         try:
+            data['audioChecks'] = load('audioChecks')
             generate(db, data, load('answers'))
             if check:
                 require(page.read_bytes() == html, 'Outdated index.html')
