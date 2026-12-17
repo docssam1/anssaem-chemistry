@@ -183,6 +183,11 @@ def content(db):
 
 def build(check=False):
     data = {key: load(key) for key in WEB}
+    answers = load('answers')
+    data['accepted15'] = {
+        k: [answers[f'{k}-{n:02}'][1] for n in range(1, len(rows) + 1)]
+        for k, rows in data['items'].items()
+    }
     template = (BASE/'src/template.html').read_text(encoding='utf8')
     require(template.count('__DATA__') == 1, 'Expected one template placeholder')
     html = template.replace('__DATA__', encode(data).replace('</', '<\\/')).encode('utf8')
@@ -192,7 +197,7 @@ def build(check=False):
         db = sqlite3.connect(temp/'new.sqlite3')
         try:
             data['audioChecks'] = load('audioChecks')
-            generate(db, data, load('answers'))
+            generate(db, data, answers)
             if check:
                 require(page.read_bytes() == html, 'Outdated index.html')
                 current = sqlite3.connect(database.as_uri()+'?mode=ro', uri=True)
