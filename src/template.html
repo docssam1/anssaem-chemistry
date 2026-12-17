@@ -726,6 +726,177 @@ body>header .top14 button:focus-visible,.links14 button:focus-visible{outline:3p
  #app .sheet-tools .examPrint15[open]>div{position:absolute;z-index:12;right:0;top:calc(100% + 4px);background:white;box-shadow:0 6px 18px #29334914;border:1px solid #dbdfe6;padding:8px;border-radius:10px;min-width:155px;display:grid}
  #app .sheet-tools .examPrint15[open]>div>button{width:100%;padding:6px;min-height:44px}
 }
+/* One question and its answer control form a single reading unit. */
+.exam16{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,32%);align-items:start;gap:20px}
+.exam16 .page16,.picks16,.zoom16{background:#fff;border:1px solid #e7dce1;border-radius:14px;color:#14243f;min-width:0;padding:clamp(12px,1.65vw,24px)}
+.page16 .lineup15{border-bottom:1px solid #efe8eb;margin-bottom:16px}
+.exam16 small,.picks16 #count16{font-size:14px;color:#66576b;font-weight:650}
+.exam16 :is(button,select),.zoom16 button,.recap16 button{min-height:44px;font-size:15px;line-height:1.25;padding:8px 12px}
+.exam16 #pick16{background-color:white;font-weight:750;font-size:17px;max-width:168px}
+.paper16{width:100%;min-width:0}
+.paper16 :is(canvas,img){width:100%;height:auto;display:block;max-width:100%;margin:auto}
+.page16 .paper16 :is(canvas,img){cursor:zoom-in}
+.paper16 :is(canvas,img)+:is(canvas,img){margin-top:16px;border-top:1px solid #e2dce0;padding-top:14px}
+.loading16,.error16{display:grid;text-align:center;justify-items:center;place-content:center;min-height:180px;gap:8px;color:#65556a;line-height:1.5}
+.picks16{position:sticky;top:94px}
+.choices16,.travel16{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#app .choices16 button{min-width:0;min-height:49px;color:#283955;box-shadow:none;font-size:23px;padding:0;background:white;border:1px solid #d9d0d7;border-radius:9px}
+#app .choices16 button[aria-pressed=true],#app .ansGrid15 button[aria-pressed=true]{background:#a4225d;color:#fff;border-color:#a4225d}
+#app :is(.choices16,.ansGrid15) button.correct15{background:#ddf6ea;color:#005d42;border-color:#218665;opacity:1}
+#app :is(.choices16,.ansGrid15) button.wrong15{background:#ffe5e5;color:#a0222b;border-color:#c23c42;opacity:1}
+.travel16{grid-template-columns:auto 1fr auto;margin-top:12px;gap:5px}
+.travel16 #next16{grid-column:3;background:#f9e9f1;color:#961b51;border-color:#efc7d8}
+.travel16 #clear16{justify-self:center;border-color:transparent;background:none;font-weight:600}
+.exam16 button:disabled{opacity:.46;cursor:default}
+#app .picks16 :is(#send15,#results16){background:#a4225d;color:#fff;border:1px solid #a4225d;width:100%;margin-top:14px;font-weight:750}
+#app .picks16 #send15:disabled{background:#f6f1f4;border-color:#eadfe5;color:#756873;opacity:1}
+#app .ansRow15 button.jump16{font-size:14px;min-width:0;white-space:nowrap;font-weight:750;color:#88244f}
+#app .checked16{font-weight:600;color:#176853;padding:10px 0;font-size:16px}
+#app .recap16 button{font-size:14px;padding:6px 10px}
+#app .recap16>div{display:flex;gap:6px}
+#app .recap16 {padding:0;flex-wrap:wrap}
+.zoom16{padding:0;margin:auto;max-height:95dvh;max-width:96vw;width:min(1140px,96vw);overflow:hidden}
+.zoom16 .lineup15{padding:10px 16px;border-bottom:1px solid #eee}
+.zoom16 .pan16{overflow:auto;overscroll-behavior:contain;max-height:calc(94dvh - 70px);padding:14px;background:white}
+.zoom16 .pan16 .paper16{min-width:min(690px,165vw)}
+.zoom16::backdrop{background:rgba(19,24,42,.6)}
+html:has(.zoom16[open]){overflow:hidden}
+@media(hover:hover){#app .choices16 button[aria-pressed=false]:not(:disabled):hover{background:#fbeef4;border-color:#b2326a}}
+@media(max-width:850px){
+ .exam16{grid-template-columns:minmax(0,1fr);gap:12px}
+ .picks16{position:static}
+ .page16 .lineup15{margin-bottom:12px;padding-bottom:9px}
+ .picks16 .lineup15{padding-bottom:8px}
+ .exam16 #pick16{max-width:156px}
+ .exam16 button{padding-inline:10px}
+ #app .choices16 button{min-height:45px}
+ .travel16{margin-top:7px}
+ #app .picks16 :is(#send15,#results16){margin-top:8px}
+}
+@media(max-width:360px){
+ .exam16 .page16,.picks16{padding:10px}
+ .exam16 button,.recap16 button{font-size:14px;padding-inline:7px}
+ .exam16 #pick16{max-width:126px;font-size:15px}
+}
+@media print{
+ .page16,.paper16,.exam16,.picks16{break-inside:avoid}
+ .picks16{position:static}
+ .exam16{display:block}
+ .exam16 button:not([data-opt]),.recap16,.mode15{display:none!important}
+ .paper16 :is(canvas,img){max-height:180mm;object-fit:contain}
+ .zoom16{display:none}
+}
+#diag16 {
+  --d16-ink:#17342e; --d16-muted:#526660; --d16-rule:#d7e2dc;
+  --d16-accent:#087361; --d16-soft:#e8f4ef;
+  margin:20px 0; padding:clamp(16px,3vw,30px); background:#fff; color:var(--d16-ink);
+  border:1px solid var(--d16-rule); border-top:3px solid var(--d16-accent); border-radius:8px;
+}
+#diag16 h2,#diag16 h3,#diag16 h4,#diag16 p {margin:0}
+#diag16 h2 {font-size:clamp(21px,4vw,30px); line-height:1.3}
+#diag16 h3 {font-size:19px; line-height:1.35}
+#diag16 h4 {font-size:15px}
+#diag16 .d16head {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#diag16 .d16head small,#diag16 .d16sub,#diag16 .d16status,#diag16 li small {color:var(--d16-muted)}
+#diag16 .d16head small {font-weight:700;letter-spacing:.04em}
+#diag16 .d16score {display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+#diag16 .d16score strong {font-size:clamp(28px,5vw,42px);color:var(--d16-accent);line-height:1}
+#diag16 .d16score span {font-size:14px;font-weight:700}
+#diag16 .d16status {margin-top:8px;font-size:14px}
+#diag16 > section {margin-top:22px;padding-top:18px;border-top:1px solid var(--d16-rule)}
+#diag16 .d16sub {font-size:14px;margin:4px 0 12px}
+#diag16 .d16bars {display:grid;grid-template-columns:repeat(auto-fit,minmax(91px,1fr));gap:12px 8px}
+#diag16 .d16bar {display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0;gap:2px}
+#diag16 .d16barplot {
+  width:100%;height:106px;display:flex;align-items:flex-end;justify-content:center;
+  border-bottom:1px solid #8ba59a;
+  background:repeating-linear-gradient(to top,transparent 0,transparent calc(25% - 1px),#dce8e2 calc(25% - 1px),#dce8e2 25%);
+}
+#diag16 .d16barplot i {display:block;width:42%;max-width:34px;background:var(--d16-accent);border-radius:3px 3px 0 0}
+#diag16 .d16bar b {color:var(--d16-accent);font-size:15px}
+#diag16 .d16bar small {font-size:12px;color:var(--d16-muted)}
+#diag16 .d16bar span {font-size:13px;font-weight:650;line-height:1.35;overflow-wrap:anywhere}
+#diag16 .d16series {margin-top:12px}
+#diag16 .d16series svg {display:block;width:100%;height:auto;max-height:210px}
+#diag16 .d16series svg text {font-size:11px;fill:var(--d16-muted)}
+#diag16 .d16grid {stroke:#d7e2dc;stroke-width:1}
+#diag16 .d16line {fill:none;stroke:var(--d16-accent);stroke-width:2.5;stroke-linejoin:round}
+#diag16 .d16series circle {fill:var(--d16-accent);stroke:white;stroke-width:1}
+#diag16 ul,#diag16 ol {padding:0;margin:0;list-style:none}
+#diag16 .d16history {display:flex;flex-wrap:wrap;gap:5px}
+#diag16 button {font:inherit;cursor:pointer}
+#diag16 .d16history button,#diag16 .d16focus button,#diag16 .d16recs button {
+  border:1px solid var(--d16-rule);border-radius:6px;background:#fff;color:var(--d16-accent);padding:8px 10px;
+}
+#diag16 .d16history button {display:flex;gap:6px;align-items:baseline;flex-wrap:wrap;font-size:12px}
+#diag16 .d16focus {display:grid;gap:6px;margin:9px 0}
+#diag16 .d16focus li,#diag16 .d16types li {display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap}
+#diag16 .d16focus button {text-align:left;font-weight:700}
+#diag16 .d16types {margin-top:10px}
+#diag16 summary,.diagGoal16 summary {cursor:pointer;font-weight:700;color:var(--d16-accent,#087361);padding:9px 0}
+#diag16 .d16types li {padding:7px 0;border-bottom:1px solid var(--d16-rule)}
+#diag16 .d16types li span {flex:1}
+#diag16 .d16recs li {display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--d16-rule);break-inside:avoid}
+#diag16 .d16recs li small {display:block;font-size:12px;margin:3px 0}
+#diag16 .d16recs li p {font-size:14px;line-height:1.55}
+#diag16 .d16recs button {flex-shrink:0}
+#diag16 .d16source {font-size:13px}
+#diag16 .d16source summary {padding:5px 0}
+#diag16 .d16source > a,#diag16 .d16source > button {display:inline-block;margin:2px 5px 4px 0;padding:5px 8px}
+#diag16 button:focus-visible,#diag16 summary:focus-visible,.diagGoal16 summary:focus-visible {outline:2px solid #087361;outline-offset:2px}
+.diagGoal16 {margin-top:12px;border-top:1px solid #d7e2dc}
+@media(max-width:480px) {
+  #diag16 .d16bars {grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 5px}
+  #diag16 .d16barplot {height:84px}
+  #diag16 .d16recs li {flex-wrap:wrap}
+  #diag16 button {min-height:38px}
+}
+@media print {
+  #diag16 {padding:12px 0;border:0;border-top:2px solid #17342e;border-radius:0}
+  #diag16 .d16bars {grid-template-columns:repeat(7,minmax(0,1fr))}
+  #diag16 .d16barplot {height:66px}
+  #diag16 .d16series,#diag16 .d16bar {break-inside:avoid}
+  #diag16 .d16history button,#diag16 .d16focus button,#diag16 .d16recs button {border:0;padding:2px;color:#17342e}
+  #diag16 .d16recs button {display:none}
+  #diag16 .d16source {display:none}
+  #diag16 .d16barplot i {background:#087361;print-color-adjust:exact}
+}
+#app .item15 .qtitle16{border:0;background:none;display:block;color:#1a3049;font-size:inherit;padding:3px 0;min-height:32px;text-align:left;font-weight:750}
+#app .item15 .qtitle16:hover{text-decoration:underline}
+#diag16 .goalpanel{box-shadow:none;border:none;padding:0;margin-top:12px}
+#diag16 .goalpanel .space{margin-top:0}
+#diag16 .goalpanel :is(.goalhelp,.goalset){margin:6px 0}
+#diag16 .goalpanel .prizeInfo8{margin:4px 0 0}
+#diag16 .goalpanel .goalhelp{line-height:1.5}
+#diag16 .d16barplot i{background:#178270}
+#diag16 .d16bar:has(i[style="height:0%"]) b{color:#a83924}
+#diag16 .d16bar span{word-break:keep-all}
+#diag16 .d16series svg text{font-size:15px;font-weight:700}
+#diag16 .d16recs li>div{flex:1 1 185px;min-width:0}
+#diag16 .d16recs li>div>b{border-left:3px solid #efad59;padding-left:8px}
+#diag16 .d16recs li button{margin-right:4px}
+#diag16 .d16focus li{border-bottom:1px solid #e3eee9;padding:8px 0}
+#diag16 .d16focus li button:last-child{font-size:14px;font-weight:650}
+#diag16 .d16focus small{flex:1 1 106px}
+#diag16 .d16types li span{min-width:6em}
+@media(max-width:600px){#diag16 .d16series svg text{font-size:18px}#diag16 .d16focus li button{font-size:14px}#diag16 .d16recs li{gap:4px}}
+
+
+#diag16 .first16 .d16barplot i{background:#bc4c22}
+#diag16 .first16 b,#diag16 .first16 span,#diag16 .d16sub b{color:#a23e19}
+#diag16 .d16comparison{margin:12px 0;color:#3b5356;font-size:15px}
+#diag16 .d16comparison strong{color:#0a6659;background:#e8f4ef;padding:5px 8px;border-radius:5px;display:inline-block}
+#diag16 .goalpanel details{padding:0;margin:0;border:0;background:transparent}
+#diag16 .goalpanel details summary{padding:8px 0}
+#diag16 .goalpanel #priority details{padding-block:4px}
+#diag16 .d16focus li{display:grid;grid-template-columns:1fr auto;gap:4px 12px}
+#diag16 .d16focus li button:last-child{grid-column:2;grid-row:1 / 3}
+#diag16 .d16focus li button:first-child{border:0;padding:0;min-height:32px}
+@media(max-width:575px){
+ .exam16 .page16{margin-inline:-9px;padding-inline:6px}
+ .page16 .lineup15{padding-inline:6px}
+ #diag16 .d16focus li small{font-size:13px}
+}
  </style></head>
 <body><header><div class="wrap"><button class="labbrand" onclick="go(6)" aria-label="안쌤 화학대회 교실 홈"><img src="assets/info_logo.png" alt="안쌤 영재교육연구소"></button><nav id="nav" aria-label="주 메뉴"></nav><button type="button" id="soundtoggle8" class="soundtoggle8" aria-label="음소거" aria-pressed="false"></button><span id="soundstatus8" class="soundstatus8" role="status" aria-live="polite"></span></div></header>
 <main class="wrap" id="app"></main>
@@ -740,7 +911,7 @@ const paperTitle=k=>P[k].year.replace('-','년 ')+(P[k].year.includes('-')?'차'
 const opt=(v,t,k)=>'<option value="'+v+'" '+(v===k?'selected':'')+'>'+t+'</option>';
 const num=(n)=>String(n).padStart(2,'0'),pct=(a,b)=>b?Math.round(1000*a/b)/10:0;
 const ext=(url,t,cls='link')=>'<a class="'+cls+'" target="_blank" rel="noopener" href="'+(url.startsWith('https://olympiad.kchem.org/')?url.replaceAll('&','&amp;'):encodeURI(url))+'">'+t+'</a>';
-const pdf=(k,n=1)=>P[k].Q+'#page='+R[k][n-1][3], all=keys.flatMap(k=>R[k].map((r,i)=>({k,n:i+1,r})));
+const all=keys.flatMap(k=>R[k].map((r,i)=>({k,n:i+1,r})));
 const title=(cap,h,p,actions='')=>'<div class="top titleline"><div><div class="over">'+cap+'</div><h1>'+h+'</h1><p>'+p+'</p></div>'+actions+'</div>';
 const choose=(id,k,extra='')=>'<select aria-label="시험지 선택" id="'+id+'">'+extra+keys.map(q=>opt(q,paperTitle(q),k)).join('')+'</select>';
 function load(){const entry=progress[current]||{},p=entry.quick15||entry;chosen=new Set((p.right||[]).filter(n=>R[current][n-1]?.[5]));done=!!p.done}
@@ -787,7 +958,7 @@ function openReview(k,mode='quick'){current=k;testMode15=mode;load();persist15()
 const rowhtml=({r,k,n},showSame=true)=>{
  const note=(r[4]&&showSame?' · '+(k.endsWith('G')?'심화':'일반')+' '+r[4]+'번과 공통':'')+(r[6].length?' · '+r[6].join(' · '):'');
  return '<article class="hit15"><div><small>'+paperTitle(k)+'　<b>'+n+'번</b>'+(r[5]!==1?' <span class="pill">'+(r[5]?'복수 정답':'삭제')+'</span>':'')+'</small>'+
- '<a href="'+pdf(k,n)+'" target="_blank" rel="noopener" title="문제 원문 열기">'+htmlEscape(r[1])+' <span aria-hidden="true">↗</span></a>'+
+ '<button type="button" class="qtitle16" onclick="expand16(\''+k+'\','+n+')">'+htmlEscape(r[1])+'</button>'+
  '<small>'+C[r[0]]+' · '+r[2]+note+'</small>'+(r[7]?'<small class="bad">'+htmlEscape(r[7])+'</small>':'')+'</div>'+
  '<div class="item15">'+penLink(k,n)+'<details name="hitMore15"><summary aria-label="'+paperTitle(k)+' '+n+'번 더보기">더보기</summary><div>'+reviewLinks(k,n)+'<button type="button" onclick="openFromItem(\''+k+'\','+n+')">개념 수업</button></div></details></div></article>'
 };
@@ -803,7 +974,7 @@ function examHeading15(k){
  const online=testMode15==='online';
  return '<div class="grade14"><h1>기출 시험</h1>'+choose('paper',k)+'</div>'+
  '<div class="mode15"><div role="group" aria-label="시험 방식"><button id="online15" aria-pressed="'+online+'" onclick="selectMode15(\'online\')">온라인 테스트</button><button id="quick15" aria-pressed="'+!online+'" onclick="selectMode15(\'quick\')">빠른 채점</button></div>'+
- '<details class="tools14"><summary>시험 자료</summary><div class="tools">'+(online?'':ext(P[k].Q,'문제지 ↗','btn'))+ext(P[k].K+'#page='+P[k].kp,'공식 답안 ↗','btn')+penShelf(k)+practiceButton(k)+'</div></details></div>'
+ '<details class="tools14"><summary>시험 자료</summary><div class="tools">'+ext(P[k].Q,'전체 문제지 ↗','btn')+ext(P[k].K+'#page='+P[k].kp,'공식 답안 ↗','btn')+penShelf(k)+practiceButton(k)+'</div></details></div>'
 }
 function result15(k){
  const data=answers15(k),correct=[],missing=[],key=D.accepted15[k];
@@ -814,62 +985,358 @@ function result15(k){
  });
  return {correct,missing,n:key.filter(Boolean).length}
 }
-function onlinePaper15(k){
- const data=answers15(k),key=D.accepted15[k],rows=R[k],locked=data.submitted;
- const choices=['①','②','③','④'],letters=['2021-H','2022-H','2023-H'].includes(k);
- const result=result15(k);
- const item=(r,i)=>{
-  const n=i+1,value=data.answers[n],allowed=key[i];
-  const label='<b>'+n+'번</b>';
-  if(!allowed)return '<div class="ansRow15 skip15">'+label+'<span>채점 제외</span></div>';
-  const options=choices.map((text,j)=>{
-   const a=j+1,correct=allowed.includes(String(a));
-   return '<button type="button" data-opt="'+a+'" aria-label="'+n+'번 보기 '+a+'" aria-pressed="'+(value===a)+'"'+(locked?' disabled class="'+(correct?'correct15':value===a?'wrong15':'')+'"':'')+'>'+(letters?'ABCD'[j]:text)+'</button>'
-  }).join('');
-  return '<div class="ansRow15" data-no="'+n+'" role="group" aria-label="'+n+'번">'+label+options+(locked?'<small>'+(value?allowed.includes(String(value))?'정답':'오답':'빈칸')+'</small>':'')+'</div>'
- };
- const list='<div class="ansGrid15">'+rows.map(item).join('')+'</div>';
- $('app').innerHTML=examHeading15(k)+'<section class="onlineSheet15"><div class="lineup15">'+
- '<h2>'+(locked?result.correct.length+' / '+result.n+' 정답':'답안 입력')+'</h2>'+ext(P[k].Q,'문제지 열기 ↗','btn')+'</div>'+
- (locked?'<details><summary>내 답과 정답</summary><p>초록색은 정답, 빨간색은 내가 고른 오답입니다.</p>'+list+'</details>':list)+
- '<div class="submit15">'+(locked?'<button type="button" id="retry15">다시 풀기</button>':'<span id="meter15" role="status"></span><button id="blank15">첫 빈칸</button><button id="send15">채점하기</button>')+'</div></section><div id="report"></div>';
- $('paper').onchange=e=>change(e.target.value);
- if(locked){
-  chosen=new Set(result.correct);done=true;report();
-  $('retry15').onclick=()=>{
-   if(!confirm('이 회차의 온라인 답안을 지우고 다시 풀까요?'))return;
-   data.answers={};data.submitted=false;persist15();grade();window.scrollTo(0,0)
-  };
-
-  return
+// Coordinates are measured in half PDF points. The page header can contain an answer.
+// Render only the body of this item, including any shared material in reading order.
+const source16=(()=>{
+ const assets=new URL('./assets/pdfjs/',document.baseURI).href;
+ let previous=null,engine=null,renderJob=null,token=0;
+ window.kmOffline16=Object.create(null);
+ const reader=()=>engine??=import(assets+'pdf.min.mjs').then(lib=>{
+  lib.GlobalWorkerOptions.workerSrc=assets+'pdf.worker.min.mjs';
+  return lib
+ }).catch(e=>{engine=null;throw e});
+ function fetchLocal(k){
+  if(window.kmOffline16[k])return Promise.resolve(window.kmOffline16[k]);
+  return new Promise((resolve,reject)=>{
+   const t=document.createElement('script');
+   t.src='./assets/exam16/'+k+'.js';
+   t.onload=()=>{t.remove();window.kmOffline16[k]?resolve(window.kmOffline16[k]):reject(new Error('local'))};
+   t.onerror=()=>{t.remove();reject(new Error('local'))};document.head.append(t)
+  })
  }
+ async function document16(k,signal,upload){
+  const [lib,bytes]=await Promise.all([reader(),upload?upload.arrayBuffer():fetch(P[k].Q,{signal,credentials:'omit',referrerPolicy:'no-referrer'}).then(r=>{
+   if(!r.ok)throw new Error('http');return r.arrayBuffer()
+  })]);
+  const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');
+  if(hash!==D.testWindows[k].sha)throw new Error('revision');
+  if(signal.aborted)throw new Error('cancel');
+  const task=lib.getDocument({data:new Uint8Array(bytes),standardFontDataUrl:assets+'standard_fonts/',useSystemFonts:false,useWasm:false,isEvalSupported:false});
+  signal.addEventListener('abort',()=>{task.destroy().catch(()=>{})},{once:true});
+  return task.promise
+ }
+ function get(k,file){
+  if(previous?.key===k&&!file)return previous.promise;
+  previous?.abort.abort();
+  const abort=new AbortController(),local=!/^https?:/i.test(P[k].Q);
+  const promise=(local?fetchLocal(k):document16(k,abort.signal,file)).catch(err=>{
+   if(previous?.abort===abort)previous=null;throw err
+  });
+  previous={key:k,promise,abort};return promise
+ }
+ async function draw(k,n,box,file){
+  const tick=++token;
+  renderJob?.cancel();renderJob=null;
+  const [pageNo,question,common]=D.testWindows[k].items[n-1],areas=common?[common,question]:[question];
+  const old=()=>tick!==token||!box.isConnected;
+  box.setAttribute('aria-busy','true');
+  box.innerHTML='<span class="loading16" role="status">문제 불러오는 중…</span>';
+  const timeout=setTimeout(()=>{if(!old()&&box.getAttribute('aria-busy')==='true')box.querySelector('.loading16').textContent='공식 문제지를 불러오는 중입니다.'},4000);
+  const limit=setTimeout(()=>{if(!old()&&previous?.key===k){previous.abort.abort();previous=null}},26000);
+  try{
+   const doc=await get(k,file);if(old())return;
+   const page=doc.getPage?await doc.getPage(pageNo):null;
+   if(old())return;
+   const group=document.createDocumentFragment();
+   for(const area of areas){
+    const [x,y,u,v]=area,alt=area===common?'공통 자료':paperTitle(k)+' '+n+'번 문제와 보기';
+    let pic;
+    if(page){
+     const scale=3.2;
+     pic=document.createElement('canvas');pic.width=Math.ceil((u-x)*scale/2);pic.height=Math.ceil((v-y)*scale/2);
+     pic.setAttribute('role','img');pic.setAttribute('aria-label',alt);
+     const task=page.render({canvasContext:pic.getContext('2d',{alpha:false}),viewport:page.getViewport({scale}),transform:[1,0,0,1,-x*scale/2,-y*scale/2],annotationMode:0});
+     renderJob=task;await task.promise;if(old())return;
+     renderJob=null;
+     // Keep the full-resolution rendering for enlargement and let the browser
+     // downsample a still image rather than a live canvas on small screens.
+     const still=new Image();still.alt=alt;still.src=pic.toDataURL('image/png');
+     await still.decode();if(old())return;pic=still
+    }else{
+     pic=new Image();pic.alt=alt;pic.src=doc[pageNo+':'+area.join(',')];await pic.decode();if(old())return
+    }
+    group.append(pic)
+   }
+   if(!old()){const zoom=box.closest('.page16')?.querySelector('#expand16');if(zoom)zoom.disabled=false;box.replaceChildren(group);box.dataset.item=k+'-'+n;box.setAttribute('aria-busy','false')}
+  }catch(e){
+   if(old())return;
+   box.setAttribute('aria-busy','false');
+   const official=/^https?:/i.test(P[k].Q);
+   box.innerHTML='<div class="error16" role="alert"><p>'+(e.message==='revision'?'선택한 회차와 문제지가 일치하지 않습니다.':'문제를 불러오지 못했습니다.')+'</p><button type="button">다시 시도</button>'+
+    (official?' <label class="btn">저장한 문제지 선택<input type="file" accept="application/pdf" hidden></label>':'')+'</div>';
+   box.querySelector('button').onclick=()=>draw(k,n,box);
+   const input=box.querySelector('input');
+   if(input)input.onchange=()=>{if(input.files.length)draw(k,n,box,input.files[0])}
+  }finally{clearTimeout(timeout);clearTimeout(limit)}
+ }
+ return {draw}
+})();
+function closePicture16(dialog) {
+ if(dialog.open)dialog.close();
+ dialog.remove()
+}
+function expand16(k,n,original){
+ const dialog=document.createElement('dialog');
+ dialog.className='zoom16';dialog.setAttribute('aria-label',paperTitle(k)+' '+n+'번');
+ dialog.innerHTML='<div class="lineup15"><strong>'+paperTitle(k)+' · '+n+'번</strong><button type="button">닫기</button></div><div class="pan16"><div class="paper16"></div></div>';
+ document.body.append(dialog);
+ dialog.addEventListener('close',()=>dialog.remove(),{once:true});
+ dialog.querySelector('button').onclick=()=>closePicture16(dialog);
+ dialog.onclick=e=>{if(e.target===dialog)closePicture16(dialog)};
+ dialog.showModal();
+ const panel=dialog.querySelector('.paper16');
+ if(original?.dataset.item===k+'-'+n){
+  original.querySelectorAll('canvas,img').forEach(c=>{
+   const copy=c.cloneNode(false);if(c.tagName==='CANVAS')copy.getContext('2d').drawImage(c,0,0);
+   panel.append(copy)
+  })
+ }else source16.draw(k,n,panel)
+}
+function itemLink16(k,n,text='문제 보기'){
+ return '<button type="button" class="btn" onclick="expand16(\''+k+'\','+n+')">'+text+'</button>'
+}
+function onlinePaper15(k,startView){
+ const data=answers15(k),key=D.accepted15[k],rows=R[k],locked=data.submitted;
+ const labels=['2021-H','2022-H','2023-H'].includes(k)?['Ⓐ','Ⓑ','Ⓒ','Ⓓ']:['①','②','③','④'];
+ const result=result15(k),len=rows.length;
+ let n=(Number.isInteger(data.at)&&data.at>=1&&data.at<=len)?data.at:1;
+ const mode=startView||(locked?'score':'item');
+ const bar=()=>'<div class="submit15">'+(locked?
+   '<button type="button" id="retry15">다시 풀기</button><button type="button" id="results16">분석지</button>':
+   '<span id="meter15" role="status"></span><button id="blank15">첫 빈칸</button><button id="send15">채점하기</button>')+'</div>';
+ const options=no=>labels.map((text,j)=>{
+  const a=j+1,correct=key[no-1].includes(String(a)),selected=data.answers[no]===a;
+  return '<button type="button" data-opt="'+a+'" aria-label="'+no+'번 보기 '+(labels[0]==='①'?a:'ABCD'[j])+'" aria-pressed="'+selected+'"'+(locked?' disabled class="'+(correct?'correct15':selected?'wrong15':'')+'"':'')+'>'+text+'</button>'
+ }).join('');
+ const gridItem=(_,i)=>{
+  const no=i+1,allowed=key[i],value=data.answers[no];
+  return '<div class="ansRow15'+(!allowed?' skip15':'')+'" data-no="'+no+'" role="group" aria-label="'+no+'번">'+
+   '<button class="jump16" data-jump="'+no+'" aria-label="'+no+'번 문제 보기">'+no+'번</button>'+
+   (!allowed?'<span>채점 제외</span>':options(no)+(locked?'<small>'+(value?allowed.includes(String(value))?'정답':'오답':'빈칸')+'</small>':''))+'</div>'
+ };
+ const hint=()=>!key[n-1]?'채점 제외':!data.answers[n]?'미응답':key[n-1].includes(String(data.answers[n]))?'정답':'오답';
+ const app=$('app');
+ const top=examHeading15(k);
+ const summary='<div class="lineup15 recap16"><div><button id="review16">문항별 확인</button> <button id="grid16">전체 답안</button></div><button id="retry15">다시 풀기</button></div>';
+ const selector='<select id="pick16" aria-label="문항 이동">'+rows.map((r,i)=>opt(i+1,(i+1)+'번'+(!key[i]?' · 제외':data.answers[i+1]?' · 응답':''),n)).join('')+'</select>';
+ const single=()=>{
+  const good=key[n-1],msg=locked&&good?'<div class="checked16"><strong>'+hint()+'</strong>　정답 '+[...good].map(a=>labels[+a-1]).join(' 또는 ')+'</div>':'';
+  return '<div class="exam16"><section class="page16"><div class="lineup15"><div>'+selector+' <small>/ '+len+'</small></div><button type="button" id="expand16">확대</button></div>'+
+   '<div id="question16" class="paper16" aria-label="'+n+'번"></div></section>'+
+   '<section class="picks16"><div class="lineup15"><button id="grid16">전체 답안</button><span id="count16" role="status"></span></div>'+
+   (good?'<div class="choices16" data-no="'+n+'" role="group" aria-label="'+n+'번 답안">'+options(n)+'</div>':'<p class="checked16">채점 제외 문항입니다.</p>')+msg+
+   '<div class="travel16"><button id="prev16" '+(n===1?'disabled':'')+'>← 이전</button>'+
+   (locked?penLink(k,n):good?'<button id="clear16">선택 해제</button>':'')+
+   '<button id="next16" '+(n===len?'disabled':'')+'>다음 →</button></div>'+
+   (locked?'<button id="results16">분석지 보기</button>':'<button id="send15">채점하고 분석지 보기</button>')+'</section></div>'
+ };
+ app.innerHTML=top+(mode==='score'?summary+'<div id="report"></div>':mode==='grid'?
+   '<section class="onlineSheet15"><div class="lineup15"><button id="review16">← 문제로 돌아가기</button><strong>전체 답안</strong></div><div class="ansGrid15">'+rows.map(gridItem).join('')+'</div>'+bar()+'</section>':single());
+ $('paper').onchange=e=>change(e.target.value);
+ const show=(next,focus)=>{
+  onlinePaper15(k,next);window.scrollTo(0,0);
+  if(focus)$(focus)?.focus({preventScroll:true})
+ };
+ const move=(target,focus)=>{
+  if(target<1||target>len)return;
+  data.at=target;persist15();show('item',focus)
+ };
  const meter=()=>{
-  const {missing,n}=result15(k);
-  $('meter15').textContent=(n-missing.length)+' / '+n+' 입력'+(persisted?'':' · 저장 꺼짐');
-  $('blank15').disabled=!missing.length;
-  $('send15').disabled=n===missing.length
+  const {missing,n:total}=result15(k);
+  const status=$('meter15')||$('count16');
+  if(status)status.textContent=(total-missing.length)+' / '+total+' 응답'+(persisted?'':' · 저장 꺼짐');
+  if($('blank15'))$('blank15').disabled=!missing.length;
+  if($('send15'))$('send15').disabled=total===missing.length;
+  if($('clear16'))$('clear16').disabled=!data.answers[n];
+  if($('pick16')&&key[n-1])$('pick16').options[n-1].textContent=n+'번'+(data.answers[n]?' · 응답':'')
  };
- document.querySelector('.ansGrid15').onclick=e=>{
-  const b=e.target.closest('[data-opt]');if(!b)return;
-  const row=b.closest('[data-no]'),n=+row.dataset.no,v=+b.dataset.opt;
-  if(data.answers[n]===v)delete data.answers[n];else data.answers[n]=v;
-  row.querySelectorAll('button').forEach(el=>el.setAttribute('aria-pressed',String(+el.dataset.opt===data.answers[n])));
+ if($('grid16'))$('grid16').onclick=()=>show('grid','review16');
+ if($('review16'))$('review16').onclick=()=>show('item','pick16');
+ if($('results16'))$('results16').onclick=()=>show('score');
+ if(mode==='item'){
+  const box=$('question16'),zoom=$('expand16');zoom.disabled=true;
+  source16.draw(k,n,box).finally(()=>{zoom.disabled=!box.dataset.item});
+  $('prev16').onclick=()=>move(n-1,'pick16');$('next16').onclick=()=>move(n+1,'pick16');
+  $('pick16').onchange=e=>move(+e.target.value,'pick16');
+  $('expand16').onclick=()=>expand16(k,n,box);
+  box.onclick=e=>{if(e.target.matches('img,canvas'))expand16(k,n,box)};
+ }
+ const field=app.querySelector('.ansGrid15,.choices16');
+ function pick(row,v){
+  const no=+row.dataset.no;
+  if(locked||!key[no-1])return;
+  if(v&&data.answers[no]!==v)data.answers[no]=v;else delete data.answers[no];
+  row.querySelectorAll('[data-opt]').forEach(el=>el.setAttribute('aria-pressed',String(+el.dataset.opt===data.answers[no])));
   persist15();meter()
+ }
+ if(field)field.onclick=e=>{
+  const jump=e.target.closest('[data-jump]');if(jump)return move(+jump.dataset.jump,'pick16');
+  const b=e.target.closest('[data-opt]');if(b)pick(b.closest('[data-no]'),+b.dataset.opt)
  };
- $('blank15').onclick=()=>{
-  const n=result15(k).missing[0],b=document.querySelector('[data-no="'+n+'"] button');
-  if(b){b.focus({preventScroll:true});b.scrollIntoView({block:'center'})}
- };
- $('send15').onclick=()=>{
-  const {correct,missing}=result15(k);
-  if(missing.length&&!confirm('빈칸 '+missing.length+'개는 0점으로 채점할까요?'))return;
-  const entry=progress[k];
-  if(!entry.quick15)entry.quick15={right:entry.right||[],done:!!entry.done};
-  chosen=new Set(correct);done=true;data.submitted=true;
-  Object.assign(entry,{right:correct,done:true,latest15:'online'});
-  recordExam(k,true);persist15();grade();$('report').scrollIntoView({block:'start'})
- };
+ if($('clear16'))$('clear16').onclick=()=>pick(field,0);
+ if(locked){
+  chosen=new Set(result.correct);done=true;
+  if(mode==='score')report();
+  if($('retry15'))$('retry15').onclick=()=>{
+   if(!confirm('이 회차의 온라인 답안을 지우고 다시 풀까요?'))return;
+   data.answers={};data.submitted=false;data.at=1;persist15();show('item')
+  };
+ }else{
+  if($('blank15'))$('blank15').onclick=()=>move(result15(k).missing[0],'pick16');
+  $('send15').onclick=()=>{
+   const {correct,missing}=result15(k);
+   if(missing.length&&!confirm('빈칸 '+missing.length+'개는 0점으로 채점할까요?'))return;
+   const entry=progress[k];
+   if(!entry.quick15)entry.quick15={right:entry.right||[],done:!!entry.done};
+   chosen=new Set(correct);done=true;data.submitted=true;
+   Object.assign(entry,{right:correct,done:true,latest15:'online'});
+   recordExam(k,true);persist15();show('score')
+  }
+ }
  meter()
+}
+/* Diagnosis view. Call after attachGoal and pickReview have mounted. */
+function mountDiag16(k, rows, miss, right) {
+  const report = document.getElementById('report');
+  if (!report || !P[k] || !rows.length) return;
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({
+    '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+  })[c]);
+  const rate = (a,b) => b ? Math.round(1000*a/b)/10 : 0;
+  const id = x => k+'-'+String(x.n).padStart(2,'0');
+  const online = testMode15 === 'online' && !!progress[k]?.test15?.submitted;
+  const answered = online ? progress[k].test15.answers || {} : {};
+  const blank = online ? miss.filter(x => !answered[x.n]).length : 0;
+  const groups = field => {
+    const map = new Map();
+    rows.forEach(x => {
+      const c = x.r[field];
+      if (!map.has(c)) map.set(c,{c,all:[],miss:[]});
+      map.get(c).all.push(x);
+    });
+    const missed = new Set(miss.map(x => x.n));
+    for (const g of map.values()) {
+      g.miss = g.all.filter(x => missed.has(x.n));
+      g.right = g.all.length-g.miss.length;
+      g.rate = rate(g.right,g.all.length);
+    }
+    return [...map.values()];
+  };
+  const areas = groups(0), types = groups(2);
+  const priority = a => a.filter(g=>g.miss.length).sort((a,b)=>
+    b.miss.length-a.miss.length || a.rate-b.rate || String(a.c).localeCompare(String(b.c),'ko'));
+  const weak = priority(areas), weakTypes = priority(types);
+  const scope = document.createElement('section');
+  scope.id = 'diag16';
+  const gradeText = {G:'일반', A:'심화', H:'통합'};
+  const history = Object.keys(P).filter(q=>progress[q]?.done && P[q].level===P[k].level).map(q=>{
+    const e=progress[q], valid=R[q].filter(r=>r[5]).length;
+    let hits;
+    if(q===k) {hits=right} else if(e.latest15==='online' && e.test15?.submitted) {
+      const a=e.test15.answers||{}, key=D.accepted15[q];
+      hits=key.filter((v,i)=>v && v.includes(String(a[i+1]))).length;
+    } else {
+      const rightSet=e.quick15?.done ? e.quick15.right : e.right;
+      if(!Array.isArray(rightSet)) return null;
+      hits=new Set(rightSet.filter(n=>R[q][n-1]?.[5])).size;
+    }
+    if(!valid) return null;
+    const match=q.match(/^(\d{4})(?:-(\d+))?-/);
+    if(!match) return null;
+    return {q,level:P[q].level,hits,valid,rate:rate(hits,valid),
+      order:+match[1]*10+Number(match[2]||0)};
+  }).filter(Boolean).sort((a,b)=>a.order-b.order);
+  const series = [P[k].level].map(level=>({level,points:history.filter(x=>x.level===level)}))
+    .filter(s=>s.points.length>=2);
+  function lineChart(s) {
+    const w=560,h=182,l=62,r=22,t=18,b=32;
+    const x=i=>l+(w-l-r)*i/(s.points.length-1), y=v=>t+(h-t-b)*(1-v/100);
+    const grid=[0,50,100].map(v=>'<line x1="'+l+'" y1="'+y(v)+'" x2="'+(w-r)+'" y2="'+y(v)+'" class="d16grid"/>'+
+      '<text x="'+(l-6)+'" y="'+(y(v)+4)+'" text-anchor="end">'+v+'%</text>').join('');
+    const points=s.points.map((p,i)=>x(i)+','+y(p.rate)).join(' ');
+    const dots=s.points.map((p,i)=>'<circle cx="'+x(i)+'" cy="'+y(p.rate)+'" r="4"><title>'+
+      esc(paperTitle(p.q))+' '+p.rate+'%</title></circle><text x="'+x(i)+'" y="'+(h-5)+'" text-anchor="middle">'+(i+1)+'</text>').join('');
+    return '<div class="d16series"><h4>'+gradeText[s.level]+' · '+s.points.length+'회</h4>'+
+      '<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+gradeText[s.level]+' 완료 회차 정답률 변화">'+
+      grid+'<polyline points="'+points+'" class="d16line"/>'+dots+'</svg>'+
+      '<ol class="d16history">'+s.points.map((p,i)=>'<li><button type="button" data-d16-history="'+esc(p.q)+'">'+
+      '<span>'+(i+1)+'. '+esc(paperTitle(p.q))+'</span><b>'+p.rate+'%</b><small>'+p.hits+'/'+p.valid+'</small></button></li>').join('')+'</ol></div>';
+  }
+  const latest=series[0]?.points;
+  const at=latest?.findIndex(p=>p.q===k);
+  const delta=at>0?Math.round((latest[at].rate-latest[at-1].rate)*10)/10:null;
+  const compare=delta===null?'':('<div class="d16comparison">'+esc(paperTitle(latest[at-1].q))+' 대비 <strong>'+(delta===0?'같은 정답률':(delta>0?'▲ ':'▼ ')+Math.abs(delta)+'%p')+'</strong></div>');
+  const bars=areas.map(g=>'<div class="d16bar'+(weak.indexOf(g)===0?' first16':'')+'"><div class="d16barplot" aria-hidden="true">'+
+    '<i style="height:'+g.rate+'%"></i></div><b>'+g.rate+'%</b><small>'+g.right+'/'+g.all.length+'개</small>'+
+    '<span>'+esc(C[g.c]||g.c)+'</span></div>').join('');
+  const typeRows=types.slice().sort((a,b)=>b.miss.length-a.miss.length||a.rate-b.rate)
+    .map(g=>'<li><span>'+esc(g.c)+'</span><b>'+g.right+'/'+g.all.length+'개</b><small>'+g.rate+'%</small></li>').join('');
+  const focus=weak.slice(0,3).map(g=>'<li><button type="button" data-d16-topic="'+esc(g.c)+'">'+esc(C[g.c]||g.c)+
+    ' <span aria-hidden="true">→</span></button><small>'+g.all.length+'개 중 '+g.miss.length+'개 복습</small><button type="button" data-d16-practice="'+esc(g.c)+'">같은 영역 기출</button></li>').join('');
+  const adviceByType = {
+    '개념판단':'정의와 성립 조건을 먼저 구분해 봐.',
+    '자료해석':'표와 그래프의 축, 단위, 비교 기준을 먼저 확인해 봐.',
+    '구조추론':'주어진 구조의 공통점과 차이를 표시하고 근거를 연결해 봐.',
+    '계산':'주어진 양을 같은 단위로 바꾸고 식에 넣어 봐.'
+  };
+  const ranked=miss.slice().sort((a,b)=>{
+    const ga=weak.findIndex(g=>g.c===a.r[0]),gb=weak.findIndex(g=>g.c===b.r[0]);
+    const ta=weakTypes.findIndex(g=>g.c===a.r[2]),tb=weakTypes.findIndex(g=>g.c===b.r[2]);
+    return ga-gb||ta-tb||a.n-b.n;
+  });
+  const recommendations=ranked.map(x=>{
+    const hint=D.lessonLinks?.[id(x)]?.[2] || adviceByType[x.r[2]] || '조건을 정리하고 풀이 근거를 확인해 봐.';
+    const state=online?(answered[x.n]?'오답':'미응답'):'미선택';
+    return '<li><div><b>'+x.n+'번 · '+esc(x.r[1])+'</b><small>'+esc(C[x.r[0]]||x.r[0])+' · '+state+'</small>'+
+      '<p>'+esc(hint)+'</p><details class="d16source"><summary>문제·풀이</summary>'+
+      itemLink16(k,x.n)+penLink(k,x.n)+'</details></div>'+
+      '<button type="button" data-d16-question="'+x.n+'">개념 보기</button></li>';
+  });
+  scope.innerHTML=
+    '<div class="d16head"><div><small>회차 진단</small><h2>'+esc(paperTitle(k))+'</h2></div>'+
+    '<div class="d16score"><strong>'+rate(right,rows.length)+'%</strong><span>'+right+'/'+rows.length+'개 정답</span></div></div>'+
+    '<p class="d16status">'+(online?'오답 '+(miss.length-blank)+'개 · 미응답 '+blank+'개':'미선택 '+miss.length+'개 · 오답과 빈칸을 구분하지 않은 기록')+'</p>'+
+    '<section><h3>영역별 정답률</h3><p class="d16sub">'+(weak.length?'복습 1순위 <b>'+esc(C[weak[0].c])+'</b> · '+weak[0].miss.length+'문항':'채점한 모든 영역에서 정답률 100%')+'</p><div class="d16bars">'+bars+'</div></section>'+
+    (series.length?'<section><h3>회차별 정답률 변화</h3><p class="d16sub">같은 과정에서 채점을 마친 회차만 비교합니다.</p>'+
+      compare+series.map(lineChart).join('')+'</section>':'')+
+    '<section><h3>복습할 영역</h3>'+(weak.length?'<ul class="d16focus">'+focus+'</ul>':
+      '<p>이번 회차의 채점 대상 문항을 모두 맞혔습니다.</p>')+
+      '<details class="d16types"><summary>풀이 유형별 결과</summary><ul>'+typeRows+'</ul></details></section>'+
+    (ranked.length?'<section><h3>먼저 복습할 문항</h3><p class="d16sub">복습할 문항이 가장 많은 영역부터 정리했습니다.</p>'+
+      '<ol class="d16recs">'+recommendations.slice(0,3).join('')+'</ol>'+
+      (recommendations.length>3?'<details class="d16types"><summary>나머지 '+(recommendations.length-3)+'문항</summary><ol class="d16recs">'+
+        recommendations.slice(3).join('')+'</ol></details>':'')+'</section>':'');
+  report.prepend(scope);
+  const goal=report.querySelector('.goalpanel');
+  if(goal) {
+    scope.querySelector('.d16status').after(goal);
+    goal.querySelector('.row')?.remove();
+    const notes=goal.querySelector('.prizeInfo8');
+    if(notes)for(const p of goal.querySelectorAll(':scope>p.goalhelp:not(#range8)'))notes.append(p);
+    if(online&&goal.querySelector('#range8')){
+      const info=goal.querySelector('#range8');
+      info.textContent=info.textContent.includes('경계')?'등급 경계에 가까워 예상 결과가 달라질 수 있습니다.':'';
+      info.hidden=!info.textContent;
+    }
+  }
+  if(goal && !goal.querySelector('.diagGoal16')) {
+    const priority=goal.querySelector('#priority');
+    if(priority) {
+      const detail=document.createElement('details');
+      detail.className='diagGoal16';
+      detail.innerHTML='<summary>점수 목표에 맞춘 복습 문항</summary>';
+      priority.before(detail); detail.append(priority);
+    }
+  }
+  scope.addEventListener('click',e=>{
+    const b=e.target.closest('button'); if(!b) return;
+    if(b.dataset.d16Topic) switchSubject(b.dataset.d16Topic);
+    else if(b.dataset.d16Practice){qPaper='other';qDomain=b.dataset.d16Practice;qText='';qAction='';go(2)}
+    else if(b.dataset.d16Question) openFromItem(k,+b.dataset.d16Question);
+    else if(b.dataset.d16History) {
+      const q=b.dataset.d16History; openReview(q,progress[q]?.latest15||'quick');
+    }
+  });
 }
 function closeTools15(event){
  const esc=event.type==='keydown';
@@ -903,22 +1370,13 @@ function score(){
  $('history').innerHTML=prev.length?'<section class="panel space"><h3>지난 채점 기록</h3>'+prev.map(q=>'<div class="row pad"><span>'+paperTitle(q)+'</span><span>'+progress[q].right.length+'개 맞힘 · 총 '+R[q].filter(r=>r[5]).length+'개'+' &nbsp; <button data-previous="'+q+'">다시 보기</button></span></div>').join('')+'</section>':'';
  $('history').querySelectorAll('button').forEach(b=>b.onclick=()=>openReview(b.dataset.previous,progress[b.dataset.previous]?.latest15||'quick'))
 }
-function reportRow15(v){
- const {r,k,n}=v,id=qkey(k,n);
- return '<div class="listitem examRow15"><div><span class="mini">'+paperTitle(k)+'</span><br><b>'+n+'번</b></div><div><div class="cat">'+C[r[0]]+'</div><b>'+htmlEscape(r[1])+'</b><small>'+htmlEscape(r[2])+'</small>'+(r[7]?'<small class="bad">'+htmlEscape(r[7])+'</small>':'')+'</div><div class="hittools"><button type="button" onclick="startSheet([\''+id+'\'])">연습</button><details class="examMore15"><summary>자료</summary><div>'+penLink(k,n)+ext(pdf(k,n),'문제 ↗','btn')+'<button onclick="openFromItem(\''+k+'\','+n+')">개념</button></div></details></div></div>'
-}
 function report(){
- const k=current, rows=all.filter(i=>i.k===k&&i.r[5]), n=rows.length,miss=rows.filter(i=>!chosen.has(i.n)),right=chosen.size;
- const group=f=>[...new Set(rows.map(f))].map(c=>{const a=rows.filter(v=>f(v)===c),m=a.filter(v=>!chosen.has(v.n));return {c,m,a}}).sort((x,y)=>y.m.length-x.m.length||y.m.length/y.a.length-x.m.length/x.a.length);
- const cats=group(v=>v.r[0]),skills=group(v=>v.r[2]);
- const bars=(g,names)=>g.map(o=>'<div class="line"><div class="row"><span>'+(names[o.c]||o.c)+'</span><b>'+o.a.length+'개 중 '+(o.a.length-o.m.length)+'개'+'</b></div><div class="bar"><i style="width:'+pct(o.a.length-o.m.length,o.a.length)+'%"></i></div></div>').join('');
- const est='정답률은 채점 대상 문항을 기준으로 계산했어.';
- $('report').innerHTML='<section class="panel space"><div class="row"><h2>'+paperTitle(k)+' 복습 결과</h2><span class="big">'+pct(right,n)+'%</span></div><div class="space hint">'+(miss.length?'먼저 <b>'+C[cats[0].c]+'</b>부터 복습해 봐. '+cats[0].a.length+'개 중 '+cats[0].m.length+'개가 복습 대상이야. <button class="btn noprint" data-topic="'+cats[0].c+'">개념 수업 보기 →</button>':'채점 대상 문항을 모두 맞혔어요. 다른 회차 문제로 확인해 보세요.')+'</div><div class="itemRow space"><div><h3>영역별 맞힌 수</h3><div class="summarylist">'+bars(cats,C)+'</div></div><div><h3>풀이 유형별 맞힌 수</h3><div class="summarylist">'+bars(skills,{})+'</div></div></div></section>'+
- (miss.length?'<section class="panel space"><h2>복습할 문항 '+miss.length+'개</h2><div class="space">'+cats.filter(o=>o.m.length).map((o,i)=>'<details class="fold" '+(!i?'open':'')+'><summary>'+C[o.c]+' &nbsp; '+o.m.length+'개</summary>'+o.m.map(reportRow15).join('')+'<div class="actions pad"><button class="btn" data-topic="'+o.c+'">개념 수업 보기</button><button data-practice="'+o.c+'">다른 회차의 같은 영역</button></div></details>').join('')+'</div></section>':'');
- attachGoal(k,rows,miss,right);pickReview(k,miss); $('report').querySelectorAll('[data-topic]').forEach(b=>b.onclick=()=>{switchSubject(b.dataset.topic)});
- $('report').querySelectorAll('[data-practice]').forEach(b=>b.onclick=()=>{qPaper='other';qDomain=b.dataset.practice;qText='';qAction='';go(2)})
+ const k=current,rows=all.filter(i=>i.k===k&&i.r[5]),miss=rows.filter(i=>!chosen.has(i.n)),right=chosen.size;
+ $('report').replaceChildren();
+ attachGoal(k,rows,miss,right);
+ pickReview(k,miss);
+ mountDiag16(k,rows,miss,right)
 }
-
 
 let trendKind='G',qPaper='',qDomain='',qText='',qAction='',page=0,subject='RE',termText='';
 const recent=['2025-1','2025-2','2026-1','2026-2'];
@@ -994,7 +1452,7 @@ function studio(){
  '<div id="chapterstart" class="chapterbar"><h2>'+ico('book')+' 개념 노트</h2><button id="gloss" class="textbutton">화학 사전</button></div>'+
  '<div class="shelf">'+[...lessonOrder[subject]].map((b,i)=>'<button data-unit="'+b+'"><small>0'+(i+1)+'</small><span>'+D.lessons[subject][b].title+'</span></button>').join('')+'</div>'+
  '<div id="studystats"></div><div id="chapter"></div>'+
- '<section class="applybox"><div class="row"><span class="booktag">'+ico('pen')+' 기출 유형에 적용하기</span>'+ext(pdf(j.paper,j.no),paperTitle(j.paper)+' '+j.no+'번 문제 ↗')+'</div><h2>'+j.title+'</h2><p>'+prose(j.idea)+'</p><h3>적용 문제</h3><p>'+prose(j.question)+'</p>'+board('apply',j.steps,j.answer)+'<button class="nextbank" id="tobank">'+C[subject]+' 기출 더 풀기 →</button></section></div>';
+ '<section class="applybox"><div class="row"><span class="booktag">'+ico('pen')+' 기출 유형에 적용하기</span>'+itemLink16(j.paper,j.no,paperTitle(j.paper)+' '+j.no+'번 문제')+'</div><h2>'+j.title+'</h2><p>'+prose(j.idea)+'</p><h3>적용 문제</h3><p>'+prose(j.question)+'</p>'+board('apply',j.steps,j.answer)+'<button class="nextbank" id="tobank">'+C[subject]+' 기출 더 풀기 →</button></section></div>';
  $('subject').onchange=e=>switchSubject(e.target.value);
  $('tobank').onclick=()=>jump(subject);
  $('gloss').onclick=()=>{termText='';dictArea=subject;go(4)};
@@ -1437,7 +1895,7 @@ function attachGoal(k,rows,miss,right){
   const close=cuts.some(v=>Math.abs(score-v)<=4)||classify(score,model.low)!==classify(score,model.high);
   $('reach').innerHTML='<div><span>예상 수상 등급</span><strong id="predictedPrize8">'+prizeNames8[i]+'</strong></div><div><span>연습 점수 (총 '+max+'점)</span><strong>'+score+'점</strong></div><div><span>'+(i?prizeNames8[i-1]+'까지':'최상위 예상')+'</span><strong>'+(i?'약 '+many+'문항':'대상권')+'</strong></div>';
   $('range8').textContent=(uncertain?'미선택은 모두 오답으로 계산했어. 빈칸 수에 따라 '+low+'~'+high+'점'+(alt!==i?', '+prizeNames8[alt]+'까지 가능해.':'이야.'):'틀린 답 '+wrong+'개 · 빈칸 '+blank+'개')+(close?' 경계 부근에서는 예상이 달라질 수 있어.':'');
-  const line=v=>'<div class="needrow"><b>'+v.n+'번</b><div><strong>'+htmlEscape(v.r[1])+'</strong><small>'+v.r[2]+' · '+['기초','적용','해석','복합','심화'][ratings[v.n-1]-1]+' · '+(v.weak?'같은 영역·유형을 다른 '+v.weak+'회에서도 놓침':'같은 영역·유형이 다른 '+v.match+'회에 출제')+'</small></div><div>'+penLink(k,v.n)+ext(pdf(k,v.n),'문제 ↗','btn')+'<button onclick="openFromItem(\''+k+'\','+v.n+')">개념</button></div></div>';
+  const line=v=>'<div class="needrow"><b>'+v.n+'번</b><div><strong>'+htmlEscape(v.r[1])+'</strong><small>'+v.r[2]+' · '+['기초','적용','해석','복합','심화'][ratings[v.n-1]-1]+' · '+(v.weak?'같은 영역·유형을 다른 '+v.weak+'회에서도 놓침':'같은 영역·유형이 다른 '+v.match+'회에 출제')+'</small></div><div>'+penLink(k,v.n)+itemLink16(k,v.n)+'<button onclick="openFromItem(\''+k+'\','+v.n+')">개념</button></div></div>';
   const list=rank.slice(0,many||Math.min(3,m));
   $('priority').innerHTML=m?'<h3>'+(many?'먼저 맞혀야 할 문항':'더 챙길 문항')+'</h3><p class="goalhelp">반복 오답과 자주 나온 유형부터 보자. 오답을 먼저 고치면 한 문제에 4점, 빈칸을 맞히면 3점이 올라.</p>'+list.slice(0,3).map(line).join('')+(list.length>3?'<details><summary>다음 '+(list.length-3)+'개 문항 보기</summary>'+list.slice(3).map(line).join('')+'</details>':''):'<h3>채점 대상 전 문항 정답</h3>'
  }
@@ -1464,7 +1922,7 @@ function penPage(){
  const table=q.table?'<table class="rate">'+q.table.map((row,j)=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table><div class="selections">'+q.choices.map((s,j)=>'<div>'+['①','②','③','④'][j]+' '+math(s)+'</div>').join('')+'</div>':'';
  const review=['2025-1-G-31','2025-1-G-38','2025-1-A-40','2025-2-G-08','2025-2-G-37','2025-2-A-04','2025-2-A-42','2026-1-G-44','2024-1-H-28','2021-H-02','2021-H-36','2021-H-48','2017-H-15','2016-H-12','2016-H-48','2011-H-41','2011-H-44','2018-H-27'].includes(D.boardIds[penId]);
  const warn=/가정|공식.*(?:차이|어렵|다르)|판단.*(?:없|어렵)|엄밀|모호|확정할 수 없|단정할 수 없/.test(q.steps.flat().join(''));
- $('app').innerHTML=titleLine+'<div class="penlayout pen15"><div class="given"><div class="booktag">'+C[r[0]]+'</div><h2>'+prose(q.prompt)+'</h2>'+table+'<div class="study15">'+ext(pdf(k,n),'문제 원문 ↗','btn')+'<button onclick="openFromItem(\''+k+'\','+n+')">관련 개념</button>'+(D.pairs[penId]?'<details><summary>복습</summary><div>'+reviewLinks(k,n)+'</div></details>':'')+'</div><div class="pennote">'+(r[4]?(k.endsWith('G')?'심화':'일반')+' '+r[4]+'번과 공통 ':'')+(example?'이 예제는 원자 수의 비를 익히는 별도 연습 문제야.':'')+(review?'<br><b>조건 해석에 주의 · 풀이에서 가정을 확인하자.</b>':warn?'<br>풀이에 사용한 가정도 함께 확인하자.':'')+'</div></div><section class="lecture"><div class="penbar"><button id="playpen">자동 판서 ▶</button>'+(withVoice?'<button id="voicepen">해설 듣기</button>':'')+'<button id="allpen">전체 풀이</button><button id="againpen">처음부터</button></div><div class="voicebar"><button type="button" id="repeatline" disabled>이 줄 다시 듣기</button><progress aria-label="현재 줄 해설 재생" id="lineprogress" value="0" max="1"></progress><select id="penspeed" aria-label="해설 속도">'+[0.8,1,1.2,1.5].map(x=>'<option value="'+x+'" '+(x===penSpeed?'selected':'')+'>'+x+'배속</option>').join('')+'</select></div><div id="penbox"></div><div class="penstory"><div class="bust">'+teacher()+'</div><div class="explainline" aria-live="polite" id="pensay"></div></div><div id="penerror" role="alert"></div><div class="penbar bottom"><button id="backpen">← 이전 줄</button><span id="countpen"></span><button id="nextpen">한 줄 보기 →</button></div></section></div><div class="pennav"><button id="preq">← 앞 문제</button><button id="samegrade">채점으로</button><button id="nextq">다음 문제 →</button></div>';
+ $('app').innerHTML=titleLine+'<div class="penlayout pen15"><div class="given"><div class="booktag">'+C[r[0]]+'</div><h2>'+prose(q.prompt)+'</h2>'+table+'<div class="study15">'+itemLink16(k,n)+'<button onclick="openFromItem(\''+k+'\','+n+')">관련 개념</button>'+(D.pairs[penId]?'<details><summary>복습</summary><div>'+reviewLinks(k,n)+'</div></details>':'')+'</div><div class="pennote">'+(r[4]?(k.endsWith('G')?'심화':'일반')+' '+r[4]+'번과 공통 ':'')+(example?'이 예제는 원자 수의 비를 익히는 별도 연습 문제야.':'')+(review?'<br><b>조건 해석에 주의 · 풀이에서 가정을 확인하자.</b>':warn?'<br>풀이에 사용한 가정도 함께 확인하자.':'')+'</div></div><section class="lecture"><div class="penbar"><button id="playpen">자동 판서 ▶</button>'+(withVoice?'<button id="voicepen">해설 듣기</button>':'')+'<button id="allpen">전체 풀이</button><button id="againpen">처음부터</button></div><div class="voicebar"><button type="button" id="repeatline" disabled>이 줄 다시 듣기</button><progress aria-label="현재 줄 해설 재생" id="lineprogress" value="0" max="1"></progress><select id="penspeed" aria-label="해설 속도">'+[0.8,1,1.2,1.5].map(x=>'<option value="'+x+'" '+(x===penSpeed?'selected':'')+'>'+x+'배속</option>').join('')+'</select></div><div id="penbox"></div><div class="penstory"><div class="bust">'+teacher()+'</div><div class="explainline" aria-live="polite" id="pensay"></div></div><div id="penerror" role="alert"></div><div class="penbar bottom"><button id="backpen">← 이전 줄</button><span id="countpen"></span><button id="nextpen">한 줄 보기 →</button></div></section></div><div class="pennav"><button id="preq">← 앞 문제</button><button id="samegrade">채점으로</button><button id="nextq">다음 문제 →</button></div>';
  $('examselect').onchange=e=>{const v=e.target.value;openPen(v,R[v].findIndex((x,j)=>hasPen(v,j+1))+1)};
  $('qselect').onchange=e=>openPen(k,+e.target.value);
  const total=q.steps.length,last=total-1,pi=nums.indexOf(n);
@@ -1650,7 +2108,7 @@ function notebookPage(){
   $('makeReview').onclick=()=>startSheet(selected());sync();
   $('diaryRows').innerHTML=filtered.map(id=>{
    const d=diary[id],k=paperOf(id),n=noOf(id),r=R[k][n-1];
-   return '<article class="diaryEntry" data-id="'+id+'"><div class="reviewtop"><label><input type="checkbox" class="revpick" '+(diaryPicks.has(id)?'checked':'')+'> '+paperTitle(k)+' · '+n+'번</label><small>'+(d.complete?'복습 완료':d.original?'기출 미선택':d.wrong?'유사문제 오답':'직접 담은 문제')+(d.tries?' · 재도전 '+d.tries+'회 · 오답 '+d.wrong+'회':'')+'</small></div><h3>'+htmlEscape(r[1])+'</h3><div class="revbuttons"><button class="pink" onclick="startSheet([\''+id+'\'])">'+(directDrill(id)?'유사문제 풀기':'같은 영역 연습')+'</button><button type="button" class="readDrill" onclick="showPracticeSolution(\''+id+'\')">해설</button><details class="examMore15"><summary>자료</summary><div>'+ext(pdf(k,n),'기출 원문 ↗','btn')+penLink(k,n)+'<button onclick="openFromItem(\''+k+'\','+n+')">관련 개념</button></div></details></div><div class="whywrong">'+reasons.map(t=>'<button aria-pressed="'+(d.reason===t)+'">'+t+'</button>').join('')+'</div><textarea class="myMemo" aria-label="'+n+'번 내 풀이" maxlength="1500" rows="3" placeholder="내가 놓친 조건은? 다음에는 어떤 순서로 풀까?">'+htmlEscape(d.memo)+'</textarea><div class="reviewtop"><button class="markDone">'+(d.complete?'다시 복습하기':'복습 완료 ✓')+'</button><button class="removeEntry">노트에서 빼기</button></div></article>'
+   return '<article class="diaryEntry" data-id="'+id+'"><div class="reviewtop"><label><input type="checkbox" class="revpick" '+(diaryPicks.has(id)?'checked':'')+'> '+paperTitle(k)+' · '+n+'번</label><small>'+(d.complete?'복습 완료':d.original?'기출 미선택':d.wrong?'유사문제 오답':'직접 담은 문제')+(d.tries?' · 재도전 '+d.tries+'회 · 오답 '+d.wrong+'회':'')+'</small></div><h3>'+htmlEscape(r[1])+'</h3><div class="revbuttons"><button class="pink" onclick="startSheet([\''+id+'\'])">'+(directDrill(id)?'유사문제 풀기':'같은 영역 연습')+'</button><button type="button" class="readDrill" onclick="showPracticeSolution(\''+id+'\')">해설</button><details class="examMore15"><summary>자료</summary><div>'+itemLink16(k,n)+penLink(k,n)+'<button onclick="openFromItem(\''+k+'\','+n+')">관련 개념</button></div></details></div><div class="whywrong">'+reasons.map(t=>'<button aria-pressed="'+(d.reason===t)+'">'+t+'</button>').join('')+'</div><textarea class="myMemo" aria-label="'+n+'번 내 풀이" maxlength="1500" rows="3" placeholder="내가 놓친 조건은? 다음에는 어떤 순서로 풀까?">'+htmlEscape(d.memo)+'</textarea><div class="reviewtop"><button class="markDone">'+(d.complete?'다시 복습하기':'복습 완료 ✓')+'</button><button class="removeEntry">노트에서 빼기</button></div></article>'
   }).join('')||'<div class="emptylog">조건에 맞는 기록이 없어. 회차나 검색어를 바꿔 봐.</div>';
   $('diaryRows').querySelectorAll('article').forEach(el=>{
    const id=el.dataset.id,d=diary[id],get=q=>el.querySelector(q);
@@ -1968,7 +2426,7 @@ function sheetFeedback(id,n,graded){
  const paper=paperOf(id),q=noOf(id),answered=Number.isInteger(answer);
  const grade=graded?'<div class="work-result '+(answer===d[2]?'work-ok':'work-miss')+'">'+(answered?(answer===d[2]?'정답':'오답')+' · 내 답 '+sheetMarks[order.indexOf(answer)]:'미응답')+'</div>':'';
  return '<div class="sheet-feedback">'+grade+workedSolution(d,order)+
- '<div class="sheet-links noprint"><button type="button" onclick="openFromItem(\''+paper+'\','+q+')">관련 개념</button>'+ext(pdf(paper,q),'기출 원문 ↗','btn')+'</div></div>';
+ '<div class="sheet-links noprint"><button type="button" onclick="openFromItem(\''+paper+'\','+q+')">관련 개념</button>'+itemLink16(paper,q)+'</div></div>';
 }
 function buildSolutionBook(s){
  const title=practiceIntro(s);

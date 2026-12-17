@@ -9,7 +9,7 @@ import sqlite3
 import tempfile
 
 BASE = Path(__file__).resolve().parent
-WEB = ("labs lessons words samples papers items domains terms motion awards boards "
+WEB = ("testWindows labs lessons words samples papers items domains terms motion awards boards "
        "boardIds voices focus drills pairs lessonLinks workedExample teacherVoice").split()
 
 
@@ -50,6 +50,14 @@ def generate(db, data, answers):
     all_ids, eligible = set(), set()
     for key, paper in data['papers'].items():
         items = data['items'][key]
+        windows = data['testWindows'][key]
+        require(re.fullmatch('[0-9a-f]{64}', windows['sha']), 'Question source: '+key)
+        require(len(windows['items']) == len(items), 'Question count: '+key)
+        for row, (page_no, *regions) in zip(items, windows['items']):
+            require(page_no == row[3] and 1 <= len(regions) <= 2, 'Question page: '+key)
+            for left, top, right, bottom in regions:
+                require(0 <= left < right <= 1192 and 0 <= top < bottom <= 1684,
+                        'Question region: '+key)
         require(int(paper['n']) == len(items), 'Paper length: '+key)
         for field in ('Q', 'K'):
             require(paper[field].startswith('https://olympiad.kchem.org/file/'), 'Official URL: '+key)

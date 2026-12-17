@@ -1,0 +1,1 @@
+Mozilla PDF.js 6.5.438 (pdfjs-dist legacy build, Apache License 2.0). https://github.com/mozilla/pdf.js Original distribution modules. Font licenses are included in standard_fonts.
