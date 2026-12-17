@@ -9,7 +9,7 @@ import sqlite3
 import tempfile
 
 BASE = Path(__file__).resolve().parent
-WEB = ("testWindows labs lessons words samples papers items domains terms motion awards boards "
+WEB = ("mock18 testWindows labs lessons words samples papers items domains terms motion awards boards "
        "boardIds voices focus drills pairs lessonLinks workedExample teacherVoice").split()
 
 
@@ -42,7 +42,23 @@ def generate(db, data, answers):
         placeholders = ','.join('?' for _ in values)
         db.execute('INSERT INTO ' + table + ' VALUES (' + placeholders + ')', values)
 
-    add('metadata', 'schema_version', '4')
+    add('metadata', 'schema_version', '5')
+    require(set(data['mock18']) == {'G', 'A'}, 'Expected both tracks')
+    stems = set()
+    for track, papers in data['mock18'].items():
+        require(len(papers) == 4, 'Expected four practice exams')
+        for paper, record in enumerate(papers, 1):
+            require(len(record['items']) == 50, 'Expected 50 questions')
+            for n, q in enumerate(record['items'], 1):
+                require(1 <= q['difficulty'] <= 5 and q['type'] and q['area'], 'Missing topic')
+                for variant, item in enumerate([q, q['similar']]):
+                    require(len(set(item['options'])) == len(item['options']) == 4 and
+                            1 <= item['answer'] <= 4 and item['steps'], 'Check choices or solution')
+                    signature = encode([item['q'], item.get('table'), item.get('figure'), item['options']])
+                    require(signature not in stems, 'Duplicate mock question')
+                    stems.add(signature)
+                    add('practice_item', track, paper, n, variant, q['area'], q['type'],
+                        q['difficulty'], item['answer'], encode({k: v for k, v in item.items() if k != 'similar'}))
     add('metadata', 'content_status', '학습 자료 초안')
     for code, name in data['domains'].items():
         add('domain', code, name)

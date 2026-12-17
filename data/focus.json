@@ -266,7 +266,7 @@
   "느린 단계",
   "\\mathrm A+\\mathrm B\\rightleftharpoons\\mathrm I",
   "\\mathrm I+\\mathrm A\\longrightarrow\\mathrm P",
-  "A와 B가 만나 I가 생겼지? 다음 단계에서 I를 찾아봐.",
+  "A와 B가 만나 I가 생겼지? 다음 단계에서 I를 찾자.",
   "I가 A와 다시 만나 P가 돼. 두 식을 더하면 양쪽 I는 지워지지."
  ],
  "KI3": [
@@ -329,7 +329,7 @@
   "농도 열 배",
   "10^{-4}\\,\\mathrm M\\quad\\mathrm{pH}=4",
   "10^{-3}\\,\\mathrm M\\quad\\mathrm{pH}=3",
-  "묽은 수용액에서 지수에 주목해 봐.",
+  "묽은 수용액에서 지수에 주목하자.",
   "수소 이온은 늘었는데 pH는 오히려 한 칸 내려갔지?"
  ],
  "AB2": [

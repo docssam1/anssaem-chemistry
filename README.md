@@ -30,6 +30,14 @@
 - 공개 저장소는 PDF 원문 대신 data/testWindows.json의 원본 SHA-256, 1부터 시작하는 PDF 쪽수와 문항 위치를 사용합니다. 좌표는 왼쪽 위를 기준으로 PDF 포인트의 두 배 단위이고 본문 영역 다음에 공통 자료 영역이 올 수 있습니다. 공식 파일이 바뀌면 원본과 정답, 위치를 다시 대조합니다.
 - 브라우저 검사는 HTTPS 또는 로컬 HTTP 서버에서 진행합니다. PDF.js 6.5.438 및 라이선스는 assets/pdfjs에 있습니다.
 
+## 예상 모의고사
+
+[일반 1회](https://docssam1.github.io/anssaem-chemistry/#mock-G-1)와 [심화 1회](https://docssam1.github.io/anssaem-chemistry/#mock-A-1)에서 각각 네 회차를 선택할 수 있습니다. 각 50문항에 해설과 추가 유사문제가 있습니다. 2025~2026년 기출 영역과 풀이 유형을 기준으로 제작한 연습문제입니다. 난이도와 등급은 학습용 추정치입니다.
+
+## A4 진단지
+
+채점 결과에서 이름을 선택 입력한 뒤 **인쇄** 또는 **PDF 저장**을 누릅니다. 맞힌 문항만 표시한 경우, 비워 둔 문항 수를 알면 먼저 입력합니다. 영역별 분석과 문항별 결과는 같은 한 장에 담깁니다. 그래프는 같은 과정의 완료 기록 2회부터 비교하며, 기록이 한 회일 때는 답안 구성을 표시합니다. PDF 파일은 기기에서 생성됩니다.
+
 ## 편집과 빌드
 
 공개 화면과 동작은 `src/template.html`, 내용은 `data/*.json`에 있습니다. 개념은 `lessons.json`, `focus.json`, `labs.json`, `samples.json`을 함께 확인합니다. `boards.json`은 판서, `drills.json`은 연습문제이며 번호별 연결은 `boardIds.json`, `pairs.json`에 있습니다.

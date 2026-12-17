@@ -36,3 +36,6 @@ CREATE TABLE board_link(item_id TEXT PRIMARY KEY REFERENCES item(id), board_id T
 CREATE TABLE lesson_link(item_id TEXT PRIMARY KEY REFERENCES item(id), domain TEXT NOT NULL,
  unit_id INTEGER NOT NULL, bridge TEXT NOT NULL, FOREIGN KEY(domain,unit_id) REFERENCES lesson(domain,unit_id));
 CREATE TABLE teacher_audio(clip_id TEXT PRIMARY KEY, audio_path TEXT NOT NULL, duration_ms INTEGER NOT NULL CHECK(duration_ms>0), sha256 TEXT NOT NULL);
+CREATE TABLE practice_item(track TEXT NOT NULL, paper INTEGER NOT NULL, number INTEGER NOT NULL,
+ variant INTEGER NOT NULL, area TEXT NOT NULL, topic TEXT NOT NULL, difficulty INTEGER NOT NULL,
+ answer INTEGER NOT NULL, payload TEXT NOT NULL, PRIMARY KEY(track,paper,number,variant));
