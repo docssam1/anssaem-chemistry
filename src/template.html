@@ -328,7 +328,153 @@ header nav{gap:clamp(10px,1.5vw,24px)}.retrieval,.mydiary .diaryintro,.emptylog{
 .goalpanel #reach>div:last-child{background:#eef4ff;color:#214687}
 .goalpanel #gaps{font-size:16px;min-height:42px;margin-left:6px}
 @media(max-width:700px){.goalpanel #reach>div:not(:first-child){display:block;text-align:left;padding:12px 10px}.goalpanel #reach strong{white-space:nowrap;font-size:21px}.goalpanel #reach>div:first-child strong{font-size:23px}.goalpanel #reach{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.goalpanel #reach>div:first-child{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center}.goalpanel #reach>div:first-child strong{margin:0}.goalpanel #reach>div{padding:12px}.goalpanel #reach span{font-size:13px}}
-</style></head>
+</style><style>
+.edGrid11{background-color:var(--ed-color);background-image:linear-gradient(#ffffff38 1px,transparent 1px),linear-gradient(90deg,#ffffff38 1px,transparent 1px);background-size:12px 12px;color:#142333}
+.edFace11,.edFace11 *,.edBand11,#editionBook11 *{box-sizing:border-box}
+.edFace11{padding:24px 24px 18px;margin:0 0 16px;position:relative;border-radius:8px;isolation:isolate;line-height:1.45;font-family:Pre,'Malgun Gothic',sans-serif}
+.edPanel11{background:white;position:relative;display:flex;flex-direction:column;border:1px solid var(--ed-ink);border-radius:6px;padding:25px clamp(14px,4vw,42px) 20px;color:#152537;text-align:left}
+.edCap11{line-height:1.3;font-weight:780;letter-spacing:-.012em;color:white;background:var(--ed-ink);position:absolute;top:-12px;left:50%;transform:translateX(-50%);padding:7px 21px;white-space:nowrap;border-radius:6px;font-size:13px}
+.edCenter11,.edCount11,.edBand11,.edFoot11,.edTop11{display:flex;align-items:center;justify-content:space-between}
+.edCenter11{gap:20px;padding:6px 0 13px}
+.edTitles11{flex:1;min-width:0;line-height:1.25;letter-spacing:-.045em;text-align:left}
+.edTitles11 span{color:var(--ed-ink);font-size:16px;font-weight:780}
+.edTitles11 strong{display:block;font-weight:900;font-size:clamp(23px,4.1vw,40px);word-break:keep-all;margin-top:4px;letter-spacing:-.06em}
+.edEmblem11{width:76px;color:var(--ed-ink);line-height:0}
+.edEmblem11 svg{width:100%;height:auto}
+.edSeal11{display:grid;place-items:center;text-align:center;flex:none;width:74px;aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 4px var(--ed-color);border:1.6px solid var(--ed-ink);background:#fff;color:var(--ed-ink);font-size:24px;font-weight:850;line-height:1.23;letter-spacing:-.04em;word-break:keep-all}
+.edSeal11[data-round=mix]{font-size:16px;padding:0 13px}
+.edCount11{border-top:1px solid var(--ed-ink);padding:11px 0 0;gap:14px;color:#31455b;font-size:14px;font-weight:600}
+.edCount11 b{margin-left:auto;letter-spacing:.1em;color:var(--ed-ink)}
+.edCount11 strong{color:#0f2233}
+.edPersonal11{display:grid;grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr);align-items:center;margin-top:12px;font-size:14px;gap:8px}
+.edPersonal11 span{color:var(--ed-ink);font-weight:750}
+.edPersonal11 input{box-sizing:border-box;min-width:0;width:100%;padding:7px 9px;font:inherit;border:1px solid #cbd4dc;background:white;border-radius:5px;color:#162634}
+.edSkin11 .edBand11{margin:24px 0 0;padding:9px 16px;font-weight:740;font-size:14px;letter-spacing:-.02em;background-image:linear-gradient(90deg,#ffffff66,transparent),linear-gradient(#ffffff38 1px,transparent 1px),linear-gradient(90deg,#ffffff38 1px,transparent 1px);background-size:auto,10px 10px,10px 10px;border-top:2px solid var(--ed-ink)}
+.edBand11 b{background:white;color:var(--ed-ink);font-variant-numeric:tabular-nums;border-radius:4px;padding:3px 8px;letter-spacing:.042em}
+.edSkin11 .qq h3>b,.edSkin11 .sheet-qno{color:var(--ed-ink);font-size:1.38rem;font-weight:850;line-height:1.3}
+.edSkin11 .sheet-questions{display:block}
+.edSkin11 .qq,.edSkin11 .sheet-question{padding:26px clamp(0px,1.4vw,24px);border-top:0;border-bottom:1px solid #dce3eb}
+.edSkin11 .sheet-heading>:is(p,h1,.sheet-heading-rule),.edSkin11 .sheet-watermark,.edSkin11.sheet>h1,.edSkin11.sheet>p.muted{display:none}
+.edSkin11 .sheet-heading .seriesOrigin,.edSkin11 .sheet-print-solution h2,.edSkin11 .qq summary{color:var(--ed-ink)}
+.edSkin11 .sheet-heading .seriesOrigin{text-align:left;margin:0;font-size:14px}
+.edSkin11 .sheet-heading .sheet-meta{padding:10px 0}
+.edSkin11 .sheet-meta>span:first-child{display:none}
+.edSkin11 .sheet-meta label{margin:0}
+.edSkin11 :is(.opts,.sheet-options) input{accent-color:var(--ed-ink)}
+.edSkin11 :is(.opts,.sheet-options) label:not(.bad,.good,.correct,.incorrect):has(input:checked){border-color:var(--ed-ink);background:var(--ed-lite);color:var(--ed-ink)}
+.has-key-open .edSkin11>.edBand11,.has-key-open .edSkin11>.edFace11{display:none}
+.has-key-open .edSkin11 .sheet-print-solutions .sheet-heading>h1{display:block;font:850 1.55rem/1.4 Pre,'Malgun Gothic',sans-serif;letter-spacing:-.04em;color:var(--ed-ink)}
+.has-key-open .edSkin11 .sheet-print-solutions .sheet-heading{border-top:10px solid var(--ed-color);background:var(--ed-lite);padding:12px 18px}
+@media(max-width:600px){
+ .edFace11{padding:18px 10px 10px}
+ .edPanel11{padding:21px 13px 12px}
+ .edCap11{font-size:11.5px;padding:5px 10px;top:-10px}
+ .edCenter11{gap:9px;padding:6px 0 12px}
+ .edEmblem11{display:none}
+ .edTitles11 span{font-size:13px}
+ .edTitles11 strong{font-size:clamp(18px,5vw,23px)}
+ .edSeal11{width:45px;font-size:17px;box-shadow:0 0 0 3px var(--ed-color)}
+ .edSeal11[data-round=mix]{font-size:12px;padding:0 6px}
+ .edCount11{font-size:12px;gap:6px;padding-top:8px}
+ .edPersonal11{font-size:13px;gap:5px;grid-template-columns:auto minmax(0,1fr)}
+ .edSkin11 .edBand11{font-size:13px;padding:8px}
+ .edBand11 b{padding:2px 6px;letter-spacing:0}
+ .edSkin11 .qq,.edSkin11 .sheet-question{padding:19px 1px}
+}
+#editionBook11{position:absolute;left:-5000px;top:0;pointer-events:none;visibility:hidden;width:210mm;line-height:1.5;font:11pt/1.6 Pre,'Malgun Gothic',sans-serif;letter-spacing:-.015em;color:#172633;overflow-wrap:anywhere;word-break:keep-all}
+#editionBook11 .edPage11{padding:11mm 14mm;height:296mm;width:209.5mm;display:flex;flex-direction:column;border:0;border-radius:0;box-shadow:none;background:white;margin:0;position:relative;break-after:page;page-break-after:always;break-inside:avoid;page:edition11}
+#editionBook11 .edPage11:last-child{break-after:auto;page-break-after:auto}
+#editionBook11 .edFront11{padding:9mm}
+#editionBook11 .edFace11{padding:23mm 15mm 19mm;height:100%;margin:0;border-radius:0;background-size:3mm 3mm;border:.35mm solid var(--ed-color)}
+#editionBook11 .edPanel11{padding:0 14mm;height:100%;border-radius:4mm;border:.4mm solid var(--ed-ink);align-items:center}
+#editionBook11 .edCap11{font-size:13pt;top:-6mm;line-height:12mm;padding:0 16mm;border-radius:2mm}
+#editionBook11 .edCenter11{flex:1;align-items:center;justify-content:center;flex-direction:column;gap:6mm;padding:9mm 0 6mm;min-height:0}
+#editionBook11 .edEmblem11{display:block;width:22mm}
+#editionBook11 .edTitles11{text-align:center;flex:none}
+#editionBook11 .edTitles11 span{font-size:16pt;color:var(--ed-ink)}
+#editionBook11 .edTitles11 strong{max-width:126mm;text-align:center;line-height:1.23;font-size:32pt;font-weight:900;margin-top:3mm;letter-spacing:-.065em}
+#editionBook11 .edSeal11{width:23mm;font-size:22pt;box-shadow:0 0 0 1.2mm var(--ed-color);border:.55mm solid var(--ed-ink)}
+#editionBook11 .edSeal11[data-round=mix]{font-size:14pt;padding:0 4mm}
+#editionBook11 .edCount11{width:100%;font-size:11pt;border:0;padding-bottom:3mm;gap:4mm}
+#editionBook11 .edCount11 strong{font-size:15pt}
+#editionBook11 .edPersonal11{grid-template-columns:19mm minmax(0,1fr) 19mm 43mm;gap:0;width:100%;margin:0;border:.4mm solid var(--ed-ink);font-size:10.5pt;text-align:center}
+#editionBook11 .edPersonal11 span{display:grid;place-items:center;height:100%;color:#fff;background:var(--ed-ink);font-weight:700}
+#editionBook11 .edPersonal11 i{font-style:normal;min-height:11mm;padding:2mm;word-break:break-all}
+#editionBook11 .edNotes11{width:100%;margin-top:6mm;padding:0;border:0}
+#editionBook11 .edNotes11 b{color:var(--ed-ink);font-size:11pt;display:block;margin-bottom:2mm}
+#editionBook11 .edNotes11 p{margin:1mm 0;display:flex;align-items:baseline;gap:3mm;font-size:10pt;line-height:1.6}
+#editionBook11 .edNotes11 strong{font-variant-numeric:tabular-nums;color:var(--ed-ink);font-weight:800}
+#editionBook11 .edBrand11{padding:7mm 0 6mm;color:#415062;letter-spacing:.08em;font-size:10pt;font-weight:650}
+#editionBook11 .edTop11{flex:none;margin-bottom:3mm;background-size:2.75mm 2.75mm;border-left:2.3mm solid var(--ed-ink);padding:3mm 5mm;gap:4mm;font-size:11pt;height:16mm}
+#editionBook11 .edTop11 b{font-size:16pt;color:#132433;letter-spacing:-.045em}
+#editionBook11 .edTop11 span{font-weight:730;font-size:10pt;background:white;padding:1.1mm 3mm;border-radius:.7mm;color:var(--ed-ink)}
+#editionBook11 .edBody11{flex:1;min-height:0;display:flex;flex-direction:column;width:100%;margin:0}
+#editionBook11 .edItem11{display:flex;flex-direction:column;padding:5mm .8mm 3mm;margin:0;flex:1 0 auto;border-bottom:.3mm dotted #aab5be;max-height:119mm;min-width:0;font-size:12pt}
+#editionBook11 .edItem11:last-child{border:0}
+#editionBook11 .edPrompt11{display:grid;align-items:baseline;gap:3mm;grid-template-columns:10mm minmax(0,1fr);line-height:1.6;color:#152333;font-weight:670;font-size:12.5pt;letter-spacing:-.025em}
+#editionBook11 .edPrompt11>b{font-weight:870;color:var(--ed-ink);font-size:17pt;line-height:1.18;border-top:.85mm solid var(--ed-color)}
+#editionBook11 .edOptions11{margin:4mm 1mm 4mm 13mm;display:grid;gap:2.4mm 5mm;grid-template-columns:repeat(2,minmax(0,1fr));font-size:11.5pt}
+#editionBook11 .edOptions11.edStack11{grid-template-columns:minmax(0,1fr);gap:1mm}
+#editionBook11 .edOptions11>div{line-height:1.55;display:flex;align-items:baseline;gap:2.7mm;white-space:normal}
+#editionBook11 .edOptions11>div b{font-weight:500}
+#editionBook11 .edWork11{margin:0 0 0 13mm;flex:1;min-height:9mm;position:relative;background:repeating-linear-gradient(0deg,transparent 0 8.6mm,#e8edf1 8.6mm 8.8mm)}
+#editionBook11 .edSolution11{margin:3mm 0 0 13mm;display:grid;gap:2.25mm;color:#1b2f44;font-size:11pt;line-height:1.55}
+#editionBook11 .edSolution11>:is(div,section){display:flex;gap:3mm;padding:0;border:0;margin:0;align-items:baseline;flex-wrap:wrap}
+#editionBook11 .edSolution11 :is(h3,h4){font-size:10.5pt;line-height:1.5;margin:0;font-weight:810;color:var(--ed-ink)}
+#editionBook11 .edSolution11 p{margin:0;font-size:11pt;line-height:1.55}
+#editionBook11 .edSolution11>*>:is(p,div){flex:1;min-width:0}
+#editionBook11 .edSolution11>:is(.key,.worked-answer){background:var(--ed-lite);padding:1.8mm 3mm;border-left:1.1mm solid var(--ed-color);font-size:11pt;font-weight:710;color:#112330;display:block}
+#editionBook11 .edSolution11>.worked-answer{display:flex}
+#editionBook11 .edItem11.edTight11{font-size:10.5pt;padding:2mm 0}
+#editionBook11 .edTight11 .edWork11{display:none}
+#editionBook11 .edFoot11{flex:none;padding:3.2mm 0 0;border-top:.5mm solid var(--ed-ink);margin:3mm 0 0;font-size:9pt;color:#405369}
+#editionBook11 .edFoot11 b{font-size:10pt;letter-spacing:.07em;color:var(--ed-ink)}
+#editionBook11 .edFoot11 i{font-style:normal}
+#editionBook11 .katex{font-size:1.07em;white-space:normal}
+#editionBook11 .katex-display{margin:.4em 0}
+@page edition11{size:A4 portrait;margin:0}
+@media print{
+ body.editionPrint11{width:210mm!important;height:auto!important;min-width:0!important;min-height:0!important;max-width:none!important;margin:0!important;padding:0!important;overflow:visible!important;background:#fff!important;display:block!important}
+ body.editionPrint11>*:not(#editionBook11){display:none!important}
+ body.editionPrint11 #editionBook11{display:block!important;visibility:visible!important;position:static!important;inset:auto!important;width:209.5mm!important;padding:0!important;margin:0!important;overflow:visible!important;page:edition11}
+ #editionBook11,#editionBook11 *{print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important}
+}
+#editionBook11 .edOptions11>div:not(:has(>b)){display:block}
+#editionBook11 .edOptions11>div:has(.mfrac),#editionBook11 .edPrompt11:has(.mfrac){padding:1.4mm 0 2.5mm}
+#editionBook11 .edSolution11 p:has(.mfrac){padding:1mm 0}
+#editionBook11 .katex{letter-spacing:normal}
+#editionBook11 .edItem11{max-height:none}
+#editionBook11 .edItem11:only-child .edWork11{max-height:90mm}
+.edSkin11 .edPersonal11 input{max-width:none}
+@media print{body.editionPrint11 #editionBook11 .edPage11{background:white!important}}
+
+#editionBook11 .edPrompt11:has(.katex){padding-bottom:4.5mm}
+
+</style><style>
+.kmguide11{margin:22px 0 30px;background:#fff;border:1px solid #d3ded7;border-radius:8px;padding:clamp(16px,3vw,30px);color:#173335}
+.kmguide11 h2{font-size:clamp(21px,3vw,27px);margin:3px 0 8px}
+.kmguide11 p{margin:6px 0;color:#435c5b}
+.kmguide11 .g11cap{font-size:12px;font-weight:800;letter-spacing:.08em;color:#087262}
+.kmguide11 .g11tabs,.kmguide11 .g11actions,.kmguide11 .g11topics{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.kmguide11 .g11tabs button{min-width:92px}
+.kmguide11 .g11tabs button[aria-pressed=true]{background:#086d5e;color:white;border-color:#086d5e}
+.kmguide11 .g11level{border-top:1px solid #dbe5df;padding-top:14px}
+.kmguide11 .g11actions button:first-child{background:#086d5e;color:white;border-color:#086d5e}
+.kmguide11 details{border-top:1px solid #dbe5df;padding-top:10px;margin-top:14px}
+.kmguide11 summary{cursor:pointer;font-weight:700;color:#086d5e;min-height:44px;padding:8px 0}
+.kmguide11 a{color:#086d5e;text-decoration:underline;text-underline-offset:3px}
+.kmguide11 button:focus-visible,.kmguide11 a:focus-visible,.kmguide11 summary:focus-visible{outline:3px solid #bd7419;outline-offset:3px}
+@media(max-width:480px){.kmguide11 .g11actions button{width:100%}}
+</style><style>
+ .kmguide11{scroll-margin-top:92px;line-height:1.6;overflow-wrap:anywhere;word-break:keep-all}
+ .kmguide11 h3,.kmguide11 .g11level>p,.kmguide11 .g11actions{margin:0 0 10px}
+ .kmguide11 .g11level>h3{color:#075c50;font-size:18px}
+ .gPlan11{display:grid;grid-template-columns:84px minmax(0,1fr);gap:7px 12px;padding:12px 0;margin-bottom:15px;border-block:1px solid #e1ebe6;color:#244240}
+ .gPlan11 b{color:#08695c}.also11{font-size:13px;margin-top:11px;color:#3b5554}.also11 a{display:inline-block;padding:4px 0}
+ .g11tabs button,.g11topics button,.g11actions button{min-height:42px}
+ @media(max-width:650px){.kmguide11{scroll-margin-top:155px}.gPlan11{grid-template-columns:1fr;gap:4px}.gPlan11 b:nth-child(3){margin-top:6px}.g11topics button{font-size:13px;padding:6px 9px}}
+ @media print{.kmguide11{display:none}}
+ </style></head>
 <body><header><div class="wrap"><button class="labbrand" onclick="go(6)" aria-label="안쌤 화학대회 교실 홈"><img src="assets/info_logo.png" alt="안쌤 영재교육연구소"></button><nav id="nav" aria-label="주 메뉴"></nav><button type="button" id="soundtoggle8" class="soundtoggle8" aria-label="음소거" aria-pressed="false"></button><span id="soundstatus8" class="soundstatus8" role="status" aria-live="polite"></span></div></header>
 <main class="wrap" id="app"></main>
 
@@ -690,7 +836,61 @@ function chemArt(i){
  '<g stroke-width="12" stroke="#483f72"><path d="M123 74L59 32M123 74l-21 58M123 74l59 17M123 74l21-52"/></g>'+ring(60,32,24,'#fd8297')+ring(147,23,18,'#fff5d7')+ring(184,96,26,'#ffcb5b')+ring(95,131,20,'#fff9ec')+ring(120,74,35,'#9186ed')];
  return '<svg class="chemart" viewBox="0 0 250 162" aria-hidden="true"><g fill="none" stroke="currentColor" opacity=".6" stroke-width="1.7" stroke-dasharray="4 5"><ellipse transform="rotate(-21 125 81)" cx="125" cy="81" rx="121" ry="57"/></g><g fill="none" stroke="#37304c" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">'+sketches[i]+'</g></svg>'
 }
-function library(){
+
+function guide11Mount(){
+ const host=document.querySelector('.library');
+ if(!host||host.querySelector('.kmguide11'))return;
+ const box=document.createElement('section');
+ box.id='guide11';box.className='kmguide11';box.setAttribute('aria-labelledby','g11title');
+ box.innerHTML='<div class="g11cap">한국중학생화학대회 · 준비 안내</div><h2 id="g11title">어느 단계부터 공부할까?</h2>'+
+ '<p>배운 내용과 문제 풀이 경험에 맞춰 일반 또는 심화를 골라 보자.</p>'+
+ '<div class="g11tabs" role="group" aria-label="응시 단계"><button type="button" data-g11="G" aria-pressed="true">일반</button><button type="button" data-g11="A" aria-pressed="false">심화</button></div>'+
+ '<div class="g11level" aria-live="polite"></div>'+
+ '<details><summary>출제 범위와 준비 수준 자세히 보기</summary>'+
+ '<p>일반은 원자 구조와 주기성, 화학 결합과 분자 구조, 산화·환원과 산·염기, 물질의 상태와 용액부터 시작해 봐. 기체, 반응 속도, 평형, 전기 화학도 공식 범위에서 확인하자.</p>'+
+ '<p>심화는 측정과 유효숫자, 화학량론을 바탕으로 열역학, 기체, 반응 속도, 수용액 평형, 전기 화학 등을 더 깊게 다뤄. 식의 조건과 단위를 함께 확인하자.</p>'+
+ '<p>예전 교재의 화학Ⅰ·Ⅱ로 공부했다면 2022 개정 교육과정의 ‘화학’, ‘물질과 에너지’, ‘화학 반응의 세계’에서 해당 단원을 찾아봐. 과목 이름보다 실제로 풀 수 있는 문제가 중요해.</p>'+
+ '<p>2026년 제2차는 국내 중학생과 초등학교 6학년이 지원할 수 있었어. 두 단계 모두 120분에 객관식 50문항으로, 정답은 3점, 오답은 −1점, 빈칸은 0점이었어. 선행 수업이나 이전 응시 경험은 추천 기준이야. 지원 자격은 회차별 공지에서 확인하자.</p>'+
+ '<p>공식 자료 <a href="https://olympiad.kchem.org/board/11/list" target="_blank" rel="noopener">대한화학회 대회 안내</a> · '+
+ '<a href="https://olympiad.kchem.org/board/article/1742" target="_blank" rel="noopener">2027년 제1차 일정 공지</a> · '+
+ '<a href="https://olympiad.kchem.org/board/article/1664" target="_blank" rel="noopener">2026년 제2차 범위 안내</a></p>'+
+ '<p>교과목 <a href="https://www.ice.go.kr/upload/hakjeom/na/bbs_1571/2025/09/16fb5e4d1ec10bd7598b13b14c4511d1.pdf#page=106" target="_blank" rel="noopener">인천광역시교육청 고등학교 과목 안내서</a></p><p>학습 참고 <a href="https://www.esirius.net/sub/sub02_02.php" target="_blank" rel="noopener">시리우스 응시 단계 안내</a>. 학원에서 제시한 준비 수준이며, 공식 자격과 범위는 대한화학회 공지를 우선해.</p>'+
+ '</details><div class="also11">다른 대회 준비 안내　<a href="https://docssam1.github.io/anssaem-physics-beginner/#guide11">물리 초급</a> · <a href="https://docssam1.github.io/anssaem-physics-intermediate/#guide11">물리 중급</a> · <a href="https://docssam1.github.io/anssaem-chemistry/biology/">중학생생물챌린지</a></div>';
+ host.querySelector('.herohello')?.insertAdjacentElement('afterend',box);
+ if(!box.isConnected)host.prepend(box);
+ const descriptions={
+  G:'처음 도전하거나 일반화학 문제가 아직 어렵다면 일반부터 시작하자. 고등학교 화학의 기본 개념을 공부했다면 원자 구조와 결합, 산·염기를 기출로 확인해 봐.',
+  A:'일반 단계에 응시해 봤고 대학 일반화학 문제도 혼자 풀 수 있다면 심화에 도전해 봐. 열역학과 수용액 평형에서 여러 조건을 연결하는 연습이 중요해.'
+ };
+ function render(level){
+  const paper='2026-2-'+level,rows=R[paper];
+  if(!rows)return;
+  box.querySelectorAll('[data-g11]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.g11===level)));
+  const firstByTopic=new Map();
+  rows.forEach((r,i)=>{if(r[5]&&!firstByTopic.has(r[0]))firstByTopic.set(r[0],i+1)});
+  const topics=[...firstByTopic].slice(0,4);
+  const area=box.querySelector('.g11level');
+  const plan=level==='G'?['고등학교 화학의 몰과 농도 계산부터 점검해. 기체와 평형, 전지의 기본 문제도 풀어 봐.','한 회를 풀고 틀린 이유를 표시한 뒤, 같은 개념의 유사문제를 다음 날 다시 풀자.']:['일반화학에서 다루는 한계 반응물과 자유 에너지, 완충 용액을 조건별로 비교해 봐.','한 회를 120분 안에 풀고, 오답은 조건을 바꾼 유사문제로 점검해. 식이 성립하는 이유까지 설명해 봐.'];
+  area.innerHTML='<h3>'+levels[level]+' 준비</h3><p>'+descriptions[level]+'</p>'+
+   '<div class="gPlan11"><b>교과 준비</b><span>'+plan[0]+'</span><b>실전 마무리</b><span>'+plan[1]+'</span></div>'+
+   '<div class="g11actions"><button type="button" data-act="paper">2026년 제2차 '+levels[level]+' 기출 채점</button>'+
+   '<button type="button" data-act="practice">같은 단계 유사 시험지</button></div>'+
+   '<p>이 단계 기출에서 고른 개념 수업</p><div class="g11topics"></div>';
+  area.querySelector('[data-act=paper]').onclick=()=>openReview(paper);
+  area.querySelector('[data-act=practice]').onclick=()=>startSheet(idsOf(paper));
+  const topicHost=area.querySelector('.g11topics');
+  topics.forEach(([code,n])=>{
+   const b=document.createElement('button');b.type='button';b.textContent=C[code]+' 개념';
+   b.onclick=()=>openFromItem(paper,n);topicHost.appendChild(b);
+  });
+ }
+ box.querySelectorAll('[data-g11]').forEach(b=>b.onclick=()=>render(b.dataset.g11));
+ render(location.hash==='#guide11-A'?'A':'G');
+ if(/^#guide11/.test(location.hash)&&!window.seenGuide11){window.seenGuide11=true;requestAnimationFrame(()=>box.scrollIntoView({block:'start'}))}
+}
+
+function library(){libraryBase11();guide11Mount()}
+function libraryBase11(){
  const books=[['기출 시험','채점과 약점 진단','23회분','go(0)'],['손글씨 풀이','판서와 음성으로 듣는 기출 강의',Object.keys(D.boardIds).length+'문항','go(5)'],['개념 실험실','돌려 보고 비교하는 화학','52개 개념','switchSubject(\'BO\')']];
  $('app').innerHTML='<div class="library"><div class="herohello"><div class="welcome"><div class="ribbon">KMChC &nbsp; 한국중학생화학대회</div><h1>안쌤의 친절한 <em>화학대회 교실</em></h1><button id="intro" aria-pressed="false"><b>▶</b> 안쌤 인사 듣기</button></div><div id="myteacher">'+teacher('hello')+teacher('teach')+teacher('experiment')+' </div></div><div class="chembooks">'+books.map(([name,sub,count,act],i)=>'<button onclick="'+act+'" class="chembook col'+i+'"><span class="bookcover"><span class="edition">0'+(i+1)+' &nbsp;·&nbsp; '+count+'</span><strong>'+name+'</strong>'+chemArt(i)+'<span class="strap">'+sub+'<b>↗</b></span></span></button>').join('')+'</div><div class="shorts"><button onclick="go(1)">출제 경향 <span>어디서 많이 나왔을까? →</span></button><button onclick="go(2)">문항 찾기 <span>1,300문항 둘러보기 →</span></button><button onclick="go(4)">화학 사전 <span>낯선 용어 찾아보기 →</span></button></div></div>'
  document.querySelector('.library').insertAdjacentHTML('beforeend','<div class="fromhome"><button onclick="openDiary()">나만의 오답 노트</button><button onclick="pickSeries(current)">회차별 유사 시험지</button>'+(hasSheet()?'<button onclick="go(8)">최근 시험지</button>':'')+'<span>놓친 문제를 골라 한 번 더!</span><a target="_blank" rel="noopener" href="https://docssam1.github.io/anssaem-chemistry-film/?v=2" class="filmGo">소개 영상 ↗</a></div>');
@@ -1084,6 +1284,136 @@ function startSheet(ids){
  if(old&&!old.submitted&&!window.confirm('진행 중인 시험지를 새 시험지로 바꿀까? 현재 답안은 바뀌어.'))return false;
  sheetCreate(next,ids);go(8);return true;
 }
+// One paper design for the interactive sheet and the A4 edition.
+const edition11=(()=>{
+ const inkMap=[
+  ['#2f671e','#95c843','#ecf7cf'],['#145f93','#3c9ada','#e1f4ff'],
+  ['#a63d28','#f07b56','#ffebe0'],['#5636a4','#9677e3','#f0eaff'],
+  ['#00685f','#31b99a','#dff8f0'],['#a2245c','#e75f91','#ffe6ef'],
+  ['#865102','#e9ab32','#fff3cf'],['#34469d','#617cd6','#e7ecff']
+ ];
+ function palette(meta){
+  const k=meta.round,idx=k==='mix'?-1:Math.abs((2026-meta.year)*2+Number(k)-1)%8;
+  let [ink,c,t]=idx<0?['#24495e','#6694aa','#e9f4f7']:inkMap[idx];
+  if(meta.year&&meta.year<2024){
+   const h=(meta.year*139+Number(k)*29)%360;
+   [ink,c,t]=['hsl('+h+' 69% 30%)','hsl('+h+' 63% 59%)','hsl('+h+' 72% 94%)']
+  }
+  return `--ed-ink:${ink};--ed-color:${c};--ed-lite:${t};`
+ }
+ const pad=n=>String(n).padStart(2,'0');
+ function nature(m){
+  const mixed=m.round==='mix',year= mixed?'오답·복습':m.year+'년',round=mixed?'모아 풀기':m.round==='0'?'통합':m.round+(m.chem?'차':'회');
+  const subject=m.chem?'화학대회':'물리대회',series=m.chem?'KMChC':'TPL';
+  return {year,round,subject,series,line:mixed?'여러 회차 복습':year+(m.round==='0'?'':' 제'+round)}
+ }
+ function science(m){
+ const art=m.chem?'<g stroke-linejoin="round"><path d="M55 32h40m-33 0v35l-32 47q-6 13 10 13h70q16 0 10-13L88 67V32"/><path d="M48 89q13 6 28 0t26 0m-2 16h12m-8 8h13"/><circle cx="64" cy="102" r="6"/><circle cx="83" cy="76" r="4"/><circle cx="74" cy="18" r="6"/><circle cx="96" cy="8" r="3"/></g>':
+ '<g transform="translate(78 77) rotate(-24)"><ellipse rx="66" ry="24"/><ellipse rx="66" ry="24" transform="rotate(60)"/><ellipse rx="66" ry="24" transform="rotate(120)"/><circle r="9" fill="currentColor"/><circle cx="66" r="6" fill="currentColor"/><circle cx="-33" cy="-57" r="6" fill="currentColor"/></g>';
+ return `<svg aria-hidden="true" viewBox="0 0 156 152" fill="none" stroke="currentColor" stroke-width="3.8" stroke-linecap="round">${art}</svg>`
+ }
+ function cover(m,key=false){
+  const a=nature(m);
+  return `<div class="edFace11 edGrid11"><div class="edPanel11"><div class="edCap11">안쌤의 친절한 ${a.subject} 교실</div>
+  <div class="edCenter11"><div class="edEmblem11">${science(m)}</div>
+  <div class="edTitles11"><span>${a.year} · ${m.level}</span><strong>${a.subject} ${key?'정답과 해설':'유사시험지'}</strong></div>
+  <div class="edSeal11" data-round="${m.round}">${a.round}</div></div>
+  <div class="edCount11"><strong>${m.count}문항</strong><span>${key?'풀이 과정과 정답 확인':'기출 유형 실전 연습'}</span><b>${a.series}</b></div>
+  <div class="edPersonal11"><span>이름</span><i></i><span>날짜</span><i></i></div></div></div>`
+ }
+ function attach(el,m){
+  el.classList.add('edSkin11');el.style.cssText+=';'+palette(m);
+  el.insertAdjacentHTML('afterbegin',cover(m));
+  el.editionMeta11=m;
+  if(!m.chem){
+   const inputs=[['이름','text'],['날짜','date']].map(([label,type],j)=>{
+    const x=document.createElement('input');x.type=type;x.setAttribute('aria-label',label);x.maxLength=26;
+    const a=j?'date':'name';
+    x.value=m.user[a]||''; x.oninput=()=>{m.user[a]=x.value;m.save()};return x
+   });
+   el.querySelectorAll('.edPersonal11 i').forEach((v,i)=>v.replaceWith(inputs[i]));
+  }else{
+   const slots=el.querySelectorAll('.edPersonal11 i');
+   slots[0].replaceWith(el.querySelector('#sheet-name'));slots[1].replaceWith(el.querySelector('#sheet-date'));
+   el.querySelector('#sheet-name').setAttribute('aria-label','이름');el.querySelector('#sheet-date').setAttribute('aria-label','날짜');
+   el.querySelector('.sheet-meta').remove()
+  }
+  const rows=el.querySelectorAll(m.chem?'.sheet-question':'.qq');
+  rows.forEach((row,i)=>{
+   if(i%3===0){
+    const a=nature(m);
+    row.insertAdjacentHTML('beforebegin',`<div class="edBand11 edGrid11"><span>${a.line} · ${m.level}</span><b>${pad(i+1)} – ${pad(Math.min(i+3,m.count))}</b></div>`)
+   }
+  })
+ }
+ function dispose(){document.body.classList.remove('editionPrint11');document.getElementById('editionBook11')?.remove()}
+ function print(){
+  dispose();
+  const el=document.querySelector('.edSkin11'),m=el?.editionMeta11;if(!m)return;
+  const a=nature(m),key=m.chem?document.body.dataset.paperPrint==='solutions'||(!document.body.dataset.paperPrint&&!!el.closest('.has-key-open')):document.body.classList.contains('printkey');
+  const stage=document.createElement('div');stage.id='editionBook11';stage.style.cssText=palette(m);stage.setAttribute('aria-hidden','true');
+  document.body.appendChild(stage);document.body.classList.add('editionPrint11');
+  const page=(name='')=>{const p=document.createElement('section');p.className='edPage11 '+name;stage.append(p);return p};
+  const title=page('edFront11');
+  title.innerHTML=cover(m,key);
+  const face=title.querySelector('.edPanel11');
+  const cells=face.querySelectorAll('.edPersonal11 i');
+  cells[0].textContent=(m.chem?el.querySelector('#sheet-name')?.value:m.user.name)||'';
+  cells[1].textContent=(m.chem?el.querySelector('#sheet-date')?.value:m.user.date)||'';
+  const tips=key?['내가 고른 답과 정답을 비교하고, 달라진 생각을 한 줄로 적어 봐.','틀린 문항은 해설을 덮고 다시 풀어 봐.','회차와 문제 순서가 같은 시험지인지 먼저 확인해.']:['각 문항에서 가장 알맞은 답을 하나씩 골라 표시해.','계산이 필요하면 문제 아래 여백에 식과 단위를 함께 적어 봐.','모든 문항을 푼 뒤에 같은 회차의 정답과 해설을 확인해.'];
+  face.insertAdjacentHTML('beforeend',`<div class="edNotes11"><b>${key?'복습 순서':'시작하기 전에'}</b>${tips.map((s,i)=>'<p><strong>'+pad(i+1)+'</strong>'+s+'</p>').join('')}</div><div class="edBrand11">지필드 · 안쌤 영재교육연구소</div>`);
+  const rows=Array.from(el.querySelectorAll(m.chem?'.sheet-question':'.qq'));
+  let area,pp=0,folio;
+  function next(){
+   const p=page('edLeaf11');pp++;
+   p.innerHTML=`<div class="edTop11 edGrid11"><b>${a.subject} ${key?'정답과 해설':'유사시험지'}</b><span>${a.line}　·　${m.level}</span></div><div class="edBody11"></div><div class="edFoot11"><span>안쌤의 친절한 ${a.subject} 교실</span><i></i><b>${pad(pp)}</b></div>`;
+   area=p.querySelector('.edBody11');folio=p.querySelector('.edFoot11 i')
+  }
+  function rowNode(r,i){
+   const q=document.createElement('article');q.className='edItem11';
+   const stem=r.querySelector(m.chem?'.sheet-prompt':'h3>span');
+   q.innerHTML=`<div class="edPrompt11"><b>${pad(i+1)}</b><div>${stem.innerHTML}</div></div>`;
+   if(key){
+    const ans=m.chem?el.querySelectorAll('.sheet-print-solution')[i].querySelector('.worked-solution'):r.querySelector('.answer');
+    const extra=ans.cloneNode(true);extra.className='edSolution11';q.appendChild(extra)
+   }else{
+    const choices=Array.from(r.querySelectorAll(m.chem?'.sheet-option':'.opts label'));
+    const options=document.createElement('div');options.className='edOptions11';
+    for(const box of choices){
+     const line=document.createElement('div');
+     if(m.chem)line.innerHTML='<b>'+box.querySelector('.sheet-radio').textContent+'</b><span>'+box.lastElementChild.innerHTML+'</span>';
+     else line.innerHTML=box.querySelector('span').innerHTML;
+     options.append(line)
+    }
+    q.append(options);q.insertAdjacentHTML('beforeend','<div class="edWork11"></div>')
+   }
+   q.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));
+   return q
+  }
+  rows.forEach((r,i)=>{
+   if(!area||area.children.length>=3)next();
+   const q=rowNode(r,i);area.append(q);
+   function fit(){
+    const opts=q.querySelector('.edOptions11');
+    if(opts&&[...opts.children].some(x=>x.scrollWidth>x.clientWidth+1||x.offsetHeight>47))opts.classList.add('edStack11');
+    q.querySelectorAll('.katex').forEach(x=>{const w=x.parentNode.clientWidth;if(w>0&&x.offsetWidth>w+1)x.style.fontSize=Math.max(.74,w/x.offsetWidth)+'em'})
+   }
+   fit();
+   if(area.scrollHeight>area.clientHeight+1&&area.children.length>1){q.remove();next();area.append(q);fit()}
+   if(area.scrollHeight>area.clientHeight+1)q.classList.add('edTight11');
+   q.dataset.seq=i+1
+  });
+  for(const group of stage.querySelectorAll('.edBody11')){
+   const first=group.firstElementChild.dataset.seq,last=group.lastElementChild.dataset.seq;
+   group.nextElementSibling.querySelector('i').textContent=(first===last?first+'번':first+' – '+last+'번')+'　/　총 '+m.count+'문항';
+   group.parentElement.querySelector('.edFoot11 b').textContent+=' / '+pad(pp)
+  }
+ }
+ window.addEventListener('beforeprint',print);
+ window.addEventListener('afterprint',dispose);
+ return {attach,print,dispose}
+})();
+
 function customPaper(){
  let s=sheetLoad();
  if(!s){
@@ -1112,6 +1442,10 @@ function customPaper(){
  '<section class="sheet-print-solutions"></section></div></section>';
  const host=root.querySelector('.sheet-root');
  const book=host.querySelector('.sheet-print-solutions');
+ const edPapers11=[...new Set(s.ids.map(paperOf))],edPaper11=edPapers11.length===1?P[edPapers11[0]]:null;
+ const edTerms11=edPaper11?String(edPaper11.year).split('-'):[];
+ const edLevel11=[...new Set(edPapers11.map(k=>levels[P[k].level]))];
+ edition11.attach(host.querySelector('.sheet-paper'),{chem:true,count:s.ids.length,year:edTerms11[0],round:edPaper11?(edTerms11[1]||'0'):'mix',level:edLevel11.length===1?edLevel11[0]:'혼합 복습'});
  function fillBook(){if(!book.firstElementChild)book.innerHTML=buildSolutionBook(s)}
  function switchPaper(reading){
   if(reading)fillBook();
