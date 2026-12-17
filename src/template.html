@@ -310,8 +310,26 @@ header nav{gap:clamp(10px,1.5vw,24px)}.retrieval,.mydiary .diaryintro,.emptylog{
 .sheet-root .sheet-question:focus-visible{outline:2px solid #33659c;outline-offset:2px}
 .sheet-root .sheet-clear button[data-action=reveal]{transition:none}
 
+
+.soundtoggle8{display:inline-grid;place-items:center;flex:none;width:44px;height:44px;padding:9px;border:1px solid #d9d4e3;border-radius:12px;color:#493c68;background:#fff}
+.soundtoggle8 svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.soundtoggle8[aria-pressed=true]{background:#f0e9f5;color:#74436a}
+.soundtoggle8[data-waiting=true]{border-color:#a65082;color:#8b285f}
+.soundstatus8{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:790px){header .wrap{flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-items:center}header nav{order:2;flex:0 0 100%;min-width:0}.soundtoggle8{order:1;margin:0}}
+#intro{display:none!important}
+.prizeInfo8 summary,.goalpanel details summary{padding:10px 0;cursor:pointer;color:#086958;font-weight:700}
+.prizeInfo8 table{border-spacing:0;width:100%;max-width:540px}
+.prizeInfo8 th,.prizeInfo8 td{border-bottom:1px solid #e0ebe7;text-align:center;padding:6px 3px}
+.prizeInfo8 p,.goalpanel .goalhelp{font-size:15px;line-height:1.6;margin:10px 0}
+.goalpanel #reach>div{min-width:0;padding:15px;border-radius:10px}
+.goalpanel #reach strong{font-size:clamp(22px,2vw,28px);overflow-wrap:anywhere}
+.goalpanel #reach>div:first-child{color:#065c50;background:#ddf5ef}
+.goalpanel #reach>div:last-child{background:#eef4ff;color:#214687}
+.goalpanel #gaps{font-size:16px;min-height:42px;margin-left:6px}
+@media(max-width:700px){.goalpanel #reach>div:not(:first-child){display:block;text-align:left;padding:12px 10px}.goalpanel #reach strong{white-space:nowrap;font-size:21px}.goalpanel #reach>div:first-child strong{font-size:23px}.goalpanel #reach{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.goalpanel #reach>div:first-child{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center}.goalpanel #reach>div:first-child strong{margin:0}.goalpanel #reach>div{padding:12px}.goalpanel #reach span{font-size:13px}}
 </style></head>
-<body><header><div class="wrap"><button class="labbrand" onclick="go(6)" aria-label="안쌤 화학대회 교실 홈"><img src="assets/info_logo.png" alt="안쌤 영재교육연구소"></button><nav id="nav" aria-label="주 메뉴"></nav></div></header>
+<body><header><div class="wrap"><button class="labbrand" onclick="go(6)" aria-label="안쌤 화학대회 교실 홈"><img src="assets/info_logo.png" alt="안쌤 영재교육연구소"></button><nav id="nav" aria-label="주 메뉴"></nav><button type="button" id="soundtoggle8" class="soundtoggle8" aria-label="음소거" aria-pressed="false"></button><span id="soundstatus8" class="soundstatus8" role="status" aria-live="polite"></span></div></header>
 <main class="wrap" id="app"></main>
 
 <script>
@@ -357,7 +375,7 @@ function report(){
  const group=f=>[...new Set(rows.map(f))].map(c=>{const a=rows.filter(v=>f(v)===c),m=a.filter(v=>!chosen.has(v.n));return {c,m,a}}).sort((x,y)=>y.m.length-x.m.length||y.m.length/y.a.length-x.m.length/x.a.length);
  const cats=group(v=>v.r[0]),skills=group(v=>v.r[2]);
  const bars=(g,names)=>g.map(o=>'<div class="line"><div class="row"><span>'+(names[o.c]||o.c)+'</span><b>'+o.a.length+'개 중 '+(o.a.length-o.m.length)+'개'+'</b></div><div class="bar"><i style="width:'+pct(o.a.length-o.m.length,o.a.length)+'%"></i></div></div>').join('');
- const est=P[k].level==='H'?'과거 통합 시험지는 정답률만 표시합니다.':('맞힌 문항은 3점, 오답은 −1점, 빈칸은 0점입니다. '+(miss.length?'나머지를 모두 틀리면 '+(right*3-miss.length)+'점, 모두 비워 두었다면 '+(right*3)+'점입니다.':'채점 대상에서 '+(3*right)+'점입니다.')+' 삭제 문항은 제외한 연습용 계산입니다.');
+ const est='정답률은 채점 대상 문항을 기준으로 계산했어.';
  $('report').innerHTML='<section class="panel space"><div class="row"><h2>'+paperTitle(k)+' 복습 결과</h2><span class="big">'+pct(right,n)+'%</span></div><p class="note">'+est+'</p><div class="space hint">'+(miss.length?'먼저 <b>'+C[cats[0].c]+'</b>부터 살펴봐요. '+cats[0].a.length+'개 중 '+cats[0].m.length+'개가 미선택입니다. 미선택 수가 많은 영역부터 정리했어요. <button class="btn noprint" data-topic="'+cats[0].c+'">개념 수업 보기 →</button>':'채점 대상 문항을 모두 맞혔어요. 다른 회차 문제로 확인해 보세요.')+'</div><div class="itemRow space"><div><h3>영역별 맞힌 수</h3><div class="summarylist">'+bars(cats,C)+'</div></div><div><h3>풀이 유형별 맞힌 수</h3><div class="summarylist">'+bars(skills,{})+'</div><p class="sub space">미선택에는 아직 풀지 않은 문제도 들어갑니다. 적은 문항으로 실력을 단정하지 마세요.</p></div></div></section>'+
  (miss.length?'<section class="panel space"><h2>복습할 문항 '+miss.length+'개</h2><p class="sub">원래 문제를 다시 보거나 관련 개념을 공부해요.</p><div class="space">'+cats.filter(o=>o.m.length).map((o,i)=>'<details class="fold" '+(!i?'open':'')+'><summary>'+C[o.c]+' &nbsp; '+o.m.length+'개</summary>'+o.m.map(v=>rowhtml(v)).join('')+'<div class="actions pad"><button class="btn" data-topic="'+o.c+'">개념 수업 보기</button><button data-practice="'+o.c+'">다른 회차의 같은 영역</button></div></details>').join('')+'</div></section>':'');
  attachGoal(k,rows,miss,right);pickReview(k,miss); $('report').querySelectorAll('[data-topic]').forEach(b=>b.onclick=()=>{switchSubject(b.dataset.topic)});
@@ -570,8 +588,67 @@ function teacher(pose='teach'){
  const mouth=pose==='teach'?'<svg class="mouth" viewBox="0 0 1055 1491" aria-hidden="true"><defs><radialGradient id="chin"><stop stop-color="#ffd0ac"/><stop offset=".70" stop-color="#ffceac"/><stop offset="1" stop-color="#ffcaab" stop-opacity="0"/></radialGradient><linearGradient id="lips" x2="0" y2="1"><stop stop-color="#591515"/><stop offset="1" stop-color="#b42a2e"/></linearGradient></defs><g transform="translate(529 437) rotate(-6)"><path d="M-92 -12 Q-12 -16 66 -16 Q94 -15 80 31 Q60 97 -8 83 Q-79 71 -92 -12" fill="url(#chin)"/><path d="M-63 -1 L59 -3Q12 111 -55 15Z" fill="#ffceac" stroke="#ffceac" stroke-width="5"/><path class="smilepath" d="M-50 6 Q0 39 50 6" fill="none" stroke="#79251e" stroke-width="6" stroke-linecap="round"/><path class="enamel" fill="white"/></g></svg>':'';
  return '<span class="pose '+pose+'" data-mouth="0"><img alt="'+poseAlt[pose]+'" src="assets/teacher/'+pose+'.png">'+mouth+'</span>'
 }
+
+/* Home greeting and shared audio preference */
+const sound8=(()=>{
+ const muteKey='kmchc.sound.muted.v1';
+ const read=k=>{try{return localStorage.getItem(k)}catch{return null}};
+ const write=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+ const tracks=new Set();let muted=read(muteKey)==='1',hello=null,attempted=false,waiting=false,resume=false;
+ const initialHome=!location.hash||location.hash==='#home';
+ const button=$('soundtoggle8'),status=$('soundstatus8');
+ function update(){
+  const unlock=waiting&&!!hello&&!muted;
+  button.setAttribute('aria-pressed',String(muted));
+  button.setAttribute('aria-label',unlock?'인사 소리 켜기':muted?'소리 켜기':'음소거');
+  button.title=unlock?'인사 소리 켜기':muted?'소리 켜기':'음소거';
+  button.dataset.waiting=String(unlock);
+  button.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/>'+(muted?'<path d="m16 9 6 6m0-6-6 6"/>':'<path d="M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/>')+'</svg>';
+ }
+ function playHello(){
+  const a=hello;if(!a||muted||!a.host.isConnected)return;
+  if(document.hidden){waiting=true;update();return}
+  waiting=false;update();
+  const play=a.audio.play();
+  if(play)play.catch(err=>{if(hello===a&&err.name!=='AbortError'){waiting=true;status.textContent='인사를 들으려면 스피커 버튼을 눌러 줘.';update()}});
+ }
+ function setMuted(v){
+  muted=v;write(muteKey,v?'1':'0');
+  for(const a of tracks)a.muted=v;
+  if(hello&&v&&!hello.audio.paused){resume=true;hello.audio.pause()}
+  update();status.textContent=v?'음소거했어.':'소리를 켰어.';
+  if(!v&&hello&&(resume||waiting)){resume=false;playHello()}
+ }
+ button.onclick=()=>{
+  if(waiting&&hello&&!muted){playHello();return}
+  setMuted(!muted)
+ };
+ function register(audio){tracks.add(audio);audio.muted=muted;return()=>tracks.delete(audio)}
+ function attach(audio,host){
+  const a={audio,host};hello=a;waiting=false;resume=false;
+  const started=()=>{if(hello===a){waiting=false;update()}};
+  const ended=()=>{if(hello===a){waiting=false;resume=false;update()}};
+  audio.addEventListener('playing',started);audio.addEventListener('ended',ended);
+  update();
+  if(!attempted){
+   attempted=true;
+   if(initialHome){
+    if(muted){waiting=true;update()}else playHello()
+   }
+  }
+  return()=>{
+   audio.removeEventListener('playing',started);audio.removeEventListener('ended',ended);
+   if(hello===a){hello=null;waiting=false;resume=false;update()}
+  }
+ }
+ function introPlay(){if(muted){muted=false;write(muteKey,'0');for(const a of tracks)a.muted=false}playHello()}
+ update();
+ return {register,attach,introPlay}
+})();
+
 window.bindSpeech=function(audio,root,idFn){
- const el=root.querySelector('.teach'),lip=el?.querySelector('.smilepath'),teeth=el?.querySelector('.enamel');if(!lip)return()=>{};
+ const unregister=sound8.register(audio);
+ const el=root.querySelector('.teach'),lip=el?.querySelector('.smilepath'),teeth=el?.querySelector('.enamel');if(!lip)return unregister;
  let raf=0,prior=0,seq,activeId='',prevTime=0;
  function draw(v){
   if(prior===v)return; prior=v;el.dataset.mouth=String(v);
@@ -593,7 +670,7 @@ window.bindSpeech=function(audio,root,idFn){
  function stop(){cancelAnimationFrame(raf);el.classList.remove('speaking');draw(0);prevTime=0}
  const actions={playing:start,pause:stop,ended:stop,waiting:stop,emptied:stop,error:stop};
  for(const [k,v] of Object.entries(actions))audio.addEventListener(k,v);
- return ()=>{stop();for(const [k,v] of Object.entries(actions))audio.removeEventListener(k,v)}
+ return ()=>{stop();unregister();for(const [k,v] of Object.entries(actions))audio.removeEventListener(k,v)}
 }
 
 
@@ -621,13 +698,14 @@ function library(){
  const off=bindSpeech(audio,host,()=> 'intro');
  function toggle(t){host.classList.toggle('readout',t);intro.setAttribute('aria-pressed',String(t));intro.innerHTML=t?'<b>Ⅱ</b> 잠깐 멈추기':'<b>▶</b> 안쌤 인사 듣기'}
  intro.title='안쌤 해설';
- intro.onclick=()=>{if(audio.paused){audio.play().catch(()=>{if(host.isConnected)intro.textContent='인사 파일 다시 열기'})}else audio.pause()};
+ intro.onclick=()=>{if(audio.paused)sound8.introPlay();else audio.pause()};
  const lab=document.querySelector('.col2');
  for(let action of ['pointerenter','focus'])lab.addEventListener(action,()=>host.classList.add('labhello'));
  for(let action of ['pointerleave','blur'])lab.addEventListener(action,()=>host.classList.remove('labhello'));
  audio.onplaying=()=>toggle(true);audio.onpause=audio.onended=()=>toggle(false);
+ const detach=sound8.attach(audio,host);
  const vis=()=>{if(document.hidden)audio.pause()};document.addEventListener('visibilitychange',vis);
- cancelPen=()=>{audio.pause();off();audio.removeAttribute('src');audio.load();document.removeEventListener('visibilitychange',vis)}
+ cancelPen=()=>{detach();audio.pause();off();audio.removeAttribute('src');audio.load();document.removeEventListener('visibilitychange',vis)}
 }
 function trendBrief(amounts,series,kind,den){
  const top=amounts[0][1].at(-1),growth=Math.max(...amounts.map(([,a])=>a.at(-1)-a.at(-2)));
@@ -636,45 +714,107 @@ function trendBrief(amounts,series,kind,den){
  const tops=amounts.filter(([,a])=>a.at(-1)===top),ups=amounts.filter(([,a])=>a.at(-1)-a.at(-2)===growth);
  return '<div class="spotlight"><div><b>가장 많이 나온 영역</b>'+tops.map(a=>show(a,0)).join('')+'</div><div><b>직전 회차보다 가장 많이 증가</b>'+(growth>0?ups.map(a=>show(a,1)).join(''):'증가한 영역 없음')+'</div></div>'
 }
+// Form-level estimate. Award-calibrated percentiles, not official score cuts.
+const prizeNames8=['대상','금상','은상','동상','장려상','수상권 아래'];
+const prizeCache8=new Map();
+function measure8(k,n,r){
+ const board=D.boards[D.boardIds[k+'-'+String(n).padStart(2,'0')]],steps=board?.steps||[];
+ const math=steps.map(s=>s[1]||'').filter(Boolean);
+ const ops=math.filter(x=>/[=±<>]|\\(?:frac|dfrac|times|div|sqrt|log|ln|approx|leq|geq)/.test(x)).length;
+ const complex=math.some(x=>/\\(?:sqrt|log|ln|exp|sum|int\b)|\\(?:d?frac).*\\(?:d?frac)/.test(x));
+ const derived=steps.filter(s=>/계산|대입|보존|환산|변환|관계식|비례|연립|평형식|비교|비율/.test(s[0])).length;
+ const reading=r[2]==='자료해석'||r[2]==='구조추론';
+ const basis=r[2]==='계산'||reading?1:0;
+ const load=basis+(ops>=2?1:0)+(complex||derived>=2?1:0)+(steps.length>=4||ops>=3?1:0);
+ return Math.min(5,1+load)
+}
+function predictPrize8(k){
+ if(prizeCache8.has(k))return prizeCache8.get(k);
+ const ratings=R[k].map((r,i)=>r[5]?measure8(k,i+1,r):0);
+ const guess=R[k].filter(r=>r[5]).map(r=>r[5]===2 ? .5 : .25),scored=ratings.filter(Boolean),n=scored.length;
+ const [people,medals,sum]=D.awards[k];
+ if(!n||medals.reduce((a,b)=>a+b,0)!==sum||sum<=0)throw Error('수상 통계 확인 필요');
+ const old=Object.entries(D.awards).filter(([id,a])=>P[id].level==='H'&&a[0]>0).map(([,a])=>a[2]/a[0]).sort((a,b)=>a-b);
+ const prior=old[Math.floor(old.length/2)];
+ const share=people?sum/people:prior;
+ // A common latent skill variable, conditional independent four-option responses.
+ // Integrate exact probabilities of each number correct over a normal skill grid.
+ const mass=Array(n+1).fill(0);
+ let norm=0;
+ for(let i=-150;i<=150;i++){
+  const z=i/25,w=Math.exp(-z*z/2),dist=Array(n+1).fill(0);
+  norm+=w;dist[0]=1;
+  for(let j=0;j<n;j++){
+   const p=guess[j]+(1-guess[j])/(1+Math.exp(.8*(scored[j]-3)-z));
+   for(let a=j+1;a>=0;a--)dist[a]=dist[a]*(1-p)+(a?dist[a-1]*p:0)
+  }
+  for(let j=0;j<=n;j++)mass[j]+=dist[j]*w
+ }
+ function thresholds(rate){
+  let acc=0;
+  return medals.map(v=>{
+   acc+=v;
+   const goal=rate*acc/sum;
+   let prev=0;
+   for(let j=n;j>=0;j--){
+    const part=mass[j]/norm;
+    if(prev+part>=goal){
+     const hits=Math.min(n,j+.5-(goal-prev)/part);
+     return Math.round(4*hits-n)
+    }
+    prev+=part
+   }
+   return -n
+  })
+ }
+ const cuts=thresholds(share);
+ const model={ratings,n,cuts,share,people,medals,sum,refN:old.length,low:thresholds(people?share:old[old.length-1]),high:thresholds(people?share:old[0])};
+ prizeCache8.set(k,model);return model
+}
 function attachGoal(k,rows,miss,right){
  const n=rows.length,m=miss.length,[people,medals,sum,url]=D.awards[k],legacy=P[k].level==='H',max=n*3;
  const low=right*3-m,high=right*3,ref='kmchc-target-v2-'+k;
  let prev={};try{prev=JSON.parse(localStorage.getItem(ref)||'{}')||{}}catch{}
+ const model=predictPrize8(k),{cuts,ratings}=model;
  const byCourse=keys.filter(key=>P[key].level===P[k].level&&key!==k);
  const rank=miss.map(v=>{
-   const [c,,skill]=v.r,matched=byCourse.filter(key=>R[key].some(r=>r[5]&&r[0]===c&&r[2]===skill));
-   const done=matched.filter(key=>progress[key]?.done),weak=done.filter(key=>R[key].some((r,i)=>r[5]&&r[0]===c&&r[2]===skill&&!progress[key].right.includes(i+1)));
-   const pct=miss.filter(x=>x.r[0]===c).length/rows.filter(x=>x.r[0]===c).length;
-   return {...v,match:matched.length,weak:weak.length,value:weak.length*100+matched.length*5+pct*3+(v.r[4]?1:0)}
- }).sort((a,b)=>b.value-a.value||a.n-b.n);
+  const [c,,skill]=v.r,matched=byCourse.filter(key=>R[key].some(r=>r[5]&&r[0]===c&&r[2]===skill));
+  const done=matched.filter(key=>progress[key]?.done),weak=done.filter(key=>R[key].some((r,i)=>r[5]&&r[0]===c&&r[2]===skill&&!progress[key].right.includes(i+1)));
+  const pct=miss.filter(x=>x.r[0]===c).length/rows.filter(x=>x.r[0]===c).length;
+  return {...v,match:matched.length,weak:weak.length,value:weak.length*100+matched.length*5+pct*3+(v.r[4]?1:0)}
+ }).sort((a,b)=>b.value-a.value||ratings[a.n-1]-ratings[b.n-1]||a.n-b.n);
  const section=document.createElement('section');section.className='goalpanel panel space';$('report').prepend(section);
- section.innerHTML='<div class="row"><h2>수상 목표까지 얼마나 남았을까?</h2><b class="goalright">'+right+'개 정답 · '+m+'개 미선택</b></div><div class="goalset"><label>목표 <select id="prizename">'+['개인 목표','장려상','동상','은상','금상','대상'].map((v,i)=>'<option value="'+i+'">'+v+'</option>').join('')+'</select></label><label>목표 점수 <input id="goalpts" type="number" min="1" max="'+max+'" value="'+Math.round(max*.8)+'">점 · 만점 '+max+'점</label><label>비워 둔 수 <input id="gaps" type="number" min="0" max="'+m+'" placeholder="모름"> 개</label></div><div id="reach" aria-live="polite"></div><p class="goalhelp">'+(legacy?'통합 회차는 연습용으로 정답 3점, 오답 −1점, 빈칸 0점을 가정해. ':'정답 +3점 · 오답 −1점 · 빈칸 0점. ')+(n<P[k].n?'삭제된 문제는 제외했어. ':'')+'처음 표시한 만점의 80%는 연습 예시야. 위원회는 커트라인을 공개하지 않아. 문항별 정답률도 확인되지 않았어. 실제 수상 여부나 확률은 이 점수만으로 정할 수 없어.</p><details><summary>'+paperTitle(k)+' · 공식 수상 '+sum+'명'+(people?' (참가 '+people+'명)':'')+'</summary><div class="medals">'+medals.map((v,i)=>'<span>'+['대상','금상','은상','동상','장려상'][i]+' <b>'+v+'</b>명</span>').join('')+ext(url,'공식 발표 ↗')+'</div></details><div id="priority"></div>';
- const target=$('goalpts'),gaps=$('gaps'),prize=$('prizename');
- if(+prev.target>0&&+prev.target<=max)target.value=prev.target;
- if(prev.prize)prize.value=prev.prize;
- if(prev.right===[...chosen].sort().join(',')&&prev.gaps!==undefined&&+prev.gaps<=m)gaps.value=prev.gaps;
+ const rate=(100*model.share).toFixed(1)+'%';
+ const evidence=people?'응시 '+people.toLocaleString('ko-KR')+'명 중 '+sum+'명 수상 · 수상률 '+rate:'수상 '+sum+'명 · 이번 회차의 응시 인원을 확인할 수 없어 과거 통합 '+model.refN+'회 수상률의 중앙값 '+rate+'를 가정했어. 실제 수상률은 달라질 수 있어.';
+ const profile=['기초','적용','해석','복합','심화'].map((name,i)=>name+' '+ratings.filter(x=>x===i+1).length+'개').join(' · ');
+ section.innerHTML='<div class="row"><h2>'+paperTitle(k)+' 예상 결과</h2><b class="goalright">'+right+'개 정답 · '+n+'문항 채점</b></div>'+
+ '<div class="space" id="reach" aria-live="polite"></div><p id="range8" class="goalhelp"></p>'+
+ '<div class="goalset">'+(m?'<label>비워 둔 문항 수 <select id="gaps"><option value="">모름</option>'+Array.from({length:m+1},(_,i)=>'<option value="'+i+'">'+i+'개</option>').join('')+'</select></label>':'<input id="gaps" type="hidden" value="0">')+'</div>'+
+ '<p class="goalhelp">기출 난이도와 수상 인원으로 추정한 연습 결과야. 공식 수상 점수는 공개되지 않아.</p><p class="goalhelp">'+evidence+'</p>'+
+ '<details class="prizeInfo8"><summary>수상 인원과 예상 기준 보기</summary><p>'+profile+'</p><p>문제 유형, 판서에 나온 계산과 식의 복잡도, 풀이 단계를 기준으로 나눴어. 이 난이도로 예상 점수 분포를 만들고 각 상 이상을 받은 비율에 맞춰 경계를 추정했어.</p>'+
+ '<table><thead><tr><th>부문</th><th>수상 인원</th><th>예상 경계</th></tr></thead><tbody>'+medals.map((v,i)=>'<tr><th>'+prizeNames8[i]+'</th><td>'+v+'명</td><td>약 '+cuts[i]+'점</td></tr>').join('')+'</tbody></table>'+
+ '<p>정답 3점, 오답 −1점, 빈칸 0점으로 환산했어. '+(legacy?'과거 통합 회차도 같은 연습 배점을 적용했어. ':'')+'채점 제외 문항은 뺐어. 판서가 없는 문제는 유형으로만 분류했어. 실제 정답률은 알 수 없어 응시자 실력이 평균 근처에 모이고, 모르는 문제는 네 보기 중 하나를 고른다고 가정했어.</p>'+ext(url,'공식 수상 발표 ↗')+'</details><div id="priority"></div>';
+ const gaps=$('gaps'),signature=[...chosen].sort().join(',');
+ if(m&&prev.right===signature&&prev.gaps!==undefined&&+prev.gaps>=0&&+prev.gaps<=m)gaps.value=prev.gaps;
+ const classify=(points,list=cuts)=>list.filter(x=>points<x).length;
  function render(){
-  const t=+target.value,b=gaps.value===''?null:+gaps.value;
-  if(!target.validity.valid||!t||!gaps.validity.valid){$('reach').textContent='목표 점수는 1~'+max+'점, 비워 둔 수는 0~'+m+'개 사이의 정수로 입력해 줘.';$('priority').innerHTML='';return}
-  try{localStorage.setItem(ref,JSON.stringify({right:[...chosen].sort().join(','),target:t,prize:prize.value,gaps:gaps.value}))}catch{}
-  const a=b===null?low:low+b,z=b===null?high:a,g1=Math.max(0,t-z),g2=Math.max(0,t-a),wrong=m-(b??0);
-  const points=(a,b)=>a===b?a:a+'~'+b;
-  const need=(gap,wr)=>Math.min(wr,Math.ceil(gap/4))+Math.ceil(Math.max(0,gap-4*wr)/3);
-  const few=need(g1,b===null?0:wrong),many=need(g2,wrong);
-  const status=a>=t?'목표 도달':z>=t?'빈칸 수에 따라 도달 가능':'목표까지 '+points(g1,g2)+'점';
-  $('reach').innerHTML='<div><span>이번 회차 연습 점수</span><strong>'+points(a,z)+'점</strong></div><div><span>'+prize.selectedOptions[0].text+' · 연습 기준 '+t+'점</span><strong>'+status+'</strong></div><div><span>더 맞혀야 할 최소 문항</span><strong>'+points(few,many)+'개</strong></div>';
-  let history=byCourse.filter(p=>progress[p]?.done&&R[p].filter(x=>x[5]).length===n);
-  let floor=history.filter(p=>progress[p].right.length*4-n>=t).length,ceil=history.filter(p=>progress[p].right.length*3>=t).length;
-  
-  const amount=many||Math.min(3,m);
-  const line=(v,j)=>'<div class="needrow"><b>'+v.n+'번</b><div><strong>'+htmlEscape(v.r[1])+'</strong><small>'+v.r[2]+' · '+(v.weak?'같은 영역·유형을 다른 '+v.weak+'회에서도 놓침':'같은 영역·유형이 다른 '+v.match+'회에 출제')+(v.r[4]?' · 일반과 심화 공통':'')+'</small></div><div>'+penLink(k,v.n)+ext(pdf(k,v.n),'문제 ↗','btn')+'<button onclick="openFromItem(\''+k+'\','+v.n+')">개념</button></div></div>';
-  const list=rank.slice(0,amount);
-  $('priority').innerHTML=(history.length?'<p>같은 과정·같은 채점 문항 수의 다른 기록 '+history.length+'회 중 목표 점수를 충족하는 범위는 '+points(floor,ceil)+'회야. 미선택을 모두 오답 또는 모두 빈칸으로 봤을 때의 차이야.</p>':'')+(m?'<h3>'+(many?'먼저 맞혀야 할 문항':'더 챙길 문항')+'</h3><p class="goalhelp">반복해서 놓친 유형, 다른 회차의 같은 영역·유형 출제 횟수, 이번 약점과 공통 문항을 기준으로 골랐어. 오답을 고치면 4점, 빈칸을 맞히면 3점이 올라. 최소 개수는 오답부터 고칠 때 기준이야.</p>'+list.slice(0,3).map(line).join('')+(list.length>3?'<details><summary>다음 '+(list.length-3)+'개 문항 보기</summary>'+list.slice(3).map(line).join('')+'</details>':''):'<h3>채점 대상 전 문항 정답</h3>')
+  const blank=+gaps.value||0,uncertain=gaps.value===''&&m>0,score=low+blank;
+  const i=classify(score),alt=classify(uncertain?high:score),goal=cuts[i-1],wrong=m-blank;
+  const need=i?Math.max(0,goal-score):0;
+  const many=Math.min(wrong,Math.ceil(need/4))+Math.ceil(Math.max(0,need-4*wrong)/3);
+  try{localStorage.setItem(ref,JSON.stringify({right:signature,gaps:gaps.value}))}catch{}
+  const close=cuts.some(v=>Math.abs(score-v)<=4)||classify(score,model.low)!==classify(score,model.high);
+  $('reach').innerHTML='<div><span>예상 수상 등급</span><strong id="predictedPrize8">'+prizeNames8[i]+'</strong></div><div><span>연습 점수 (총 '+max+'점)</span><strong>'+score+'점</strong></div><div><span>'+(i?prizeNames8[i-1]+'까지':'최상위 예상')+'</span><strong>'+(i?'약 '+many+'문항':'대상권')+'</strong></div>';
+  $('range8').textContent=(uncertain?'미선택은 모두 오답으로 계산했어. 빈칸 수에 따라 '+low+'~'+high+'점'+(alt!==i?', '+prizeNames8[alt]+'까지 가능해.':'이야.'):'틀린 답 '+wrong+'개 · 빈칸 '+blank+'개')+(close?' 경계 부근에서는 예상이 달라질 수 있어.':'');
+  const line=v=>'<div class="needrow"><b>'+v.n+'번</b><div><strong>'+htmlEscape(v.r[1])+'</strong><small>'+v.r[2]+' · '+['기초','적용','해석','복합','심화'][ratings[v.n-1]-1]+' · '+(v.weak?'같은 영역·유형을 다른 '+v.weak+'회에서도 놓침':'같은 영역·유형이 다른 '+v.match+'회에 출제')+'</small></div><div>'+penLink(k,v.n)+ext(pdf(k,v.n),'문제 ↗','btn')+'<button onclick="openFromItem(\''+k+'\','+v.n+')">개념</button></div></div>';
+  const list=rank.slice(0,many||Math.min(3,m));
+  $('priority').innerHTML=m?'<h3>'+(many?'먼저 맞혀야 할 문항':'더 챙길 문항')+'</h3><p class="goalhelp">반복 오답과 자주 나온 유형부터 보자. 오답을 먼저 고치면 한 문제에 4점, 빈칸을 맞히면 3점이 올라.</p>'+list.slice(0,3).map(line).join('')+(list.length>3?'<details><summary>다음 '+(list.length-3)+'개 문항 보기</summary>'+list.slice(3).map(line).join('')+'</details>':''):'<h3>채점 대상 전 문항 정답</h3>'
  }
- target.oninput=gaps.oninput=prize.onchange=render;render()
+ gaps.onchange=render;render()
 }
+
 function prepareDemo(){
- if(!anssaemTrack(subject+'-1')&&(subject!=='BO'||!D.voices['BO-3'])){$('narrate').title=$('notice').textContent='한국어 합성 해설 · Microsoft Heami';return}
+ if(!anssaemTrack(subject+'-1')&&(subject!=='BO'||!D.voices['BO-3'])){$('narrate').title=$('notice').textContent='한국어 음성 해설';return}
  const panel=$('narrate');panel.title='안쌤 해설';$('notice').textContent='안쌤 해설';
 }
 
@@ -693,7 +833,7 @@ function penPage(){
  const table=q.table?'<table class="rate">'+q.table.map((row,j)=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table><div class="selections">'+q.choices.map((s,j)=>'<div>'+['①','②','③','④'][j]+' '+math(s)+'</div>').join('')+'</div>':'';
  const review=['2025-1-G-31','2025-1-G-38','2025-1-A-40','2025-2-G-08','2025-2-G-37','2025-2-A-04','2025-2-A-42','2026-1-G-44','2024-1-H-28','2021-H-02','2021-H-36','2021-H-48','2017-H-15','2016-H-12','2016-H-48','2011-H-41','2011-H-44','2018-H-27'].includes(D.boardIds[penId]);
  const warn=/가정|공식.*(?:차이|어렵|다르)|판단.*(?:없|어렵)|엄밀|모호|확정할 수 없|단정할 수 없/.test(q.steps.flat().join(''));
- $('app').innerHTML=titleLine+'<div class="penlayout"><div class="given"><div class="booktag">'+(example?'새로 만든 개념 예제':'문제의 핵심')+'</div><h2>'+prose(q.prompt)+'</h2>'+table+'<div class="pickpen">'+reviewLinks(k,n)+ext(pdf(k,n),'원문과 보기 ↗','btn')+'<button onclick="openFromItem(\''+k+'\','+n+')">관련 개념</button></div><div class="pennote">'+(r[4]?(k.endsWith('G')?'심화':'일반')+' '+r[4]+'번과 공통 · ':'')+(example?'이 예제는 원자 수의 비를 익히는 별도 연습 문제야.':'공식 답안과 대조한 풀이')+(review?'<br><b>조건 해석에 주의 · 풀이에서 가정을 확인하자.</b>':warn?'<br>풀이에 사용한 가정도 함께 확인하자.':'')+'</div></div><section class="lecture"><div class="penbar"><button id="playpen">자동 판서 ▶</button>'+(withVoice?'<button id="voicepen">해설 듣기</button>':'')+'<button id="allpen">전체 풀이</button><button id="againpen">처음</button></div><div class="voicebar"><button type="button" id="repeatline" disabled>이 줄 다시 듣기</button><progress aria-label="현재 줄 해설 재생" id="lineprogress" value="0" max="1"></progress><select id="penspeed" aria-label="해설 속도">'+[0.8,1,1.2,1.5].map(x=>'<option value="'+x+'" '+(x===penSpeed?'selected':'')+'>'+x+'배속</option>').join('')+'</select></div><div id="penbox"></div><div class="penstory"><div class="bust">'+teacher()+'</div><div class="explainline" aria-live="polite" id="pensay"></div></div><div id="penerror" role="alert"></div><div class="penbar bottom"><button id="backpen">← 이전 줄</button><span id="countpen"></span><button id="nextpen">한 줄 보기 →</button></div></section></div><div class="pennav"><button id="preq">← 앞 문제</button><button id="samegrade">채점으로</button><button id="nextq">다음 문제 →</button></div><details class="numberset"><summary>이 회차의 판서 '+nums.length+'문항 펼치기</summary><div>'+nums.map(j=>'<button '+(j===n?'aria-current="true"':'')+' onclick="openPen(\''+k+'\','+j+')">'+j+'</button>').join('')+'</div></details>'+(withVoice?'<div class="pennote">'+(teacherAudio?'안쌤 해설':'한국어 음성 해설 · Microsoft Heami')+'</div>':'');
+ $('app').innerHTML=titleLine+'<div class="penlayout"><div class="given"><div class="booktag">'+(example?'새로 만든 개념 예제':'문제의 핵심')+'</div><h2>'+prose(q.prompt)+'</h2>'+table+'<div class="pickpen">'+reviewLinks(k,n)+ext(pdf(k,n),'원문과 보기 ↗','btn')+'<button onclick="openFromItem(\''+k+'\','+n+')">관련 개념</button></div><div class="pennote">'+(r[4]?(k.endsWith('G')?'심화':'일반')+' '+r[4]+'번과 공통 · ':'')+(example?'이 예제는 원자 수의 비를 익히는 별도 연습 문제야.':'공식 답안과 대조한 풀이')+(review?'<br><b>조건 해석에 주의 · 풀이에서 가정을 확인하자.</b>':warn?'<br>풀이에 사용한 가정도 함께 확인하자.':'')+'</div></div><section class="lecture"><div class="penbar"><button id="playpen">자동 판서 ▶</button>'+(withVoice?'<button id="voicepen">해설 듣기</button>':'')+'<button id="allpen">전체 풀이</button><button id="againpen">처음</button></div><div class="voicebar"><button type="button" id="repeatline" disabled>이 줄 다시 듣기</button><progress aria-label="현재 줄 해설 재생" id="lineprogress" value="0" max="1"></progress><select id="penspeed" aria-label="해설 속도">'+[0.8,1,1.2,1.5].map(x=>'<option value="'+x+'" '+(x===penSpeed?'selected':'')+'>'+x+'배속</option>').join('')+'</select></div><div id="penbox"></div><div class="penstory"><div class="bust">'+teacher()+'</div><div class="explainline" aria-live="polite" id="pensay"></div></div><div id="penerror" role="alert"></div><div class="penbar bottom"><button id="backpen">← 이전 줄</button><span id="countpen"></span><button id="nextpen">한 줄 보기 →</button></div></section></div><div class="pennav"><button id="preq">← 앞 문제</button><button id="samegrade">채점으로</button><button id="nextq">다음 문제 →</button></div><details class="numberset"><summary>이 회차의 판서 '+nums.length+'문항 펼치기</summary><div>'+nums.map(j=>'<button '+(j===n?'aria-current="true"':'')+' onclick="openPen(\''+k+'\','+j+')">'+j+'</button>').join('')+'</div></details>'+(withVoice?'<div class="pennote">'+(teacherAudio?'안쌤 해설':'한국어 음성 해설')+'</div>':'');
  $('examselect').onchange=e=>{const v=e.target.value;openPen(v,R[v].findIndex((x,j)=>hasPen(v,j+1))+1)};
  $('qselect').onchange=e=>openPen(k,+e.target.value);
  const total=q.steps.length,last=total-1,pi=nums.indexOf(n);
