@@ -610,7 +610,7 @@ const sound8=(()=>{
   if(document.hidden){waiting=true;update();return}
   waiting=false;update();
   const play=a.audio.play();
-  if(play)play.catch(err=>{if(hello===a&&err.name!=='AbortError'){waiting=true;status.textContent='인사를 들으려면 스피커 버튼을 눌러 줘.';update()}});
+  if(play)play.catch(err=>{if(hello===a&&err.name!=='AbortError'){waiting=true;status.textContent='';update()}});
  }
  function setMuted(v){
   muted=v;write(muteKey,v?'1':'0');
