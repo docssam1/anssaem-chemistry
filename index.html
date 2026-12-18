@@ -1735,14 +1735,16 @@ function buildPage17(d){
   const slot=617/priority.length;
   priority.forEach((q,i)=>T(138+i*slot,py+23,q.n+'번  '+q.type,13.4,ink,true,slot-13))
  }else T(138,py+23,info.pending?'미채점 문항을 마치고 전체 분석 결과 확인하기':'같은 영역의 다른 회차 문제로 한 번 더 확인하기',13.6,ink,true,597);
- cap(35,py+66,'04','문항별 결과');
+ const limit20=chem?60:30,compact20=d.variant&&d.items.length>limit20;
+ const results20=compact20?[...d.items.filter(q=>q.status!=='right'),...d.items.filter(q=>q.status==='right')].slice(0,limit20):d.items;
+ cap(35,py+66,'04',compact20?'문항별 결과 · 복습 우선 '+limit20+'개':'문항별 결과');
  const mark={right:'O',wrong:'X',blank:'빈칸',unknown:'미구분',ungraded:'미채점',excluded:'제외'};
  const tone=s=>s==='right'?green:['wrong','unknown'].includes(s)?warn:muted;
  const gridTop=py+79;
  if(chem){
-  E(759,py+65,'위는 문제 번호, 아래는 내 답 / 정답    ·    O 정답    X 오답    – 답 기록 없음',12.3,muted,false,520);
-  const columns=Math.max(7,Math.ceil(d.items.length/3)),w=724/columns;
-  d.items.forEach((q,i)=>{
+  E(759,py+65,'위 번호 · 아래 내 답 / 정답　 O 정답　 X 오답　 – 빈칸',12.3,muted,false,520);
+  const columns=Math.max(7,Math.ceil(results20.length/3)),w=724/columns;
+  results20.forEach((q,i)=>{
    const x=35+(i%columns)*w,y=gridTop+Math.floor(i/columns)*42;
    const bad=['wrong','unknown'].includes(q.status),omit=q.status==='excluded';
    R(x+.6,y,w-1.2,40,bad?pale:q.status==='blank'?'#FFF3CE':soft,2);
@@ -1750,15 +1752,15 @@ function buildPage17(d){
    C(x+w/2,y+32,omit?'제외':(q.mine||'–')+'/'+q.answer,12.2,ink,false,w-2)
   })
  }else{
-  E(759,py+65,'O 정답    X 오답    – 답 기록 없음'+(d.items.some(q=>q.fixed)?'    * 정정 반영':''),12.2,muted,false,480);
-  const count=Math.max(9,Math.ceil(d.items.length/2)),h=(1038-gridTop-22)/count;
+  E(759,py+65,'O 정답    X 오답    – 답 기록 없음'+(results20.some(q=>q.fixed)?'    * 정정 반영':''),12.2,muted,false,480);
+  const count=Math.max(9,Math.ceil(results20.length/2)),h=(1038-gridTop-22)/count;
   for(let col=0;col<2;col++){
    const x=35+col*370;
    R(x,gridTop,354,22,soft,3);
    const head=gridTop+15.5;
    C(x+19,head,'번호',12,muted,true);T(x+44,head,d.mock?'문항 유형':'기출 유형',12,muted,true);
    ['내 답','정답','결과'].forEach((s,j)=>C(x+232+j*47,head,s,12,muted,true));
-   d.items.slice(col*count,(col+1)*count).forEach((q,i)=>{
+   results20.slice(col*count,(col+1)*count).forEach((q,i)=>{
     const y=gridTop+22+h*i,t=y+h/2+4.1;
     if(['wrong','unknown'].includes(q.status))R(x,y,354,h,pale);
     C(x+19,t,q.n,12.3,muted,true);T(x+44,t,q.type,12.6,ink,false,158);
@@ -1769,7 +1771,7 @@ function buildPage17(d){
   }
  }
  hr(35,1055,759,ink,1.2);
- const how=d.mock?(d.variant?'유사문제는 모의고사 성적과 구분합니다. 문항 번호는 이번 유사문제의 순서입니다.':'모의고사 등급은 같은 과정의 기출 예상 경계를 평균한 연습용 추정치입니다.'):info.unknown?'맞힌 번호만 표시한 문항은 내 답이 남지 않아 오답과 빈칸을 문항별로 구분할 수 없습니다.':chem?'복수 정답은 모두 표시합니다. 채점 제외 문항은 점수와 영역별 정답률에서 뺐습니다.':'정답률은 채점한 문항 기준입니다. 미채점 문항은 등급 계산에 넣지 않습니다.';
+ const how=compact20?'전체 '+d.items.length+'문항을 분석했습니다. 모든 문항의 결과는 화면에서 확인할 수 있습니다.':d.mock?(d.variant?'유사문제는 모의고사 성적과 구분합니다. 문항 번호는 이번 유사문제의 순서입니다.':'모의고사 등급은 같은 과정의 기출 예상 경계를 평균한 연습용 추정치입니다.'):info.unknown?'맞힌 번호만 표시한 문항은 내 답이 남지 않아 오답과 빈칸을 문항별로 구분할 수 없습니다.':chem?'복수 정답은 모두 표시합니다. 채점 제외 문항은 점수와 영역별 정답률에서 뺐습니다.':'정답률은 채점한 문항 기준입니다. 미채점 문항은 등급 계산에 넣지 않습니다.';
  T(35,1076,how,11.7,muted,false,615);E(759,1076,'1  /  1',12.7,accent,true);
  return pen
 }
@@ -1792,7 +1794,7 @@ function clearPrint17(){
  document.body.classList.remove('sheetPrint17');document.getElementById('paperReport17')?.remove()
 }
 window.addEventListener('beforeprint',()=>{
- clearPrint17();if(!mounted17?.bar.isConnected||document.body.classList.contains('editionPrint11')||document.body.dataset.mockPrint)return;
+ clearPrint17();if(!mounted17?.bar.isConnected||!mounted17.bar.getClientRects().length||document.body.classList.contains('editionPrint11')||document.body.dataset.mockPrint||document.body.dataset.paperPrint)return;
  const page=document.createElement('div');page.id='paperReport17';
  page.innerHTML='<style>@page{size:A4 portrait;margin:0}</style>'+buildPage17(mounted17.getReport()).svg();
  document.body.appendChild(page);document.body.classList.add('sheetPrint17')
@@ -2998,6 +3000,109 @@ function startSheet(ids){
 }
 // One paper design for the interactive sheet and the A4 edition.
 // Predicted papers, with independent progress per course, form and review set.
+// Shared answer sheet for printed and on-screen practice.
+const study20=(()=>{
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const color=sub=>sub==='화학'?'#a92359':'#1c53bf';
+ const style=document.createElement('style');style.textContent="html.lock20,html.lock20 body{overflow:hidden!important;overscroll-behavior:none}\n.ui20,.ui20 *{box-sizing:border-box}\n.ui20{--ink20:#132f48;--line20:#dce4ed;--pale20:color-mix(in srgb,var(--u20) 7%,white);color:var(--ink20);background:white;font:inherit;line-height:1.5;letter-spacing:-.02em;word-break:keep-all;text-align:left}\n.ui20 h2,.ui20 h3,.ui20 p{margin:0;color:inherit}\n.ui20 h2{font-size:21px;font-weight:800;letter-spacing:-.05em}\n.ui20 h3{font-size:17px;margin:19px 0 5px}\n.ui20 p{font-size:14px;margin:5px 0 12px;color:#3b5065}\n.ui20 button,.ui20 input{font:inherit;font-size:14px;font-weight:700;min-height:42px;padding:7px 12px;border:1px solid #cbd6e2;background:#fff;color:var(--ink20);border-radius:8px;margin:0;line-height:1.35;letter-spacing:-.035em}\n.ui20 button:not(:disabled){cursor:pointer}\n.ui20 button:disabled{opacity:.48}\n.ui20 :focus-visible,#mock18 button:focus-visible,[data-open20]:focus-visible{outline:3px solid #1674b1;outline-offset:2px}\n.ui20 button.go20,.ui20 button.go20:hover,#answers20 [aria-pressed=true]{background:var(--u20);color:#fff;border-color:var(--u20)}\n#answers20{width:min(740px,calc(100% - 28px));height:min(88dvh,900px);max-width:100%;max-height:100%;margin:auto;border:none;padding:0;border-radius:15px;box-shadow:0 16px 56px #13294138;overscroll-behavior:contain;overflow:hidden}\n#answers20[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}\n#answers20::backdrop{background:#0d224869}\n.ui20 .head20,.ui20 .foot20,.ui20 .caption20,.ui20 .route20,.ui20 .score20{display:flex;justify-content:space-between;align-items:center;gap:8px}\n.ui20 .head20,.ui20 .foot20{padding:14px 22px}\n.ui20 .head20{border-bottom:1px solid var(--line20)}\n.ui20 .head20 button,.ui20 .caption20 button{flex-shrink:0}\n.ui20 .head20 small{font-size:13px;color:var(--u20);font-weight:700}\n.ui20 .scroll20{overflow-y:auto;overscroll-behavior:contain;padding:0 22px 16px;scroll-padding:10px}\n#answers20 .line20{margin:0;padding:0;border:0;border-bottom:1px solid var(--line20);background:white;border-radius:0}\n#answers20 summary,.ui20 .list20 summary{padding:13px 2px;cursor:pointer;font-weight:700;font-size:15px;color:var(--u20)}\n#answers20 label{font-size:14px;font-weight:500;color:#4e6279;display:block}\n#answers20 .line20 div{display:flex;gap:8px;margin:8px 0}\n#answers20 input{min-width:0;flex:1;font-size:16px;font-variant-numeric:tabular-nums;letter-spacing:.09em}\n#answers20 [role=alert]{display:block;color:#a03028;font-size:14px;padding-bottom:10px}\n#answers20 .lineitem20{display:grid;grid-template-columns:minmax(48px,15%) repeat(var(--cols),minmax(0,1fr));gap:6px;align-items:center;padding:5px 0;border-bottom:1px solid #e7edf2}\n#answers20 .lineitem20:nth-child(5n){border-bottom:2px solid #c8d5e1}\n#answers20 .lineitem20 button{font-size:19px;min-width:0;padding:3px;border:0;min-height:44px;border-radius:7px}\n#answers20 .lineitem20 .m18num{font-size:15px;color:#475c74;font-variant-numeric:tabular-nums}\n#answers20 .lineitem20.filled20 .m18num{color:var(--u20);background:var(--pale20)}\n#answers20 .foot20{position:relative;background:#fff;border-top:1px solid #cedbe5;font-size:14px;font-weight:700}\n#answers20 .foot20:before{position:absolute;content:\"\";top:-2px;left:0;height:3px;width:var(--progress20);background:var(--u20)}\n.ui20 .foot20 span{margin-right:auto;font-variant-numeric:tabular-nums}\n.ui20.result20{margin:10px auto 22px;max-width:910px;padding:clamp(14px,3.2vw,28px);border:1px solid var(--line20);border-top:3px solid var(--u20);border-radius:12px;scroll-margin-top:90px}\n.ui20 .score20{justify-content:start;gap:18px;padding:14px 0;color:#415673;font-size:14px}\n.ui20 .score20 b{font-size:18px;color:#18324c}\n.ui20 .score20 strong{font-size:39px;color:var(--u20);font-weight:850;letter-spacing:-.055em;line-height:1.1}\n.ui20 .route20{justify-content:flex-start;flex-wrap:wrap}\n.ui20 .route20 button{font-size:15px}\n.ui20 .route20 button:not(.go20){background:var(--pale20);color:var(--u20);border:1px solid currentColor}\n.ui20 #output17{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:14px;padding:12px 0;border-block:1px solid var(--line20)}\n.ui20 #output17 label{display:flex;align-items:center;gap:8px;font-size:14px}\n.ui20 #name17{font-size:16px;max-width:145px}\n.ui20 .area20{display:grid;align-items:center;grid-template-columns:minmax(0,2fr) 78px minmax(0,3fr) 50px;gap:10px;padding:10px 0;border-top:1px solid #e8edf3;font-size:14px;font-variant-numeric:tabular-nums}\n.ui20 .area20 span,.ui20 .area20 b:last-child{text-align:right}\n.ui20 .area20 div{background:#edf2f7;border-radius:4px;overflow:hidden}\n.ui20 .area20 i{display:block;height:9px;background:var(--u20);border-radius:4px}\n.ui20 .list20{margin-top:10px;border:none;border-top:1px solid var(--line20);padding:0;background:#fff}\n.ui20 .list20 div{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:6px}\n.ui20 .st20-wrong{color:#9c3826;background:#fff3ee;border-color:#ebcbb8}\n.ui20 .st20-blank{color:#795112;background:#fffae7;border-color:#ecdeb1}\n#mock18 .m18route{margin:12px 0 18px;align-items:center;gap:7px;flex-wrap:wrap}\n#mock18 .m18route button{font-size:14px;min-height:42px;padding:7px 12px}\n#mock18 .m18route button.m18primary{background:var(--ed-ink);color:white}\n#mock18 .m18dock [data-act=grid]{font-weight:800}\n#mock18 .m18dock{scroll-margin-top:100px}\n#mock18 [data-gridbar20]{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}\n#mock18 [data-gridbar20] b{color:var(--ed-ink)}\n@media(hover:hover){#answers20 .lineitem20 button[aria-pressed=false]:hover,.ui20 button:not(:disabled,.go20,[aria-pressed=true]):hover{background:var(--pale20)}}\n@media(max-width:620px){\n #answers20{width:100%;height:100dvh;max-height:100dvh;border-radius:0}\n .ui20 .head20,.ui20 .foot20{padding:13px 14px}\n .ui20 .head20{padding-top:max(14px,env(safe-area-inset-top))}\n .ui20 .scroll20{padding:0 13px 15px}\n #answers20 .lineitem20{gap:4px}\n #answers20 .foot20{gap:5px;flex-wrap:wrap;padding-bottom:max(12px,env(safe-area-inset-bottom))}\n .ui20 button,.ui20 .route20 button{font-size:13px;padding:8px}\n .ui20 .area20{grid-template-columns:minmax(0,1fr) auto auto;gap:6px}\n .ui20 .area20 b:last-child{min-width:46px}\n .ui20 .area20 div{grid-column:1/-1;grid-row:2}\n .ui20 .route20 button{flex:1;min-width:max-content;font-size:14px}\n .ui20 #output17 .outputs17,.ui20 #output17 label{width:100%}\n .ui20 #name17{flex:1;max-width:none;min-width:0}\n #mock18 .m18dock{padding:7px;gap:5px;flex-wrap:wrap}\n #mock18 .m18dock span{font-size:13px;white-space:nowrap}\n #mock18 .m18dock button,#mock18 .m18route button{font-size:13px;letter-spacing:-.04em;padding:6px 8px}\n #mock18 [data-gridbar20]{margin:0 0 9px}\n}\n@media(max-width:370px){#mock18 .m18dock span,#answers20 .foot20 span{width:100%}#answers20 .foot20 button{flex:1;min-width:fit-content}}\n@media print{#answers20,.ui20.result20,[data-open20],#mock18 [data-gridbar20]{display:none!important}}\n#mock18 .goals20{border-top:1px solid #d9e1e8;margin:20px 0 0;background:#fff;padding:0}\n#mock18 .goals20 summary{color:var(--ed-ink);padding:15px 0 6px;cursor:pointer;font-size:16px;font-weight:800}\n#mock18 .goals20 p{font-size:14px;color:#4c6170}\n#mock18 .goals20 table{border-collapse:collapse;width:100%;font-size:14px;table-layout:fixed}\n#mock18 .goals20 th,#mock18 .goals20 td{padding:8px 2px;text-align:center;border-bottom:1px solid #dde5ec}\n#mock18 .goals20 th:first-child{text-align:left;width:33%}\n#mock18 .goals20 thead,#mock18 .goals20 tfoot{background:var(--ed-lite);color:var(--ed-ink);font-weight:bold}\n#mock18 .goals20 .goal20{display:grid;align-items:center;grid-template-columns:72px 58px auto 46px;gap:7px;font-size:14px;padding:7px 0;text-align:right}\n#mock18 .goal20 b:first-child{text-align:left}\n#mock18 .goal20 div{background:#e8ecf1;border-radius:5px;overflow:hidden}\n#mock18 .goal20 i{display:block;background:var(--ed-ink);height:9px}\n#mock18 .goals20 .goalItem20{display:grid;width:100%;grid-template-columns:40px 1fr auto;gap:7px;text-align:left;align-items:center;border:none;border-bottom:1px solid #dde5ec;padding:9px 0;border-radius:0;color:var(--text)}\n#mock18 .goals20 .goalItem20 b{color:var(--ed-ink);font-size:14px}\n#mock18 .goals20 .goalItem20 small{display:block;font-weight:500;color:#50677c}\n#mock18 #m18result #output17{--export17:var(--ed-ink);margin:10px 0 18px}\n#mock18 .m18dock{margin-bottom:12px}\n#mock18 .m18dock [data-act=\"grid\"]{color:var(--ed-ink);border-color:currentColor}\n#mock18 .m18dock [data-act=\"grid\"]:hover{background:var(--ed-lite)}\n@media(max-width:530px){#mock18 .goals20 table{font-size:12px}#mock18 .goals20 th:first-child{width:30%}#mock18 .goals20 th{word-break:keep-all;line-height:1.4}#mock18 .goals20 th:last-child,#mock18 .goals20 td:last-child{width:10%}#mock18 .goals20 .goal20{grid-template-columns:66px 48px auto 42px;font-size:13px}}\n.sheet-root:has(#sheetAnalysis20) .sheet-status{display:none}\n";document.head.appendChild(style);
+ function open({title,rows,save,finish,back,subject}){
+  if(!rows.length||document.getElementById('answers20'))return;
+  const a=rows.map(r=>Number(r.mine)||0),num='①②③④⑤',dlg=document.createElement('dialog');
+  dlg.id='answers20';dlg.className='ui20';dlg.style.setProperty('--u20',color(subject||('화학')));
+  dlg.setAttribute('aria-labelledby','title20');
+  const start=window.scrollY,prior=document.activeElement;
+  dlg.innerHTML='<div class="head20"><div><small>'+esc(title)+'</small><h2 id="title20">전체 답안 입력</h2></div><button data-back20>문제로 돌아가기</button></div>'+
+  '<div class="scroll20"><details class="line20"><summary>한 줄로 입력</summary><label for="seq20">1번부터 차례로 입력하세요. 빈칸은 0으로 표시합니다.</label><div><input id="seq20" type="text" inputmode="numeric" autocomplete="off" placeholder="예) 14203…"><button data-fill20>적용</button></div><span role="alert"></span></details>'+
+  '<div class="lines20">'+rows.map((q,i)=>'<div class="lineitem20" role="group" aria-label="'+q.n+'번" style="--cols:'+q.count+'"><button class="m18num" data-jump="'+i+'" aria-label="'+q.n+'번 문제로 이동">'+q.n+'번</button>'+Array.from({length:q.count},(_,j)=>'<button data-grid18="'+i+'" data-val="'+(j+1)+'" aria-label="'+q.n+'번 답 '+(j+1)+'" aria-pressed="'+(a[i]===j+1)+'">'+num[j]+'</button>').join('')+'</div>').join('')+'</div></div>'+
+  '<div class="foot20"><span aria-live="polite"></span><button data-gap20>첫 빈칸</button><button class="go20" data-submit20>채점하고 분석지 보기</button></div>';
+  document.body.appendChild(dlg);
+  const el=s=>dlg.querySelector(s),lines=[...dlg.querySelectorAll('.lineitem20')],seq=el('#seq20'),msg=el('[role=alert]');
+  function paint(i){
+   lines[i].classList.toggle('filled20',a[i]!==0);
+   for(const b of lines[i].querySelectorAll('[data-val]'))b.setAttribute('aria-pressed',String(a[i]===+b.dataset.val))
+  }
+  function count(){
+   const k=a.filter(Boolean).length;
+   el('.foot20 span').textContent=k+' / '+a.length+' 응답';el('[data-gap20]').disabled=k===a.length;
+   dlg.style.setProperty('--progress20',100*k/a.length+'%')
+  }
+  function change(){save([...a]);count()}
+  function apply(){
+   const raw=seq.value.normalize('NFKC').replace(/[\s,，、]+/gu,'');
+   const bad=[...raw].findIndex((ch,i)=>!/[0-5]/.test(ch)||i<a.length&&Number(ch)>rows[i].count);
+   if(bad>=0&&bad<a.length)msg.textContent=rows[bad].n+'번은 0부터 '+rows[bad].count+'까지 입력할 수 있습니다.';
+   else if(raw.length!==a.length)msg.textContent='총 '+a.length+'자리 중 '+raw.length+'자리를 입력했습니다. 빈칸은 0입니다.';
+   else{
+    if(a.some((v,i)=>v&&v!==+raw[i])&&!confirm('먼저 선택한 답도 입력한 번호로 바꿀까요?'))return false;
+    for(let i=0;i<a.length;i++){a[i]=+raw[i];paint(i)}
+    change();el('details').open=false;seq.value='';msg.textContent='';return true
+   }
+   el('details').open=true;seq.focus();return false
+  }
+  function close(i,submit=false){
+   dlg.close();dlg.remove();document.documentElement.classList.remove('lock20');
+   if(submit){finish();return}
+   back(i);
+   if(i===null){prior?.focus({preventScroll:true});window.scrollTo(0,start)}
+  }
+  dlg.oncancel=e=>{e.preventDefault();close(null)};
+  dlg.onkeydown=e=>{if(e.key==='Enter'&&e.target===seq){e.preventDefault();apply()}};
+  dlg.onclick=e=>{
+   const b=e.target.closest('button');if(!b)return;
+   const f=b.dataset;
+   if('grid18' in f){const i=+f.grid18;a[i]=a[i]===+f.val?0:+f.val;paint(i);change();return}
+   if('back20' in f||'jump' in f){close('jump' in f?+f.jump:null);return}
+   if('fill20' in f){apply();return}
+   if('gap20' in f){
+    const j=a.indexOf(0);if(j<0)return;
+    lines[j].scrollIntoView({block:'center'});lines[j].querySelector('[data-val]').focus({preventScroll:true});return
+   }
+   if('submit20' in f){
+    if(seq.value.trim()&&!apply())return;
+    const missed=a.filter(v=>!v).length;
+    if(!missed||confirm('아직 답하지 않은 '+missed+'문항은 빈칸으로 채점할까요?'))close(null,true)
+   }
+  };
+  rows.forEach((_,i)=>paint(i));count();document.documentElement.classList.add('lock20');dlg.showModal()
+ }
+ function result(node,{title,rows,explain,practice,label,returnTo,subject,level,name}){
+  if(!node||!rows.length)return;
+  subject=subject||'화학';level=level||'';
+  const tips={},items=rows.map((r,i)=>{
+   const status=Number(r.mine)===Number(r.key)?'right':+r.mine?'wrong':'blank';
+   const type=r.type||r.area,area=r.area||'기타';
+   if(status!=='right')tips[area]??=type+' 복습';
+   return {n:i+1,area,type,status,answer:String(r.key),mine:+r.mine?String(r.mine):''}
+  });
+  const missing=items.filter(r=>r.status!=='right'),right=items.length-missing.length,blank=items.filter(r=>r.status==='blank').length;
+  const pct=Math.round(100*right/items.length),groups=Array.from(new Set(items.map(r=>r.area)),area=>{
+   const group=items.filter(r=>r.area===area),miss=group.filter(r=>r.status!=='right'),n=group.length,ok=n-miss.length;
+   return {area,n,ok,miss,pct:Math.round(100*ok/n)}
+  }).sort((a,b)=>b.miss.length-a.miss.length||a.pct-b.pct);
+  const weak=groups[0],first=(missing[0]?.n||1)-1;
+  node.classList.add('ui20','result20');node.style.setProperty('--u20',color(subject));
+  node.innerHTML='<div class="caption20"><h2>'+esc(title||'유사문제 분석지')+'</h2>'+(returnTo?'<button data-return20>이전 결과</button>':'')+'</div>'+
+   '<div class="score20"><strong>'+pct+'%</strong><div><b>'+right+' / '+items.length+' 정답</b><br>오답 '+(missing.length-blank)+'　빈칸 '+blank+'</div></div>'+
+   '<div class="route20"><button class="go20" data-explain20="'+first+'">문항별 해설</button>'+(practice?'<button data-more20>'+esc(label||'추가 유사문제')+'</button>':'')+'</div>'+
+   '<div id="output17"><label>이름 <input id="name17" maxlength="14" autocomplete="off" placeholder="선택 입력"></label></div>'+
+   '<h3>영역별 분석</h3><p>'+(missing.length?'<b>'+esc(weak.area)+'</b>에서 놓친 '+weak.miss.length+'문항 중 '+weak.miss[0].n+'번부터 복습하세요.':'모든 문항을 맞혔습니다.')+'</p>'+
+   groups.map(g=>'<div class="area20"><b>'+esc(g.area)+'</b><span>'+g.ok+' / '+g.n+'</span><div><i style="width:'+g.pct+'%"></i></div><b>'+g.pct+'%</b></div>').join('')+
+   '<details class="list20"><summary>문항별 결과와 해설</summary><div>'+items.map((q,i)=>'<button class="st20-'+q.status+'" data-explain20="'+i+'">'+q.n+'번 '+({right:'정답',wrong:'오답',blank:'빈칸'})[q.status]+'</button>').join('')+'</div></details>';
+  node.querySelector('#name17').value=name||'';
+  node.onclick=e=>{
+   const b=e.target.closest('button');if(!b)return;
+   const f=b.dataset;
+   if('explain20' in f)explain(+f.explain20);
+   if('more20' in f)practice();
+   if('return20' in f)returnTo()
+  };
+  install17(()=>({mock:true,variant:true,subject,title:'유사문제 '+rows.length+'문항',level,name:node.querySelector('#name17').value.trim(),
+   score:missing.length+'문항',grade:'유형 복습',goal:missing.length?'오답 유형 복습':'다음 유형 도전',percent:pct,blankCount:blank,history:[],
+   priority:missing.slice(0,3).map(q=>q.n),tips,items,right,wrong:missing.length-blank,blank}))
+ }
+ return {open,result}
+})();
+
 const mock18=(()=>{
  const chem=true,bank=D.mock18;
  const levels18={G:'일반',A:'심화',a:'초급',b:'중급'};
@@ -3045,7 +3150,7 @@ const mock18=(()=>{
   })
  }
  function grade18(points,wrong,blank){
-  if(mode())return {score:(wrong+blank)+'문항',grade:kind==='retry'?'오답 복습':'전체 복습',goal:wrong+blank?'틀린 유형 다시 풀기':'다음 회차 도전'};
+  if(mode())return {score:(wrong+blank)+'문항',grade:kind==='retry'?'오답 복습':kind==='parallel'?'전체 복습':'추가 복습',goal:wrong+blank?'틀린 유형 다시 풀기':'다음 회차 도전'};
   const samples=chem?keys.filter(k=>P[k].level===id).map(k=>predictPrize8(k).cuts.map(x=>x*50/D.accepted15[k].filter(Boolean).length)):TERMS.map(t=>EST8.terms[t].cuts);
   const cuts=samples[0].map((_,j)=>Math.round(samples.reduce((s,x)=>s+x[j],0)/samples.length));
   const names=chem?prizeNames8:[...labels8(),'승급권 아래'];
@@ -3063,7 +3168,7 @@ const mock18=(()=>{
   const right=items.length-missed.length,blank=items.filter(x=>x.status==='blank').length,wrong=missed.length-blank;
   const points=chem?3*right-wrong:(4*right-wrong)*25/items.length;
   for(const q of missed)tips[q.area]??=q.type+' 다시 풀기';
-  return {mock:true,variant:mode(),subject,title:'예상 '+round+'회'+(mode()?kind==='retry'?' 오답':' 유사':''),level:levels18[id],name:db.student||'',
+  return {mock:true,variant:mode(),subject,title:'예상 '+round+'회'+(mode()?kind==='retry'?' 오답':kind==='parallel'?' 유사':' 추가 '+kind.slice(4):''),level:levels18[id],name:db.student||'',
    ...grade18(points,wrong,blank),percent:rate(right,items.length),blankCount:blank,history:mode()?[]:history18(),
    priority:missed.slice(0,3).map(q=>q.n),tips,items,right,wrong,blank}
  }
@@ -3079,15 +3184,36 @@ const mock18=(()=>{
    topics.sort((a,b)=>archive.filter(q=>q.area===b).length-archive.filter(q=>q.area===a).length).map(t=>'<tr><th scope="row">'+safe(t)+'</th><td>'+share(archive,t)+'</td><td>'+share(papers,t)+'</td><td>'+all.filter(x=>x.area===t).length+'개</td></tr>').join('')+
    '</tbody></table><h3>난이도 비교 · 5단계</h3><p>기출 평균 '+mean(archive)+'　모의 평균 '+mean(papers)+'　이번 회차 '+mean(all)+'</p><p>필요한 개념과 계산, 자료 해석 단계를 기준으로 추정했습니다. 실제 응시자의 체감 난이도와 다를 수 있습니다.</p></details>'
  }
+
+ function goals20(d){
+  if(mode())return '';
+  const names=['개념 이해','법칙 적용','자료 해석','복합 추론'];
+  const codes={"G":["01021100013211102312230033311201331313113013311023","12131121110031103310003301032222311232233233133033","00020122310110100031221220231133103320313320133313","01313100221002312023311321331203323013113230313112"],"A":["21313000131200213112333333133301313333123333133331","11130112013220331011103333313101313033302332333333","12023332212013130003313133031013231033313323310113","31321100121210033333230213030333312333011311323233"]}[id][round-1];
+  const group=[...new Set(d.items.map(q=>q.area))];
+  const split=arr=>names.map((name,j)=>{
+   const matched=arr.filter(q=>+codes[q.n-1]===j);
+   return '<td>'+(matched.length?matched.length:'–')+'</td>'
+  }).join('');
+  const row=(name,arr)=>'<tr><th scope="row">'+safe(name)+'</th>'+split(arr)+'<td>'+arr.length+'</td></tr>';
+  return '<details class="goals20"><summary>문항 유형 분석 · 이원목적분류표</summary><p>출제 영역과 주된 풀이 과정으로 분류한 문항 수입니다.</p>'+
+    '<table><thead><tr><th>내용 영역</th>'+names.map(n=>'<th>'+n+'</th>').join('')+'<th>계</th></tr></thead><tbody>'+
+    group.map(t=>row(t,d.items.filter(q=>q.area===t))).join('')+'</tbody><tfoot>'+row('합계',d.items)+'</tfoot></table>'+
+    '<h3>사고 과정별 정답률</h3>'+names.map((name,j)=>{
+     const a=d.items.filter(q=>+codes[q.n-1]===j);if(!a.length)return '';
+     const n=a.filter(q=>q.status==='right').length;
+     return '<div class="goal20"><b>'+name+'</b><span>'+n+' / '+a.length+'</span><div><i style="width:'+rate(n,a.length)+'%"></i></div><b>'+rate(n,a.length)+'%</b></div>'
+    }).join('')+
+    '<h3>문항별 평가 요소</h3>'+d.items.map(q=>'<button class="goalItem20" data-jump="'+(q.n-1)+'"><b>'+q.n+'번</b><span>'+safe(q.type)+'<small>'+names[codes[q.n-1]]+' · 난도 '+q.diff+'단계</small></span><b>'+(q.status==='right'?'정답':q.status==='wrong'?'오답':'빈칸')+' ›</b></button>').join('')+'</details>'
+ }
  function insight(){
   const d=report(),groups=[...new Set(d.items.map(q=>q.area))].map(area=>{
    const arr=d.items.filter(q=>q.area===area),miss=arr.filter(x=>x.status!=='right'),n=arr.length,right=n-miss.length;
    return {area,miss,n,right,pct:rate(right,n)}
   }).sort((a,b)=>b.miss.length-a.miss.length||a.pct-b.pct);
   const weak=groups[0];
-  const route=mode()?'<button data-act="paper">모의고사로 돌아가기</button>':
-   (errors().length?'<button class="m18primary" data-act="retry">오답 유사문제 '+errors().length+'개</button>':'')+
-   '<button data-act="parallel">전체 유사문제</button>';
+  const route='<button class="m18primary" data-act="explain">문항별 해설</button>'+(mode()?
+   ((plan20()?'<button data-act="more">추가 유사문제</button>':'')+(state.parent20?'<button data-act="previous">이전 분석지</button>':'<button data-act="paper">모의고사로 돌아가기</button>')):
+   ((errors().length?'<button data-act="retry">오답 유사문제 '+errors().length+'개</button>':'')+'<button data-act="parallel">전체 유사문제</button>'));
   const summary='<div class="m18score"><div class="m18ring" style="--rate:'+d.percent+'%"><b>'+d.percent+'%</b></div>'+
    '<div><strong>'+d.right+' / '+rows.length+' 정답</strong><span>오답 '+d.wrong+'　빈칸 '+d.blank+'</span></div>'+
    '<div><strong>'+d.score+'</strong><span>'+(d.variant?'다시 풀 문항':chem?'연습 점수 · 150점 만점':'감점 후 · 100점 만점')+'</span></div>'+
@@ -3100,29 +3226,77 @@ const mock18=(()=>{
    return '<span>'+v+' <b>'+sub.filter(i=>i.status==='right').length+' / '+sub.length+'</b></span>'
   }).join('');
   const lead=weak.miss.length?'<strong>'+safe(weak.area)+'</strong>에서 '+weak.miss.length+'문항을 놓쳤습니다. '+weak.miss[0].n+'번 <b>'+safe(weak.miss[0].type)+'</b>부터 다시 풀어 보세요.':'모든 문항을 맞혔습니다. 다른 회차에서도 실력을 확인하세요.';
-  return '<section id="m18result"><div class="m18resulttitle"><h2>'+tag()+' · '+(mode()?'유사문제':'모의고사')+' 진단</h2><div id="output17"></div></div>'+
-   summary+history+'<div class="m18lead">'+lead+'</div>'+
+  return '<section id="m18result"><div class="m18resulttitle"><h2>'+tag()+' · '+meta.label+' 분석지</h2></div>'+
+   summary+'<div class="m18route">'+route+'</div><div id="output17"></div>'+history+'<div class="m18lead">'+lead+'</div>'+
    (mode()?'':'<details class="m18info"><summary>'+d.goal+' · 예상 기준</summary>같은 과정의 기출 예상 등급 경계를 '+(chem?'150점 만점으로 환산한 뒤 ':'')+'평균한 연습용 추정치입니다. 실제 등급과 다를 수 있습니다. '+(chem?'정답은 3점, 오답은 −1점, 빈칸은 0점입니다.':'문항별 배점은 같으며 오답은 배점의 25%를 감점하고 빈칸은 0점으로 계산합니다.')+'</details>')+
    '<h3>영역별 분석</h3><table class="m18areas"><thead><tr><th>영역</th><th>정답률</th><th>다시 풀 번호</th></tr></thead><tbody>'+area+'</tbody></table>'+
-   '<h3>난이도별 정답 수</h3><div class="m18hard">'+hard+'</div><div class="m18route">'+route+'</div></section>'
+   '<h3>난이도별 정답 수</h3><div class="m18hard">'+hard+'</div>'+goals20(d)+'</section>'
  }
- function answerGrid(){
-  const list=document.createElement('div');list.className='m18grid';list.hidden=true;
-  list.innerHTML=rows.map((q,i)=>'<div class="m18gline" role="group" aria-label="'+(i+1)+'번"><button class="m18num" data-jump="'+i+'" aria-label="'+(i+1)+'번 문제로">'+(i+1)+'</button>'+
-   q.options.map((_,j)=>'<button data-grid18="'+i+'" data-val="'+(j+1)+'" aria-label="'+(i+1)+'번 답 '+(j+1)+'" aria-pressed="'+(state.answers[i]===j+1)+'">'+icons[j]+'</button>').join('')+'</div>').join('');
-  frame.querySelector('.m18rows').after(list);return list
+
+ function grade20(){state.done=true;persist();show()}
+ function answers20(){
+  study20.open({title:tag()+' · '+meta.label,subject,rows:rows.map((q,i)=>({n:i+1,count:q.options.length,mine:state.answers[i]||0,key:q.answer})),
+   save(values){
+    values.forEach((v,i)=>{
+     if((state.answers[i]||0)===v)return;
+     if(v)state.answers[i]=v;else delete state.answers[i];
+     for(const x of frame.querySelectorAll('#mq18-'+i+' [data-opt18]'))x.setAttribute('aria-pressed',String(v===+x.dataset.opt18))
+    });
+    persist();counter()
+   },finish:grade20,back:i=>{if(i!==null)jump(i)}
+  })
  }
- function toggleGrid(open,i){
-  const grid=frame.querySelector('.m18grid')||answerGrid();
-  grid.hidden=!open;frame.querySelector('.m18rows').hidden=open;
-  const btn=frame.querySelector('[data-act=grid]');btn.textContent=open?'문제 보기':'전체 답안';btn.setAttribute('aria-expanded',String(open));
-  if(open)grid.scrollIntoView({block:'start'});else jump(i??0)
+ function extraRows20(list){
+  return list.map(([n,i])=>{
+   const q=bank[id][n-1].items[i];
+   return {area:q.area,type:q.type,difficulty:q.difficulty,base:i,origin:n,...q.similar}
+  })
+ }
+ function plan20(){
+  if(state.next20&&db[id+round+'-'+state.next20]?.list20?.length)return {link:state.next20};
+  const missing=rows.filter((q,i)=>!correct(q,state.answers[i]));
+  const goals=missing.length?missing:rows;
+  const used=new Set(state.used20||[]),candidates=[],choice=[];
+  bank[id].forEach((paper,j)=>{
+   if(j+1===round)return;
+   paper.items.forEach((q,i)=>{
+    const token=(j+1)+'-'+i;
+    if(!used.has(token))candidates.push({q,token,n:j+1,i})
+   })
+  });
+  for(const criterion of ['type','area']){
+   for(const target of goals){
+    if(choice.length>=5)break;
+    const near=candidates.filter(x=>x.q.area===target.area&&x.q[criterion]===target[criterion]&&!used.has(x.token));
+    const delta=x=>Math.abs(x.q.difficulty-target.difficulty);
+    const hit=near.sort((a,b)=>delta(a)-delta(b))[0];
+    if(hit){used.add(hit.token);choice.push([hit.n,hit.i])}
+   }
+  }
+  return choice.length?{list20:choice,used20:[...used]}:null
+ }
+ function next20(){
+  const plan=plan20();if(!plan)return;
+  if(!plan.link){
+   let i=1;while(db[id+round+'-more'+i])i++;
+   state.next20='more'+i;
+   db[id+round+'-'+state.next20]={...empty(),parent20:kind,...plan};
+   persist()
+  }
+  kind=state.next20;show()
+ }
+ function expand20(toFirst){
+  const b=frame.querySelector('[data-act=expand]');
+  const open=toFirst||b.getAttribute('aria-expanded')!=='true';
+  frame.querySelectorAll('.m18answer').forEach(x=>x.open=open);
+  b.setAttribute('aria-expanded',String(open));b.textContent=open?'해설 접기':'해설 펼치기';
+  if(toFirst)jump(Math.max(0,rows.findIndex((q,i)=>!correct(q,state.answers[i]))))
  }
  function question(q,i){
   const mine=state.answers[i],done=state.done,hit=correct(q,mine);
   const choices=q.options.map((o,j)=>'<button type="button" data-opt18="'+(j+1)+'" aria-pressed="'+(mine===j+1)+'"'+(done?' disabled':'')+(done&&q.answer===j+1?' class="m18correct"':'')+'><b>'+icons[j]+'</b><span>'+rich(o)+'</span></button>').join('');
   return '<article class="m18q" data-idx="'+i+'" data-hit="'+hit+'" id="mq18-'+i+'">'+
-   '<div class="m18stem"><b>'+pad(i+1)+'</b><div>'+(mode()?'<small>모의고사 '+(q.base+1)+'번 연계</small>':'')+markup(q)+'</div></div>'+
+   '<div class="m18stem"><b>'+pad(i+1)+'</b><div>'+(mode()?'<small>모의고사 '+(q.origin?q.origin+'회 ':'')+(q.base+1)+'번 연계</small>':'')+markup(q)+'</div></div>'+
    '<div role="group" aria-label="'+(i+1)+'번 보기" class="m18options">'+choices+'</div>'+
    (done?'<div class="m18check"><b>'+(hit?'정답':mine?'오답 · 내 답 '+icons[mine-1]:'미응답')+'</b><span>'+safe(q.area)+' · '+safe(q.type)+'</span></div><details class="m18answer"><summary>정답 '+icons[q.answer-1]+' · 풀이 과정</summary>'+solution(q)+'</details>':'')+'</article>'
  }
@@ -3131,25 +3305,27 @@ const mock18=(()=>{
   const miss=errors();
   if(kind==='retry'&&(!source.done||!miss.length))kind='paper';
   if(kind==='retry'&&rec(kind).ids!==miss.join('-'))db[id+round+'-'+kind]={...empty(),ids:miss.join('-')};
-  rows=mode()?all.flatMap((q,i)=>kind==='retry'&&!miss.includes(i)?[]:[{area:q.area,type:q.type,difficulty:q.difficulty,base:i,...q.similar}]):all;
+  if(kind.startsWith('more')&&!rec(kind).list20?.length)kind='paper';
+  rows=kind.startsWith('more')?extraRows20(rec(kind).list20):mode()?all.flatMap((q,i)=>kind==='retry'&&!miss.includes(i)?[]:[{area:q.area,type:q.type,difficulty:q.difficulty,base:i,...q.similar}]):all;
   state=rec(kind);
-  meta={chem,level:levels18[id],mock:true,variant:mode(),label:kind==='retry'?'오답 유사문제':mode()?'유사문제':'예상 모의고사',round:String(round),year:2026,count:rows.length,user:{name:db.student||'',date:db.date||''}};
+  meta={chem,level:levels18[id],mock:true,variant:mode(),label:kind.startsWith('more')?'추가 유사문제':kind==='retry'?'오답 유사문제':mode()?'유사문제':'예상 모의고사',round:String(round),year:2026,count:rows.length,user:{name:db.student||'',date:db.date||''}};
   const bar='<div class="m18barTop"><h1>예상 모의고사</h1>'+
    (chem?'<select id="m18level" aria-label="과정">'+['G','A'].map(k=>'<option value="'+k+'" '+(id===k?'selected':'')+'>'+levels18[k]+'</option>').join('')+'</select>':'')+
    '<div class="m18tabs" role="group" aria-label="모의고사 회차">'+bank[id].map((_,i)=>'<button data-round18="'+(i+1)+'" aria-pressed="'+(i+1===round)+'">'+(i+1)+'회'+(rec('paper',i+1).done?' ✓':'')+'</button>').join('')+'</div></div>';
   const skin=edition11.palette(meta);
+  const return20=state.parent20?'<button data-act="previous">이전 분석지</button>':mode()?'<button data-act="paper">원래 시험</button>':'';
   host.innerHTML='<div id="mock18" style="'+skin+'">'+bar+
    '<p class="m18warn" '+(remember?'hidden':'')+'>이 브라우저에서 저장할 수 없습니다. 창을 닫기 전에 진단지를 저장하세요.</p>'+
-   '<section class="m18skin" style="'+skin+'">'+(state.done?insight():edition11.cover(meta))+
+   '<section class="m18skin" style="'+skin+'">'+(state.done?insight():'<div data-gridbar20><b>'+round+'회 · '+meta.label+' '+rows.length+'문항</b>'+return20+'</div>'+edition11.cover(meta))+
    '<div class="m18controls">'+blueprint()+
-   (mode()&&!state.done?'<button data-act="paper">원래 시험</button>':'')+
+
    '<button data-print18="paper">시험지 인쇄</button><button data-print18="key">해설 인쇄</button>'+
    (state.done?'<button data-act="reset">다시 풀기</button>':'')+'</div>'+
    '<div class="m18dock"><span id="m18count" aria-live="polite"></span>'+
-   (state.done?'<button data-act="filter" aria-pressed="false">오답만</button><button data-act="expand">해설 펼치기</button>':'<button data-act="grid" aria-expanded="false">전체 답안</button><button class="m18primary" data-act="submit">채점하기</button>')+
+   (state.done?'<button data-act="filter" aria-pressed="false">오답만</button><button data-act="expand">해설 펼치기</button>':'<button data-act="grid" data-open20>전체 답안 입력</button><button class="m18primary" data-act="submit">채점하고 분석지 보기</button>')+
    '</div><div class="m18rows">'+rows.map(question).join('')+'</div>'+
    '<div class="m18end"><button data-act="top">'+(state.done?'진단으로':'맨 위로')+'</button>'+
-   (state.done?'':'<button class="m18primary" data-act="submit">채점하기</button>')+'</div></section></div>';
+   (state.done?'':'<button class="m18primary" data-act="submit">채점하고 분석지 보기</button>')+'</div></section></div>';
   frame=host.querySelector('#mock18');frame.querySelector('.m18skin').editionMeta11=meta;
   filter='all';
   if(state.done){
@@ -3167,6 +3343,10 @@ const mock18=(()=>{
   if(chooser)chooser.onchange=()=>{id=chooser.value;homeLevel14=id;kind='paper';show()};
   const top=document.querySelector('body>header');
   if(top&&['fixed','sticky'].includes(getComputedStyle(top).position))frame.style.setProperty('--mock-top',Math.round(top.offsetHeight)+'px');
+  if(!state.done){
+   const nameplate=frame.querySelector('[data-gridbar20]');
+   nameplate.after(frame.querySelector('.m18dock'));if(!mode())nameplate.remove()
+  }
   frame.onclick=act;counter();setLink('#mock-'+id+'-'+round+(mode()?'-'+kind:''));
   if(start)window.scrollTo(0,0)
  }
@@ -3178,19 +3358,23 @@ const mock18=(()=>{
  }
  function jump(i){
   const q=frame.querySelector('#mq18-'+i);
-  if(q){q.scrollIntoView({block:'start'});if(state.done)q.querySelector('details').open=true}
+  if(q){
+   if(q.hidden){filter='all';frame.querySelector('[data-act=filter]')?.setAttribute('aria-pressed','false');frame.querySelectorAll('.m18q').forEach(x=>x.hidden=false)}
+   if(state.done)q.querySelector('details').open=true;
+   q.scrollIntoView({block:'start'})
+  }
  }
  function act(e){
   const b=e.target.closest('button');if(!b||b.disabled)return;
   const f=b.dataset;
   if(f.round18){round=Number(f.round18);kind='paper';show();return}
   if(f.print18){printBook(f.print18);return}
-  if(f.jump){if(f.grid18==null&&b.classList.contains('m18num'))toggleGrid(false,+f.jump);else jump(+f.jump);return}
-  if((f.opt18||f.grid18)&&!state.done){
-   const i=f.grid18==null?Number(b.closest('article').dataset.idx):+f.grid18,box=frame.querySelector('#mq18-'+i),v=+(f.opt18||f.val);
+  if(f.jump!=null){jump(+f.jump);return}
+  if(f.opt18&&!state.done){
+   const i=Number(b.closest('article').dataset.idx),box=frame.querySelector('#mq18-'+i),v=+f.opt18;
    if(state.answers[i]===v)delete state.answers[i];else state.answers[i]=v;
    box.querySelectorAll('[data-opt18]').forEach(x=>x.setAttribute('aria-pressed',String(state.answers[i]===+x.dataset.opt18)));
-   frame.querySelectorAll('[data-grid18="'+i+'"]').forEach(x=>x.setAttribute('aria-pressed',String(state.answers[i]===+x.dataset.val)));
+
    persist();counter();return
   }
   switch(f.act){
@@ -3198,17 +3382,18 @@ const mock18=(()=>{
    case 'submit':{
     const blanks=rows.filter((x,i)=>!state.answers[i]).length;
     if(blanks&&!confirm('아직 답하지 않은 '+blanks+'문항은 빈칸으로 채점할까요?'))return;
-    state.done=true;persist();show();break
+    grade20();break
    }
-   case 'grid':toggleGrid(b.getAttribute('aria-expanded')!=='true');break;
+   case 'grid':answers20();break;
+   case 'explain':expand20(true);break;
+   case 'more':next20();break;
+   case 'previous':kind=state.parent20;show();break;
    case 'filter':{
     const only=filter==='all';filter=only?'miss':'all';b.setAttribute('aria-pressed',String(only));
     frame.querySelectorAll('article').forEach(x=>x.hidden=only&&x.dataset.hit==='true');break
    }
-   case 'expand':{
-    const open=b.textContent==='해설 펼치기';frame.querySelectorAll('.m18answer').forEach(x=>x.open=open);b.textContent=open?'해설 접기':'해설 펼치기';break
-   }
-   case 'reset':if(confirm('이번 답안과 채점 결과를 지우고 다시 풀까요?')){state.done=false;state.answers={};persist();show()}break;
+   case 'expand':expand20(false);break;
+   case 'reset':if(confirm('이번 답안과 채점 결과를 지우고 다시 풀까요?')){state.done=false;state.answers={};delete state.next20;persist();show()}break;
    case 'top':window.scrollTo(0,0);break
   }
  }
@@ -3222,7 +3407,7 @@ const mock18=(()=>{
  window.addEventListener('afterprint',()=>{delete document.body.dataset.mockPrint});
  function mount(el){
   host=el;
-  const m=location.hash.match(/^#mock-([GAab])-([1-4])(?:-(retry|parallel))?$/);
+  const m=location.hash.match(/^#mock-([GAab])-([1-4])(?:-(retry|parallel|more[0-9]+))?$/);
   const preferred=chem?(homeLevel14||P[current]?.level):SCOPE;
   id=m&&bank[m[1]]?m[1]:bank[preferred]?preferred:Object.keys(bank)[0];
   round=m?+m[2]:1;kind=m?.[3]||'paper';show()
@@ -3295,6 +3480,8 @@ const edition11=(()=>{
  function dispose(){document.body.classList.remove('editionPrint11');document.getElementById('editionBook11')?.remove()}
  function print(){
   dispose();
+  const analysis=document.getElementById('sheetAnalysis20');
+  if(analysis&&!analysis.hidden&&!document.querySelector('.sheet-root.has-key-open')&&!document.body.dataset.paperPrint)return;
   const el=document.querySelector('.edSkin11,.m18skin'),m=el?.editionMeta11;
   if(!m||m.mock&&!document.body.dataset.mockPrint&&el.querySelector('#m18result'))return;
   const a=nature(m),key=m.mock?document.body.dataset.mockPrint==='key':m.chem?document.body.dataset.paperPrint==='solutions'||(!document.body.dataset.paperPrint&&!!el.closest('.has-key-open')):document.body.classList.contains('printkey');
@@ -3308,7 +3495,7 @@ const edition11=(()=>{
   cells[0].textContent=(m.chem&&!m.mock?el.querySelector('#sheet-name')?.value:m.user.name)||'';
   cells[1].textContent=(m.chem&&!m.mock?el.querySelector('#sheet-date')?.value:m.user.date)||'';
   const tips=key?['내가 고른 답과 정답을 비교하고, 달라진 생각을 한 줄로 적자.','틀린 문항은 해설을 덮고 다시 풀어 보자.','회차와 문제 순서가 같은 시험지인지 먼저 확인해.']:['각 문항에서 가장 알맞은 답을 하나씩 골라 표시해.','계산이 필요하면 문제 아래 여백에 식과 단위를 함께 적자.','모든 문항을 푼 뒤에 같은 회차의 정답과 해설을 확인해.'];
-  face.insertAdjacentHTML('beforeend',`<div class="edNotes11"><b>${key?'복습 순서':'시작하기 전에'}</b>${tips.map((s,i)=>'<p><strong>'+pad(i+1)+'</strong>'+s+'</p>').join('')}</div><div class="edBrand11">지필드 · 안쌤 영재교육연구소</div>`);
+  face.insertAdjacentHTML('beforeend',`<div class="edNotes11"><b>${key?'복습 순서':'시작하기 전에'}</b>${tips.map((s,i)=>'<p><strong>'+pad(i+1)+'</strong>'+s+'</p>').join('')}</div><div class="edBrand11">안쌤 영재교육연구소</div>`);
   const rows=Array.from(el.querySelectorAll(m.mock?'.m18q':m.chem?'.sheet-question':'.qq'));
   let area,pp=0,folio;
   function next(){
@@ -3362,6 +3549,71 @@ const edition11=(()=>{
  return {attach,print,dispose,cover,palette}
 })();
 
+
+// Similar-paper study controls. Snapshots keep the original marked paper intact.
+const sheet20HistoryKey=sheetStoreKey+'.study20';
+function sheet20History(){
+ try {const x=JSON.parse(localStorage.getItem(sheet20HistoryKey)||'[]');return Array.isArray(x)?x:[]}catch{return []}
+}
+function sheet20WriteHistory(x){
+ try{localStorage.setItem(sheet20HistoryKey,JSON.stringify(x));return true}catch{return false}
+}
+function sheet20Rows(s){
+ return s.ids.map((id,i)=>{
+  const item=R[paperOf(id)]?.[noOf(id)-1],d=sheetQuestion(id).d,order=s.order[id];
+  const mine=Number.isInteger(s.answers[id])?order.indexOf(s.answers[id])+1:0;
+  return {n:i+1,area:C[item?.[0]]||'실험·측정 등',type:item?.[1]||'화학 개념',count:order.length,mine:Math.max(0,mine),key:order.indexOf(d[2])+1};
+ });
+}
+function sheet20Branch(ids,s){
+ const next=sheetIds(ids).filter(id=>!s.ids.some(old=>s.keys[old]===D.pairs[id]));
+ if(!next.length){alert('현재 시험지와 겹치지 않는 추가 유사문제가 없어.');return}
+ const stack=s.study20Branch?sheet20History():[];
+ stack.push({state:JSON.parse(JSON.stringify(s)),scroll:window.scrollY});
+ if(!sheet20WriteHistory(stack)){alert('원래 결과를 저장할 공간을 확인해 줘.');return}
+ sheetCreate(next);
+ sheetState.study20Branch=true;
+ sheetState.study20Seen=[...new Set([...(s.study20Seen||[]),...Object.values(s.keys),...next.map(id=>D.pairs[id])])];
+ sheetSave();customPaper();$('app').scrollIntoView({block:'start'});
+}
+function sheet20Practice(s,preview=false){
+ const missed=s.ids.filter(id=>s.answers[id]!==sheetQuestion(id).d[2]);
+ const targets=missed.length?missed:s.ids;
+ const excluded=new Set([...Object.values(s.keys),...(s.study20Seen||[])]);
+ const candidates=Object.keys(D.pairs).filter(id=>sheetEntry(id)&&!excluded.has(D.pairs[id]));
+ const result=[];
+ const meta=id=>R[paperOf(id)]?.[noOf(id)-1]||[];
+ for(const target of targets){
+  const [area,type]=meta(target);
+  let best=null,bestScore=-1;
+  for(const id of candidates){
+   const key=D.pairs[id];if(excluded.has(key))continue;
+   const [a,t]=meta(id);if(a!==area)continue;
+   const score=(t===type?4:0)+(D.boardIds[id]===key?2:0)+(paperOf(id)===paperOf(target)?0:1);
+   if(score>bestScore){best=id;bestScore=score}
+  }
+  if(best){result.push(best);excluded.add(D.pairs[best]);if(preview)return true}
+ }
+ if(preview)return false;
+ if(!result.length){alert('같은 영역에서 겹치지 않는 추가 유사문제가 없어.');return}
+ sheet20Branch(result,s);
+}
+function sheet20Return(){
+ const s=sheetState,stack=sheet20History();if(!s?.study20Branch||!stack.length)return;
+ const frame=stack.pop();
+ if(!storedPaperOK(frame.state)||!sheet20WriteHistory(stack)){alert('저장된 결과를 복원할 수 없어.');return}
+ sheetState=frame.state;sheetLoaded=true;sheetSave();customPaper();
+ requestAnimationFrame(()=>window.scrollTo(0,frame.scroll||0));
+}
+
+function sheet20BranchRestart(s){
+ const stack=s.study20Branch?sheet20History():[];
+ stack.push({state:JSON.parse(JSON.stringify(s)),scroll:window.scrollY});
+ if(!sheet20WriteHistory(stack)){alert('원래 결과를 저장할 공간을 확인해 줘.');return}
+ sheetCreate(s.ids,s.ids.flatMap(id=>s.linked?.[s.keys[id]]||[id]));
+ sheetState.study20Branch=true;sheetState.study20Seen=s.study20Seen||[];
+ sheetSave();customPaper();$('app').scrollIntoView({block:'start'});
+}
 function customPaper(){
  let s=sheetLoad();
  if(!s){
@@ -3381,12 +3633,12 @@ function customPaper(){
   return '<article class="sheet-question" id="sheet-q'+n+'"><div class="sheet-question-head"><span class="sheet-qno">'+String(n+1).padStart(2,'0')+'</span><div class="sheet-prompt">'+sheetText(d[0])+'</div></div><div class="sheet-options">'+opts+'</div>'+
    (!s.submitted?'<div class="sheet-clear noprint"><button type="button" data-action="reveal" data-index="'+n+'" aria-label="'+(n+1)+'번 해설 보기" aria-expanded="false" aria-controls="help-'+n+'">해설 보기</button><button type="button" data-action="clear" data-index="'+n+'" '+(answer===undefined?'disabled':'')+'>선택 해제</button></div><div id="help-'+n+'"></div>':'')+result+'</article>';
  }).join('');
- root.innerHTML='<section class="sheet-root gfield-ui"><div class="sheet-tools noprint"><button type="button" data-action="series">회차 선택</button><button type="button" data-action="notes">오답 노트</button><details class="examPrint15"><summary>인쇄</summary><div><button type="button" id="paperPrint" data-action="print">문제만 인쇄</button><button type="button" id="solutionPrint" data-action="solutions">해설 인쇄</button></div></details></div>'+
+ root.innerHTML='<section class="sheet-root "><div class="sheet-tools noprint"><button type="button" data-action="series">회차 선택</button><button type="button" data-action="notes">오답 노트</button><details class="examPrint15"><summary>인쇄</summary><div><button type="button" id="paperPrint" data-action="print">문제만 인쇄</button><button type="button" id="solutionPrint" data-action="solutions">해설 인쇄</button></div></details></div>'+
  '<div class="sheet-modes noprint" role="group" aria-label="시험지 보기"><button type="button" id="paperMode" data-action="paper" aria-pressed="true">'+(s.submitted?'채점 결과':'온라인 테스트')+'</button><button type="button" id="bookMode" data-action="book" aria-pressed="false">정답·해설</button></div>'+
- '<div class="sheet-paper"><div class="sheet-watermark" aria-hidden="true">지필드 · 안쌤 화학대회 교실</div><header class="sheet-heading"><p>안쌤의 친절한 화학대회 교실</p><h1>화학대회 유사시험지</h1>'+practiceIntro(s)+'<div class="sheet-heading-rule"></div><div class="sheet-meta"><span>전체 '+count+'문항</span><label>날짜 <input type="date" id="sheet-date" value="'+sheetEscape(s.date||'')+'"></label><label>이름 <input type="text" id="sheet-name" maxlength="40" value="'+sheetEscape(s.name||'')+'" placeholder="이름을 적어 줘"></label></div><div class="sheet-print-meta">전체 '+count+'문항 <span id="sheet-print-date">'+sheetEscape(s.date||'')+'</span> <span id="sheet-print-name">'+sheetEscape(s.name||'')+'</span></div></header>'+
- '<div class="sheet-status noprint" aria-live="polite"><strong id="sheet-progress"></strong><span id="sheet-message"></span></div>'+
- '<div class="sheet-questions">'+qhtml+'</div>'+
- '<div class="sheet-actions noprint">'+(s.submitted?'<button type="button" data-action="retry" '+(s.ids.every(id=>s.answers[id]===sheetQuestion(id).d[2])?'disabled':'')+'>오답만 재도전</button><button type="button" data-action="restart">전체 다시 풀기</button>':'<button type="button" data-action="save">임시저장</button><button type="button" class="sheet-primary" data-action="submit">채점하기</button>')+'</div>'+
+ '<div class="sheet-paper"><div class="sheet-watermark" aria-hidden="true">안쌤 화학대회 교실</div><header class="sheet-heading"><p>안쌤의 친절한 화학대회 교실</p><h1>화학대회 유사시험지</h1>'+practiceIntro(s)+'<div class="sheet-heading-rule"></div><div class="sheet-meta"><span>전체 '+count+'문항</span><label>날짜 <input type="date" id="sheet-date" value="'+sheetEscape(s.date||'')+'"></label><label>이름 <input type="text" id="sheet-name" maxlength="40" value="'+sheetEscape(s.name||'')+'" placeholder="이름을 적어 줘"></label></div><div class="sheet-print-meta">전체 '+count+'문항 <span id="sheet-print-date">'+sheetEscape(s.date||'')+'</span> <span id="sheet-print-name">'+sheetEscape(s.name||'')+'</span></div></header>'+
+ '<div class="sheet-status noprint" aria-live="polite"><strong id="sheet-progress"></strong><span id="sheet-message"></span>'+(!s.submitted?'<button type="button" data-open20>전체 답안 입력</button>':'')+'</div>'+
+ (s.submitted?'<div id="sheetAnalysis20" class="noprint"></div>':'')+'<div class="sheet-questions">'+qhtml+'</div>'+
+ '<div class="sheet-actions noprint">'+(s.submitted?'<button type="button" data-action="restart20">전체 다시 풀기</button>':'<button type="button" data-action="save">임시저장</button><button type="button" class="sheet-primary" data-action="submit">채점하고 분석지 보기</button>')+ (s.study20Branch?'<button type="button" data-action="return20">원래 결과로</button>':'')+'</div>'+
  '<section class="sheet-print-solutions"></section></div></section>';
  const host=root.querySelector('.sheet-root');
  const book=host.querySelector('.sheet-print-solutions');
@@ -3396,6 +3648,7 @@ function customPaper(){
  edition11.attach(host.querySelector('.sheet-paper'),{chem:true,count:s.ids.length,year:edTerms11[0],round:edPaper11?(edTerms11[1]||'0'):'mix',level:edLevel11.length===1?edLevel11[0]:'혼합 복습'});
  function fillBook(){if(!book.firstElementChild)book.innerHTML=buildSolutionBook(s)}
  function switchPaper(reading){
+  if($('sheetAnalysis20'))$('sheetAnalysis20').hidden=reading;
   if(reading)fillBook();
   host.classList.toggle('has-key-open',reading);
   $('bookMode').setAttribute('aria-pressed',String(reading));
@@ -3412,6 +3665,35 @@ function customPaper(){
   $('sheet-progress').textContent=s.submitted?'채점 결과 · '+right+' / '+count+'문항 정답':'답안 '+answered+' / '+count+'문항';
  }
  update();
+ let wholeSubmit20=false;
+ const rows20=()=>sheet20Rows(s);
+ function syncWhole20(answers){
+  if(s.submitted||!Array.isArray(answers))return;
+  s.ids.forEach((id,i)=>{
+   const value=Number(answers[i]);
+   if(Number.isInteger(value)&&value>=1&&value<=s.order[id].length)s.answers[id]=s.order[id][value-1];
+   else delete s.answers[id];
+   const q=$('sheet-q'+i);
+   q.querySelectorAll('.sheet-option').forEach(label=>{
+    const input=label.querySelector('input');input.checked=s.answers[id]===+input.value;
+    label.classList.toggle('selected',input.checked);
+   });
+   const clear=q.querySelector('[data-action=clear]');if(clear)clear.disabled=!Number.isInteger(s.answers[id]);
+  });
+  sheetSave();update();
+ }
+ if(s.submitted&&$('sheetAnalysis20')){
+  const levels20=[...new Set(s.ids.map(id=>levels[P[paperOf(id)]?.level]).filter(Boolean))];
+  study20.result($('sheetAnalysis20'),{
+   title:'유사문제 분석지',subject:'화학',level:levels20.length===1?levels20[0]:'혼합 복습',name:s.name||'',date:s.date||'',
+   rows:rows20(),explain:i=>{switchPaper(false);const q=$('sheet-q'+i);if(q){q.tabIndex=-1;jumpTo(q)}},
+   practice:sheet20Practice(s,true)?()=>sheet20Practice(s):undefined,label:s.ids.some(id=>s.answers[id]!==sheetQuestion(id).d[2])?'오답 유사문제':'추가 유사문제',
+   returnTo:s.study20Branch?sheet20Return:undefined
+  });
+  const name20=$('name17');if(name20)name20.addEventListener('input',()=>{
+   s.name=name20.value;const original=$('sheet-name');if(original)original.value=s.name;sheetSave();
+  });
+ }
  host.addEventListener('change',e=>{
   const el=e.target;
   if(el.matches('input[type=radio][data-question]')&&!s.submitted){
@@ -3427,8 +3709,17 @@ function customPaper(){
   }
  });
  host.addEventListener('click',e=>{
+  if(e.target.closest('[data-open20]')&&!s.submitted){
+   const scroll=window.scrollY;
+   study20.open({title:'화학 유사시험지',subject:'화학',rows:rows20(),save:syncWhole20,
+    finish:()=>{wholeSubmit20=true;try{host.querySelector('[data-action=submit]').click()}finally{wholeSubmit20=false}},
+    back:i=>{const q=i===null?null:$('sheet-q'+i);requestAnimationFrame(()=>{if(q){q.tabIndex=-1;jumpTo(q)}else window.scrollTo(0,scroll)})}
+   });return;
+  }
   const btn=e.target.closest('[data-action]');if(!btn||btn.disabled)return;
   const act=btn.dataset.action;
+  if(act==='return20'){sheet20Return();return}
+  if(act==='restart20'){sheet20BranchRestart(s);return}
   if(act==='reveal'&&!s.submitted){
    const n=Number(btn.dataset.index),show=btn.getAttribute('aria-expanded')!=='true',area=$('help-'+n);
    btn.setAttribute('aria-expanded',String(show));
@@ -3462,10 +3753,10 @@ function customPaper(){
   if(act==='submit'&&!s.submitted){
    const missed=s.ids.filter(id=>s.answers[id]!==sheetQuestion(id).d[2]),correct=s.ids.filter(id=>s.answers[id]===sheetQuestion(id).d[2]);
    const blank=s.ids.filter(id=>!Number.isInteger(s.answers[id])).length;
-   if(blank&&!window.confirm('미응답 '+blank+'문항은 오답으로 채점할까?'))return;
+   if(blank&&!wholeSubmit20&&!window.confirm('미응답 '+blank+'문항은 오답으로 채점할까?'))return;
    s.submitted=true;sheetSave();
    const expand=a=>[...new Set(a.flatMap(id=>(s.linked?.[s.keys[id]]||[id]).filter(k=>Object.hasOwn(D.pairs,k))))];try{recordPractice(expand(missed),expand(correct))}catch(err){console.error('유사시험지 기록 저장 실패',err)}
-   customPaper();$('app').scrollIntoView({block:'start'});return;
+   customPaper();($('sheetAnalysis20')||$('app')).scrollIntoView({block:'start'});return;
   }
  });
  fitFormula(root);
