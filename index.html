@@ -2523,7 +2523,7 @@ function chemArt(i){
 
 function chemMenu14(page){
  menu14(page===6,[
-  ['기출 학습',[[0,'기출 문제 학습'],[9,'예상 모의고사'],[5,'손글씨 풀이'],['sheet','유사 시험지'],[7,'오답 노트']]],
+  ['기출 학습',[[0,'기출 문제 학습'],[9,'적중 예상 모의고사'],[5,'손글씨 풀이'],['sheet','유사 시험지'],[7,'오답 노트']]],
   ['개념과 자료',[[3,'개념 실험실'],[4,'화학 사전'],[1,'출제 경향'],[2,'문항 찾기']]]
  ],key=>{
   if(key==='home')return go(6);
@@ -2603,7 +2603,7 @@ function library(){libraryBase11();guide11Mount()}
 function libraryBase11(){
  const books=[['기출 문제 학습',keys.length+'회분'],['손글씨 풀이',Object.keys(D.boardIds).length.toLocaleString("ko-KR")+'문항'],['개념 실험실','52개 개념']];
  $('app').innerHTML='<div class="library"><div class="herohello"><div class="welcome"><div class="ribbon">KMChC &nbsp; 한국중학생화학대회</div><h1>안쌤의 친절한 <em>화학대회 교실</em></h1><button id="intro" aria-pressed="false"><b>▶</b> 안쌤 인사 듣기</button></div><div id="myteacher">'+teacher('hello')+teacher('teach')+teacher('experiment')+' </div></div><div class="chembooks">'+books.map(([name,count],i)=>'<button type="button" class="chembook col'+i+'"><span class="bookcover"><span class="edition">0'+(i+1)+' &nbsp;·&nbsp; '+count+'</span><strong>'+name+'</strong>'+chemArt(i)+'<span class="strap"><span></span><b aria-hidden="true">↗</b></span></span></button>').join('')+'</div>'+
- '<div class="links14"><button onclick="go(9)">예상 모의고사</button><i></i><button onclick="pickSeries(homePaper14())">유사 시험지</button><i></i><button onclick="openDiary()">오답 노트</button><i></i><button onclick="trendKind=homeLevel14;go(1)">출제 경향</button></div>'+
+ '<div class="links14"><button onclick="go(9)">적중 예상 모의고사 · 과정별 4회</button><i></i><button onclick="pickSeries(homePaper14())">유사 시험지</button><i></i><button onclick="openDiary()">오답 노트</button><i></i><button onclick="trendKind=homeLevel14;go(1)">출제 경향</button></div>'+
  (hasSheet()?'<div class="links14"><button onclick="go(8)">최근 시험지 이어서 풀기 →</button></div>':'')+'</div>';
  const host=$('myteacher'),intro=$('intro'),audio=new Audio(localVoice+'intro.wav');
  const off=bindSpeech(audio,host,()=> 'intro');
@@ -3650,8 +3650,8 @@ const mock18=(()=>{
   if(kind.startsWith('more')&&!rec(kind).list20?.length)kind='paper';
   rows=kind.startsWith('more')?extraRows20(rec(kind).list20):mode()?all.flatMap((q,i)=>kind==='retry'&&!miss.includes(i)?[]:[{area:q.area,type:q.type,difficulty:q.difficulty,base:i,...q.similar}]):all;
   state=rec(kind);
-  meta={chem,level:levels18[id],mock:true,variant:mode(),label:kind.startsWith('more')?'추가 유사문제':kind==='retry'?'오답 유사문제':mode()?'유사문제':'예상 모의고사',round:String(round),year:2026,count:rows.length,user:{name:db.student||'',date:db.date||''}};
-  const bar='<div class="m18barTop"><h1>예상 모의고사</h1>'+
+  meta={chem,level:levels18[id],mock:true,variant:mode(),label:kind.startsWith('more')?'추가 유사문제':kind==='retry'?'오답 유사문제':mode()?'유사문제':'적중 예상 모의고사',round:String(round),year:2026,count:rows.length,user:{name:db.student||'',date:db.date||''}};
+  const bar='<div class="m18barTop"><h1>적중 예상 모의고사</h1>'+
    (chem?'<select id="m18level" aria-label="과정">'+['G','A'].map(k=>'<option value="'+k+'" '+(id===k?'selected':'')+'>'+levels18[k]+'</option>').join('')+'</select>':'')+
    '<div class="m18tabs" role="group" aria-label="모의고사 회차">'+bank[id].map((_,i)=>'<button data-round18="'+(i+1)+'" aria-pressed="'+(i+1===round)+'">'+(i+1)+'회'+(rec('paper',i+1).done?' ✓':'')+'</button>').join('')+'</div></div>';
   const skin=edition11.palette(meta);
