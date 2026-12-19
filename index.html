@@ -2615,7 +2615,7 @@ function library(){libraryBase11();guide11Mount()}
 function libraryBase11(){
  const books=[['기출 문제 학습',keys.length+'회분'],['손글씨 풀이',Object.keys(D.boardIds).length.toLocaleString("ko-KR")+'문항'],['개념 실험실','52개 개념']];
  $('app').innerHTML='<div class="library"><div class="herohello"><div class="welcome"><div class="ribbon">KMChC &nbsp; 한국중학생화학대회</div><h1>안쌤의 친절한 <em>화학대회 교실</em></h1><button id="intro" aria-pressed="false"><b>▶</b> 안쌤 인사 듣기</button></div><div id="myteacher">'+teacher('hello')+teacher('teach')+teacher('experiment')+' </div></div><div class="chembooks">'+books.map(([name,count],i)=>'<button type="button" class="chembook col'+i+'"><span class="bookcover"><span class="edition">0'+(i+1)+' &nbsp;·&nbsp; '+count+'</span><strong>'+name+'</strong>'+chemArt(i)+'<span class="strap"><span></span><b aria-hidden="true">↗</b></span></span></button>').join('')+'</div>'+
- '<div class="links14"><button onclick="go(9)">적중 예상 모의고사 · 과정별 4회</button><i></i><button onclick="pickSeries(homePaper14())">유사문제</button><i></i><button onclick="openDiary()">오답 노트</button><i></i><button onclick="trendKind=homeLevel14;go(1)">출제 경향</button></div>'+
+ '<div class="links14"><button onclick="go(9)">적중 예상 모의고사 · 과정별 4회</button><i></i><button onclick="pickSeries(homePaper14())">유사문제 · 문항당 5개</button><i></i><button onclick="openDiary()">오답 노트</button><i></i><button onclick="trendKind=homeLevel14;go(1)">출제 경향</button></div>'+
  (hasSheet()?'<div class="links14"><button onclick="go(8)">최근 시험지 이어서 풀기 →</button></div>':'')+'</div>';
  const host=$('myteacher'),intro=$('intro'),audio=new Audio(localVoice+'intro.wav');
  const off=bindSpeech(audio,host,()=> 'intro');
