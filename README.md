@@ -2,6 +2,14 @@
 
 [화학대회 교실 열기](https://docssam1.github.io/anssaem-chemistry/) · [41초 소개 영상](https://docssam1.github.io/anssaem-chemistry-film/?v=2)
 
+**[기출 유사문제](https://docssam1.github.io/anssaem-chemistry/#similar-2026-2-G) · [심화 기출](https://docssam1.github.io/anssaem-chemistry/#similar-2026-2-A) · [모의고사 유사문제](https://docssam1.github.io/anssaem-chemistry/#similar-G1)**
+
+시험지 옆의 **유사문제**에서 회차를 바꾸고 번호를 고를 수 있습니다. 전체 답안을 채점한 뒤 **오답만**을 선택하면 빈칸은 빠집니다. 맞힌 번호만 체크했다면 **미선택만**을 사용하세요.
+
+- **이미 푼 문제 제외**는 이 브라우저에서 답을 고르고 채점한 유사문제를 건너뜁니다. 제외를 끄면 다시 풀 수 있습니다.
+- **새 문제로 바꾸기**는 한 문항을 교체합니다. **미응답 문제 바꾸기**는 답을 입력한 문항을 유지합니다. 가까운 유형이 부족할 때는 같은 영역 연습이라는 표시가 붙습니다.
+- 유사문제의 답과 결과는 기출·모의고사 기록과 별도로 보관합니다. **이어서 풀기** 또는 **지난 결과**에서 회차별 최근 시험지를 확인할 수 있습니다.
+
 ## 공부하는 순서
 
 [2024년 1차 유사 시험지](https://docssam1.github.io/anssaem-chemistry/#practice-2024-1-H) · [2024년 2차 유사 시험지](https://docssam1.github.io/anssaem-chemistry/#practice-2024-2-H) · [모바일에서 작업 이어가기](https://docssam1.github.io/anssaem-chemistry/continue/)
